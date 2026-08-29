@@ -338,27 +338,16 @@ function Index() {
             Escolha o plano da sua Vitrine
           </h2>
           <p className="mt-4 text-muted-foreground">
-            Comece grátis e evolua quando sentir vontade. Sem fidelidade.
+            Comece quando quiser. Sem fidelidade, sem letras miúdas.
           </p>
         </div>
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-4">
+        <div className="mt-14 grid gap-6 lg:grid-cols-3">
           <div className="glass flex flex-col rounded-3xl p-7 shadow-card transition-all duration-300 hover:-translate-y-2">
-            <h3 className="font-display text-xl font-bold">FREE</h3>
-            <p className="mt-3 font-display text-4xl font-extrabold">R$ 0</p>
-            <p className="mt-2 text-sm text-muted-foreground">Para montar e sentir na prática.</p>
-            <a
-              href={LINKS.anual}
-              className="mt-7 inline-flex items-center justify-center rounded-full border border-primary/30 bg-secondary px-6 py-3 font-display text-sm font-bold text-secondary-foreground transition-all duration-300 hover:-translate-y-1 hover:bg-accent"
-            >
-              Começar grátis
-            </a>
-          </div>
-
-          <div className="glass flex flex-col rounded-3xl p-7 shadow-card transition-all duration-300 hover:-translate-y-2">
-            <h3 className="font-display text-xl font-bold">Mensal</h3>
-            <p className="mt-3 font-display text-4xl font-extrabold">Mensal</p>
-            <p className="mt-2 text-sm text-muted-foreground">Flexível, mês a mês.</p>
+            <h3 className="font-display text-xl font-bold">Plano Essencial</h3>
+            <p className="mt-1 text-sm font-semibold text-pink-deep">Mensal</p>
+            <p className="mt-3 font-display text-4xl font-extrabold">R$ 37,99</p>
+            <p className="mt-2 text-sm text-muted-foreground">Flexível, mês a mês, para começar do seu jeito.</p>
             <a
               href={LINKS.mensal}
               className="mt-7 inline-flex items-center justify-center rounded-full border border-primary/30 bg-secondary px-6 py-3 font-display text-sm font-bold text-secondary-foreground transition-all duration-300 hover:-translate-y-1 hover:bg-accent"
@@ -368,9 +357,10 @@ function Index() {
           </div>
 
           <div className="glass flex flex-col rounded-3xl p-7 shadow-card transition-all duration-300 hover:-translate-y-2">
-            <h3 className="font-display text-xl font-bold">Trimestral</h3>
-            <p className="mt-3 font-display text-4xl font-extrabold">3 meses</p>
-            <p className="mt-2 text-sm text-muted-foreground">Um respiro a mais para crescer.</p>
+            <h3 className="font-display text-xl font-bold">Plano Pro</h3>
+            <p className="mt-1 text-sm font-semibold text-pink-deep">Trimestral</p>
+            <p className="mt-3 font-display text-4xl font-extrabold">R$ 49,99</p>
+            <p className="mt-2 text-sm text-muted-foreground">Um trimestre de Vitrine para crescer com calma.</p>
             <a
               href={LINKS.trimestral}
               className="mt-7 inline-flex items-center justify-center rounded-full border border-primary/30 bg-secondary px-6 py-3 font-display text-sm font-bold text-secondary-foreground transition-all duration-300 hover:-translate-y-1 hover:bg-accent"
@@ -384,14 +374,17 @@ function Index() {
             style={{ backgroundImage: "var(--gradient-primary)" }}
           >
             <span className="absolute -top-3 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full bg-pink-deep px-4 py-1 text-xs font-bold text-primary-foreground shadow-card">
-              Mais vendido
+              Mais vantajoso
             </span>
             <div className="flex h-full flex-col rounded-[1.9rem] bg-card p-7">
-              <h3 className="font-display text-xl font-bold">Anual</h3>
-              <p className="mt-3 font-display text-4xl font-extrabold text-gradient">R$ 8,33</p>
-              <p className="text-sm font-semibold text-muted-foreground">por mês no cartão</p>
+              <h3 className="font-display text-xl font-bold">Plano Premium</h3>
+              <p className="mt-1 text-sm font-semibold text-pink-deep">Anual</p>
+              <p className="mt-3 font-display text-4xl font-extrabold text-gradient">R$ 99,99</p>
+              <p className="text-sm font-semibold text-muted-foreground">
+                ou 12x de R$ 8,33 no cartão de crédito
+              </p>
               <p className="mt-3 text-sm text-muted-foreground">
-                O mais vantajoso: um ano inteiro de Vitrine por menos que um café por mês.
+                Um ano inteiro de Vitrine por menos que um café por mês.
               </p>
               <div className="mt-7">
                 <ShinyButton href={LINKS.anual} className="w-full animate-float px-6 py-3.5 text-sm">
