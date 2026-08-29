@@ -4,6 +4,15 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@theme {
+  --font-display: "Baloo 2", "Quicksand", sans-serif;
+  --font-body: "Quicksand", sans-serif;
+  --color-pink: oklch(0.86 0.09 350);
+  --color-pink-deep: oklch(0.72 0.13 350);
+  --color-lilac-soft: oklch(0.92 0.05 305);
+  --color-primary-glow: oklch(0.75 0.16 305);
+}
+
 /*
  * Design system definition.
  *
@@ -62,26 +71,36 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --radius: 1.25rem;
+  --font-display: "Baloo 2", "Quicksand", sans-serif;
+  --font-body: "Quicksand", sans-serif;
+  --background: oklch(0.978 0.012 320);
+  --foreground: oklch(0.35 0.06 320);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --card-foreground: oklch(0.35 0.06 320);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.35 0.06 320);
+  --primary: oklch(0.62 0.19 305);
+  --primary-foreground: oklch(0.99 0.005 320);
+  --primary-glow: oklch(0.75 0.16 305);
+  --pink: oklch(0.86 0.09 350);
+  --pink-deep: oklch(0.72 0.13 350);
+  --lilac-soft: oklch(0.92 0.05 305);
+  --secondary: oklch(0.94 0.04 320);
+  --secondary-foreground: oklch(0.45 0.1 310);
+  --muted: oklch(0.95 0.02 320);
+  --muted-foreground: oklch(0.55 0.05 320);
+  --accent: oklch(0.9 0.07 350);
+  --accent-foreground: oklch(0.4 0.1 350);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --border: oklch(0.9 0.03 320);
+  --input: oklch(0.9 0.03 320);
+  --ring: oklch(0.62 0.19 305);
+  --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary-glow));
+  --gradient-candy: linear-gradient(135deg, oklch(0.95 0.05 320), oklch(0.93 0.06 350));
+  --shadow-soft: 0 20px 50px -20px oklch(0.62 0.19 305 / 25%);
+  --shadow-card: 0 10px 35px -12px oklch(0.62 0.15 310 / 18%);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -140,5 +159,77 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+@utility glass {
+  background: oklch(1 0 0 / 55%);
+  backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid oklch(1 0 0 / 70%);
+}
+
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+@utility shadow-card {
+  box-shadow: var(--shadow-card);
+}
+
+@utility text-gradient {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+@keyframes shine {
+  0% { transform: translateX(-120%) skewX(-18deg); }
+  100% { transform: translateX(240%) skewX(-18deg); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes blob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -24px) scale(1.08); }
+  66% { transform: translate(-24px, 18px) scale(0.95); }
+}
+
+@utility animate-float {
+  animation: float-y 5s ease-in-out infinite;
+}
+
+@utility animate-fade-up {
+  animation: fade-up 0.8s ease-out both;
+}
+
+@utility animate-blob {
+  animation: blob 14s ease-in-out infinite;
+}
+
+@utility btn-shine {
+  position: relative;
+  overflow: hidden;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    background: linear-gradient(105deg, transparent, oklch(1 0 0 / 55%), transparent);
+    animation: shine 2.8s ease-in-out infinite;
   }
 }
