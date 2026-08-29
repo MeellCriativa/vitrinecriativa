@@ -139,13 +139,19 @@ function Index() {
               físicos em um só lugar, com as cores da sua marca, pedidos pelo WhatsApp, frete
               calculado na hora e um link só seu para compartilhar.
             </p>
-            <div className="mt-9 flex justify-center md:justify-start">
+            <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row md:justify-start">
               <ShinyButton href={LINKS.anual}>
                 Criar minha Vitrine <Sparkles className="h-4 w-4" />
               </ShinyButton>
+              <a
+                href="#planos"
+                className="inline-flex items-center justify-center rounded-full border border-primary/30 bg-secondary px-6 py-3 font-display text-sm font-bold text-secondary-foreground transition-all duration-300 hover:-translate-y-1 hover:bg-accent"
+              >
+                Ver planos
+              </a>
             </div>
             <p className="mt-4 text-xs text-muted-foreground">
-              Comece grátis · sem fidelidade · pronta em minutos
+              Sem fidelidade · pronta em minutos
             </p>
           </div>
 
