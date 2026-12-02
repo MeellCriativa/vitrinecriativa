@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ShoppingBag, Heart } from "lucide-react";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode, type SyntheticEvent } from "react";
 import {
   Accordion,
   AccordionContent,
@@ -122,6 +122,16 @@ function useTypewriterCycle(intervalMs: number) {
   return cycle;
 }
 
+function pauseOtherAudibleVideos(event: SyntheticEvent<HTMLElement>) {
+  const playing = event.target;
+  if (!(playing instanceof HTMLVideoElement) || playing.paused || playing.muted || !playing.volume)
+    return;
+
+  for (const video of event.currentTarget.querySelectorAll("video")) {
+    if (video !== playing && !video.paused && !video.muted && video.volume > 0) video.pause();
+  }
+}
+
 function Index() {
   const price = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(
     OFFER.priceInCents / 100,
@@ -131,13 +141,8 @@ function Index() {
   return (
     <main
       className="sales-page overflow-x-clip bg-background text-center"
-      onPlayCapture={(event) => {
-        const playing = event.target;
-        if (!(playing instanceof HTMLVideoElement)) return;
-        for (const video of event.currentTarget.querySelectorAll("video")) {
-          if (video !== playing && !video.paused) video.pause();
-        }
-      }}
+      onPlayCapture={pauseOtherAudibleVideos}
+      onVolumeChangeCapture={pauseOtherAudibleVideos}
     >
       <header className="sales-intro animate-fade-up">
         <div key={typewriterCycle}>
@@ -184,8 +189,10 @@ function Index() {
                 width={478}
                 height={850}
                 controls
+                autoPlay
+                muted
                 playsInline
-                preload="none"
+                preload="metadata"
                 aria-label={video.title}
                 className="block h-auto w-full"
               />
