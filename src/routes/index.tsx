@@ -186,15 +186,7 @@ function Index() {
       </section>
 
       <figure className="sales-section mx-auto max-w-2xl">
-        <img
-          src={saleNotification.url}
-          width={saleNotification.width}
-          height={saleNotification.height}
-          alt="A mascote da Vitrine Criativa aponta para um celular com duas notificações de novos pedidos."
-          loading="lazy"
-          className="sales-media mx-auto max-w-md shadow-card"
-        />
-        <figcaption className="mx-auto mt-6 max-w-xl space-y-4 leading-relaxed">
+        <figcaption className="mx-auto mb-6 max-w-xl space-y-4 leading-relaxed">
           <h2 className="text-center font-display text-2xl font-extrabold text-primary sm:text-3xl">
             🔔 NOVA VENDA! Você fica sabendo na hora! 💖
           </h2>
@@ -218,6 +210,14 @@ function Index() {
             <strong>Vitrine Criativa — sua loja sempre pertinho de você!</strong>
           </p>
         </figcaption>
+        <img
+          src={saleNotification.url}
+          width={saleNotification.width}
+          height={saleNotification.height}
+          alt="A mascote da Vitrine Criativa aponta para um celular com duas notificações de novos pedidos."
+          loading="lazy"
+          className="sales-media mx-auto max-w-md shadow-card"
+        />
       </figure>
 
       <section className="sales-section bg-secondary/40 text-center">
