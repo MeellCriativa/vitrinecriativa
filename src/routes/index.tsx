@@ -232,7 +232,6 @@ function Index() {
           controls
           autoPlay
           loop
-          muted
           playsInline
           preload="auto"
           className="sales-video"
