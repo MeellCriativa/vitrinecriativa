@@ -6,6 +6,7 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
@@ -34,7 +35,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -77,11 +78,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Vitrine Criativa — Sua loja online com a sua cara" },
-      { name: "description", content: "Crie um catálogo online personalizado para produtos digitais e físicos, com sua identidade, frete via Melhor Envio e link próprio para compartilhar." },
+      { title: "Vitrine Criativa — Seu Programa de Catálogo Completo" },
+      {
+        name: "description",
+        content:
+          "Conheça o Vitrine Criativa, seu programa completo para criar e personalizar seu catálogo digital.",
+      },
       { name: "author", content: "Meell Criativa" },
       { property: "og:title", content: "Vitrine Criativa — por Meell Criativa" },
-      { property: "og:description", content: "Seu trabalho merece uma vitrine tão linda quanto ele. Crie seu catálogo online em minutos." },
+      {
+        property: "og:description",
+        content:
+          "Conheça o Vitrine Criativa, seu programa completo para criar e personalizar seu catálogo digital.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -108,7 +117,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="pt-BR">
       <head>
         <HeadContent />
       </head>

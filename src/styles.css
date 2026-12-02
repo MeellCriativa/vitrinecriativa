@@ -1,6 +1,6 @@
 @import "tailwindcss" source(none);
-@source "../src";
 @import "tw-animate-css";
+@source "../src";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -11,6 +11,8 @@
   --color-pink-deep: oklch(0.72 0.13 350);
   --color-lilac-soft: oklch(0.92 0.05 305);
   --color-primary-glow: oklch(0.75 0.16 305);
+  --color-contact: var(--contact);
+  --color-contact-foreground: var(--contact-foreground);
 }
 
 /*
@@ -85,6 +87,8 @@
   --primary-glow: oklch(0.75 0.16 305);
   --pink: oklch(0.86 0.09 350);
   --pink-deep: oklch(0.72 0.13 350);
+  --contact: oklch(0.86 0.09 350);
+  --contact-foreground: oklch(0.35 0.12 350);
   --lilac-soft: oklch(0.92 0.05 305);
   --secondary: oklch(0.94 0.04 320);
   --secondary-foreground: oklch(0.45 0.1 310);
@@ -117,6 +121,8 @@
 }
 
 .dark {
+  --contact: oklch(0.75 0.12 350);
+  --contact-foreground: oklch(0.22 0.07 350);
   --background: oklch(0.129 0.042 264.695);
   --foreground: oklch(0.984 0.003 247.858);
   --card: oklch(0.208 0.042 265.755);
@@ -162,7 +168,10 @@
     font-family: var(--font-body);
   }
 
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     font-family: var(--font-display);
   }
 }
@@ -189,24 +198,46 @@
 }
 
 @keyframes float-y {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-14px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
 }
 
 @keyframes shine {
-  0% { transform: translateX(-120%) skewX(-18deg); }
-  100% { transform: translateX(240%) skewX(-18deg); }
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
 }
 
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes blob {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(30px, -24px) scale(1.08); }
-  66% { transform: translate(-24px, 18px) scale(0.95); }
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(30px, -24px) scale(1.08);
+  }
+  66% {
+    transform: translate(-24px, 18px) scale(0.95);
+  }
 }
 
 @utility animate-float {
@@ -231,5 +262,126 @@
     width: 45%;
     background: linear-gradient(105deg, transparent, oklch(1 0 0 / 55%), transparent);
     animation: shine 2.8s ease-in-out infinite;
+  }
+}
+
+/* Sales page: image-led sections with independent, safe-area-aware actions. */
+.sales-page {
+  padding-bottom: 112px;
+}
+.sales-intro {
+  padding: 44px 20px 32px;
+  text-align: center;
+}
+.sales-intro h1 {
+  font-size: 3rem;
+  line-height: 1.05;
+}
+.sales-mascot {
+  width: min(100%, 270px);
+  height: auto;
+  margin: 24px auto 0;
+}
+.sales-section {
+  padding: 32px 20px;
+}
+.sales-media {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+}
+.sales-video {
+  display: block;
+  width: min(100%, 420px);
+  height: auto;
+  aspect-ratio: 478 / 850;
+  margin: 28px auto 0;
+  border-radius: 20px;
+  background: var(--foreground);
+  box-shadow: var(--shadow-soft);
+}
+.sales-actions {
+  position: fixed;
+  z-index: 50;
+  right: 20px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 56px;
+  gap: 12px;
+  align-items: center;
+  max-width: calc(100% - 40px);
+}
+.sales-purchase {
+  height: 56px;
+  border-radius: 28px;
+  padding: 0 24px;
+  background: var(--gradient-primary);
+  box-shadow: var(--shadow-soft);
+  font-weight: 800;
+}
+.sales-contact {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--contact);
+  color: var(--contact-foreground);
+  box-shadow: var(--shadow-card);
+  animation: contact-float 5s ease-in-out infinite;
+}
+.sales-contact:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.sales-contact svg {
+  width: 28px;
+  height: 28px;
+}
+.sales-purchase:disabled,
+.sales-contact:disabled {
+  opacity: 0.8;
+  cursor: not-allowed;
+}
+@keyframes contact-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+@media (min-width: 768px) {
+  .sales-intro {
+    padding-top: 64px;
+  }
+  .sales-intro h1 {
+    font-size: 4.5rem;
+  }
+  .sales-mascot {
+    width: 340px;
+  }
+  .sales-section {
+    padding: 48px 24px;
+  }
+}
+@media (max-width: 380px) {
+  .sales-actions {
+    right: 12px;
+    max-width: calc(100% - 24px);
+    gap: 8px;
+  }
+  .sales-purchase {
+    padding: 0 14px;
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
   }
 }

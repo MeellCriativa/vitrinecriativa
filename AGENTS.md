@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep purchase and support URLs in `src/lib/sales-config.ts` and disable actions with unconfigured destinations; payment and support must remain independent and never use invented URLs.
+- Serve uploaded sales media through asset pointers and preserve their order and native proportions; this avoids repository binaries and cropped content.

@@ -1,38 +1,25 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
-import {
-  Sparkles,
-  Palette,
-  Package,
-  MessageCircle,
-  Truck,
-  Link2,
-  LayoutDashboard,
-  Download,
-  MapPin,
-  Check,
-  ChevronDown,
-  Heart,
-} from "lucide-react";
+import { ShoppingBag, Heart } from "lucide-react";
+import type { ReactNode } from "react";
+import { Button } from "@/components/ui/button";
+import { OFFER, PAYMENT_URL, WHATSAPP_URL, isConfiguredUrl } from "@/lib/sales-config";
+import mascot from "@/assets/mascote.png.asset.json";
+import presentation from "@/assets/apresentacao.png.asset.json";
+import benefits from "@/assets/beneficios.png.asset.json";
+import demonstration from "@/assets/demonstracao.mp4.asset.json";
+import offer from "@/assets/oferta.png.asset.json";
 
-import mockupPhone from "@/assets/mockup-phone.png";
-import mockupDesktop from "@/assets/mockup-desktop.png";
+const title = "Vitrine Criativa — Seu Programa de Catálogo Completo";
+const description =
+  "Conheça o Vitrine Criativa, seu programa completo para criar e personalizar seu catálogo digital.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Vitrine Criativa — Catálogo online lindo para o seu trabalho" },
-      {
-        name: "description",
-        content:
-          "A Vitrine Criativa cria seu catálogo online personalizado para produtos digitais e físicos: sua identidade, WhatsApp, frete Melhor Envio e link próprio.",
-      },
-      { property: "og:title", content: "Vitrine Criativa — por Meell Criativa" },
-      {
-        property: "og:description",
-        content:
-          "Seu trabalho merece uma vitrine tão linda quanto ele. Monte seu catálogo online em minutos.",
-      },
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -40,421 +27,185 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const LINKS = {
-  mensal: "https://pay.cakto.com.br/3cmcdku",
-  trimestral: "https://pay.cakto.com.br/3f86x7f_1070378",
-  anual: "https://pay.cakto.com.br/x6s5mes",
-};
-
-const beneficios = [
-  { icon: Sparkles, title: "Catálogo personalizado", text: "Organize seus produtos em uma vitrine linda, do seu jeitinho." },
-  { icon: Palette, title: "Cores e identidade da marca", text: "Escolha cores, capa e logo para tudo respirar a sua marca." },
-  { icon: Package, title: "Digitais e físicos", text: "Venda e-books, artes, encomendas e produtos artesanais no mesmo lugar." },
-  { icon: MessageCircle, title: "Integração com WhatsApp", text: "O pedido chega direto na sua conversa, prontinho para fechar." },
-  { icon: Truck, title: "Frete com Melhor Envio", text: "Sua cliente calcula o frete na hora e escolhe a modalidade." },
-  { icon: Link2, title: "Link próprio para compartilhar", text: "Um link só seu para colocar na bio e mandar para clientes." },
-  { icon: LayoutDashboard, title: "Painel para administrar", text: "Cadastre, edite e acompanhe tudo em um painel simples." },
-];
-
-const passos = [
-  { n: "01", title: "Criar conta", text: "Leva menos de um minutinho, sem complicação." },
-  { n: "02", title: "Personalizar", text: "Cores, logo, capa e textos com a cara da sua marca." },
-  { n: "03", title: "Cadastrar produtos", text: "Fotos, descrição, preço e variações — digitais ou físicos." },
-  { n: "04", title: "Compartilhar o link", text: "Coloque na bio e comece a receber pedidos hoje." },
-];
-
-const faq = [
-  { q: "Preciso saber mexer com tecnologia?", a: "Não! A Vitrine foi feita para ser simples: você preenche, escolhe as cores e pronto. Se souber usar o Instagram, você consegue." },
-  { q: "Serve para produtos digitais?", a: "Sim. E-books, artes, planners, templates e arquivos podem ser vendidos e entregues direto pela sua Vitrine." },
-  { q: "E para produtos físicos e encomendas?", a: "Também! Você cadastra os produtos, e a cliente calcula o frete pelo Melhor Envio ou fala com você pelo WhatsApp." },
-  { q: "Como funciona o pagamento das clientes?", a: "Os pedidos chegam para você organizadinhos, e você combina o pagamento do jeito que já trabalha." },
-  { q: "Posso começar de graça?", a: "Pode sim. O plano FREE deixa você montar sua Vitrine e sentir na prática antes de assinar." },
-  { q: "Posso cancelar quando quiser?", a: "Claro. Sem fidelidade e sem letras miúdas — você fica só enquanto fizer sentido." },
-];
-
-function Blobs() {
+function WhatsAppIcon() {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-      <div className="animate-blob absolute -left-24 top-10 h-72 w-72 rounded-full bg-primary/20 blur-3xl" />
-      <div className="animate-blob absolute -right-16 top-40 h-80 w-80 rounded-full bg-pink/40 blur-3xl [animation-delay:-4s]" />
-      <div className="animate-blob absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-lilac-soft/70 blur-3xl [animation-delay:-8s]" />
-    </div>
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.04 0C5.46 0 .1 5.35.1 11.94c0 2.1.55 4.15 1.6 5.95L0 24l6.26-1.64a11.94 11.94 0 0 0 5.77 1.47h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.18-3.46-8.41ZM12.04 21.8a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.72.98.99-3.63-.24-.38a9.88 9.88 0 0 1-1.52-5.24c0-5.47 4.45-9.92 9.92-9.92 2.65 0 5.14 1.03 7.01 2.91a9.86 9.86 0 0 1 2.9 7.02c0 5.47-4.45 9.92-9.93 9.92Zm5.44-7.43c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.77-1.65-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.11 3.22 5.11 4.51.71.3 1.27.48 1.7.62.72.23 1.37.2 1.88.12.58-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z" />
+    </svg>
   );
 }
 
-function ShinyButton({
-  href,
+function Action({
+  url,
   children,
-  className = "",
+  className,
+  label,
 }: {
-  href: string;
-  children: React.ReactNode;
-  className?: string;
+  url: string;
+  children: ReactNode;
+  className: string;
+  label: string;
 }) {
+  if (!isConfiguredUrl(url)) {
+    return (
+      <Button
+        disabled
+        className={className}
+        aria-label={label}
+        title="Link de pagamento ainda não informado"
+      >
+        {children}
+      </Button>
+    );
+  }
   return (
-    <a
-      href={href}
-      className={`btn-shine group inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 font-display text-base font-bold text-primary-foreground shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_25px_50px_-15px_oklch(0.62_0.19_305_/_45%)] active:translate-y-0 ${className}`}
-      style={{ backgroundImage: "var(--gradient-primary)" }}
-    >
-      <span className="relative z-10 flex items-center gap-2">{children}</span>
-    </a>
-  );
-}
-
-function Section({
-  children,
-  className = "",
-  id,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  id?: string;
-}) {
-  return (
-    <section id={id} className={`relative px-5 py-20 sm:px-8 md:py-28 ${className}`}>
-      <div className="mx-auto w-full max-w-6xl">{children}</div>
-    </section>
+    <Button asChild className={className}>
+      <a href={url} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
+        {children}
+      </a>
+    </Button>
   );
 }
 
 function Index() {
-  const [open, setOpen] = useState<number | null>(0);
-
+  const price = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(
+    OFFER.priceInCents / 100,
+  );
   return (
-    <main className="relative overflow-x-hidden bg-background">
-      {/* Hero */}
-      <header className="relative overflow-hidden px-5 pb-20 pt-16 sm:px-8 md:pb-28 md:pt-24">
-        <Blobs />
-        <div className="relative mx-auto grid w-full max-w-6xl items-center gap-14 md:grid-cols-[1.05fr_0.95fr]">
-          <div className="animate-fade-up text-center md:text-left">
-            <span className="glass inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold tracking-wide text-secondary-foreground shadow-card">
-              <Heart className="h-3.5 w-3.5 text-pink-deep" /> Vitrine Criativa · por Meell Criativa
-            </span>
-            <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.1] sm:text-5xl md:text-6xl">
-              Seu trabalho merece uma <span className="text-gradient">vitrine tão linda</span> quanto ele 💜
-            </h1>
-            <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg md:mx-0">
-              A Vitrine Criativa é o seu catálogo online personalizado: reúna produtos digitais e
-              físicos em um só lugar, com as cores da sua marca, pedidos pelo WhatsApp, frete
-              calculado na hora e um link só seu para compartilhar.
-            </p>
-            <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row md:justify-start">
-              <ShinyButton href={LINKS.anual}>
-                Criar minha Vitrine <Sparkles className="h-4 w-4" />
-              </ShinyButton>
-              <a
-                href="#planos"
-                className="inline-flex items-center justify-center rounded-full border border-primary/30 bg-secondary px-6 py-3 font-display text-sm font-bold text-secondary-foreground transition-all duration-300 hover:-translate-y-1 hover:bg-accent"
-              >
-                Ver planos
-              </a>
-            </div>
-            <p className="mt-4 text-xs text-muted-foreground">
-              Sem fidelidade · pronta em minutos
-            </p>
-          </div>
-
-          <div className="relative flex justify-center">
-            <div className="animate-float glass rounded-[2.5rem] p-4 shadow-soft">
-              <img
-                src={mockupPhone}
-                alt="Vitrine Criativa aberta no celular mostrando o catálogo de produtos"
-                width={800}
-                height={1000}
-                className="w-64 rounded-[2rem] sm:w-72"
-              />
-            </div>
-          </div>
-        </div>
+    <main className="sales-page overflow-x-clip bg-background">
+      <header className="sales-intro animate-fade-up">
+        <p className="mb-4 text-sm font-bold text-primary">
+          por Meell Criativa <Heart className="inline h-4 w-4" />
+        </p>
+        <h1 className="font-display font-extrabold text-primary">Vitrine Criativa</h1>
+        <p className="mt-4 text-lg font-semibold sm:text-xl">Seu programa de catálogo completo!</p>
+        <img
+          src={mascot.url}
+          width={1070}
+          height={1470}
+          alt="Mascote da Meell Criativa com cabelo rosa e blusa rosa"
+          className="sales-mascot"
+          fetchPriority="high"
+        />
       </header>
 
-      {/* Benefícios */}
-      <Section>
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-display text-3xl font-extrabold sm:text-4xl">
-            Tudo o que a sua Vitrine já vem pronta para fazer
-          </h2>
-          <p className="mt-4 text-muted-foreground">
-            Feito para quem cria com carinho e quer vender sem complicação.
-          </p>
+      <section
+        className="sales-section bg-secondary/40"
+        aria-label="Apresentação do Vitrine Criativa"
+      >
+        <div className="mx-auto max-w-2xl">
+          <img
+            src={presentation.url}
+            width={1123}
+            height={1401}
+            alt="A mascote apresenta o programa de catálogo Vitrine Criativa a uma empreendedora"
+            loading="lazy"
+            className="sales-media shadow-card"
+          />
         </div>
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {beneficios.map((b) => (
-            <div
-              key={b.title}
-              className="glass group rounded-3xl p-7 shadow-card transition-all duration-300 hover:-translate-y-2 hover:shadow-soft"
-            >
-              <div
-                className="flex h-12 w-12 items-center justify-center rounded-2xl text-primary-foreground shadow-card transition-transform duration-300 group-hover:scale-110"
-                style={{ backgroundImage: "var(--gradient-primary)" }}
-              >
-                <b.icon className="h-5 w-5" />
-              </div>
-              <h3 className="mt-5 font-display text-lg font-bold">{b.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{b.text}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
+      </section>
 
-      {/* Digital ou físico */}
-      <Section>
-        <div
-          className="relative overflow-hidden rounded-[2.5rem] p-8 shadow-card sm:p-12"
-          style={{ backgroundImage: "var(--gradient-candy)" }}
-        >
-          <div className="grid gap-10 md:grid-cols-2 md:items-center">
-            <div>
-              <h2 className="font-display text-3xl font-extrabold sm:text-4xl">
-                Digital ou físico? A Vitrine é para você.
-              </h2>
-              <p className="mt-5 leading-relaxed text-muted-foreground">
-                Não importa se o que você cria cabe num arquivo ou numa caixinha com laço: a Vitrine
-                organiza os dois mundos no mesmo lugar, com a mesma delicadeza.
-              </p>
-            </div>
-            <div className="grid gap-5 sm:grid-cols-2">
-              <div className="glass rounded-3xl p-6 shadow-card transition-transform duration-300 hover:-translate-y-2">
-                <Download className="h-6 w-6 text-primary" />
-                <h3 className="mt-4 font-display text-base font-bold">Produtos digitais</h3>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  E-books, artes, planners, templates e artes personalizadas com entrega simples.
-                </p>
-              </div>
-              <div className="glass rounded-3xl p-6 shadow-card transition-transform duration-300 hover:-translate-y-2">
-                <Package className="h-6 w-6 text-pink-deep" />
-                <h3 className="mt-4 font-display text-base font-bold">Produtos físicos</h3>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  Artesanato, papelaria, encomendas e kits — com frete calculado direto na página.
-                </p>
-              </div>
-            </div>
-          </div>
+      <section className="sales-section" aria-label="Benefícios do programa">
+        <div className="mx-auto max-w-2xl">
+          <img
+            src={benefits.url}
+            width={902}
+            height={1601}
+            alt="Benefícios do Vitrine Criativa: produtos e fotos ilimitados, categorias, pedidos pelo WhatsApp, Pix, frete e personalização"
+            loading="lazy"
+            className="sales-media shadow-card"
+          />
         </div>
-      </Section>
+      </section>
 
-      {/* Melhor Envio */}
-      <Section>
-        <div className="grid gap-12 md:grid-cols-2 md:items-center">
-          <div className="glass order-2 rounded-[2rem] p-8 shadow-soft md:order-1">
-            <ol className="space-y-6">
-              {[
-                { icon: MapPin, t: "A cliente informa o CEP", d: "Direto na página do produto, sem sair da sua Vitrine." },
-                { icon: Truck, t: "Vê as opções de frete", d: "As transportadoras disponíveis aparecem com prazo e valor." },
-                { icon: Check, t: "Escolhe a modalidade", d: "Ela seleciona o que preferir e finaliza o pedido com você." },
-              ].map((s) => (
-                <li key={s.t} className="flex gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-secondary text-primary">
-                    <s.icon className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <p className="font-display font-bold">{s.t}</p>
-                    <p className="mt-1 text-sm text-muted-foreground">{s.d}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-          <div className="order-1 md:order-2">
-            <span className="rounded-full bg-accent px-4 py-1.5 text-xs font-bold text-accent-foreground">
-              Integração Melhor Envio
-            </span>
-            <h2 className="mt-5 font-display text-3xl font-extrabold sm:text-4xl">
-              Frete calculado na hora, sem você fazer conta
-            </h2>
-            <p className="mt-5 leading-relaxed text-muted-foreground">
-              Chega de responder “me passa seu CEP?” a cada mensagem. A sua cliente descobre sozinha
-              quanto custa e quanto tempo demora — e você só cuida de embalar com carinho.
-            </p>
-          </div>
-        </div>
-      </Section>
-
-      {/* Como funciona */}
-      <Section>
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-display text-3xl font-extrabold sm:text-4xl">Como funciona</h2>
-          <p className="mt-4 text-muted-foreground">Quatro passinhos e a sua Vitrine está no ar.</p>
-        </div>
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {passos.map((p) => (
-            <div
-              key={p.n}
-              className="glass relative rounded-3xl p-7 shadow-card transition-all duration-300 hover:-translate-y-2 hover:shadow-soft"
-            >
-              <span className="font-display text-4xl font-extrabold text-gradient">{p.n}</span>
-              <h3 className="mt-3 font-display text-lg font-bold">{p.title}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{p.text}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      {/* Mockups */}
-      <Section>
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-display text-3xl font-extrabold sm:text-4xl">
-            Veja a Vitrine por dentro
-          </h2>
-          <p className="mt-4 text-muted-foreground">
-            No celular da sua cliente e no seu painel — bonita dos dois lados.
-          </p>
-        </div>
-        <div className="mt-14 grid items-center gap-8 md:grid-cols-[1.15fr_0.85fr]">
-          <div className="glass rounded-[2.5rem] p-5 shadow-soft transition-transform duration-500 hover:-translate-y-2">
-            <img
-              src={mockupDesktop}
-              alt="Painel da Vitrine Criativa aberto no computador"
-              width={1000}
-              height={750}
-              loading="lazy"
-              className="w-full rounded-[1.75rem]"
-            />
-            <p className="px-2 py-4 text-center text-sm text-muted-foreground">
-              Painel de administração: produtos, pedidos e personalização.
-            </p>
-          </div>
-          <div className="glass animate-float rounded-[2.5rem] p-5 shadow-soft">
-            <img
-              src={mockupPhone}
-              alt="Catálogo da Vitrine Criativa visto no celular"
-              width={800}
-              height={1000}
-              loading="lazy"
-              className="mx-auto w-52 rounded-[1.75rem] sm:w-60"
-            />
-            <p className="px-2 py-4 text-center text-sm text-muted-foreground">
-              A experiência da sua cliente, leve e do seu jeito.
-            </p>
-          </div>
-        </div>
-      </Section>
-
-      {/* Planos */}
-      <Section id="planos">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-display text-3xl font-extrabold sm:text-4xl">
-            Escolha o plano da sua Vitrine
-          </h2>
-          <p className="mt-4 text-muted-foreground">
-            Comece quando quiser. Sem fidelidade, sem letras miúdas.
-          </p>
-        </div>
-
-        <div className="mt-14 grid gap-6 lg:grid-cols-3">
-          <div className="glass flex flex-col rounded-3xl p-7 shadow-card transition-all duration-300 hover:-translate-y-2">
-            <h3 className="font-display text-xl font-bold">Plano Essencial</h3>
-            <p className="mt-1 text-sm font-semibold text-pink-deep">Mensal</p>
-            <p className="mt-3 font-display text-4xl font-extrabold">R$ 37,99</p>
-            <p className="mt-2 text-sm text-muted-foreground">Flexível, mês a mês, para começar do seu jeito.</p>
-            <a
-              href={LINKS.mensal}
-              className="mt-7 inline-flex items-center justify-center rounded-full border border-primary/30 bg-secondary px-6 py-3 font-display text-sm font-bold text-secondary-foreground transition-all duration-300 hover:-translate-y-1 hover:bg-accent"
-            >
-              Assinar mensal
-            </a>
-          </div>
-
-          <div className="glass flex flex-col rounded-3xl p-7 shadow-card transition-all duration-300 hover:-translate-y-2">
-            <h3 className="font-display text-xl font-bold">Plano Pro</h3>
-            <p className="mt-1 text-sm font-semibold text-pink-deep">Trimestral</p>
-            <p className="mt-3 font-display text-4xl font-extrabold">R$ 49,99</p>
-            <p className="mt-2 text-sm text-muted-foreground">Um trimestre de Vitrine para crescer com calma.</p>
-            <a
-              href={LINKS.trimestral}
-              className="mt-7 inline-flex items-center justify-center rounded-full border border-primary/30 bg-secondary px-6 py-3 font-display text-sm font-bold text-secondary-foreground transition-all duration-300 hover:-translate-y-1 hover:bg-accent"
-            >
-              Assinar trimestral
-            </a>
-          </div>
-
-          {/* Anual destaque */}
-          <div className="relative flex flex-col rounded-[2rem] p-[2px] shadow-soft transition-all duration-300 hover:-translate-y-3"
-            style={{ backgroundImage: "var(--gradient-primary)" }}
-          >
-            <span className="absolute -top-3 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full bg-pink-deep px-4 py-1 text-xs font-bold text-primary-foreground shadow-card">
-              Mais vantajoso
-            </span>
-            <div className="flex h-full flex-col rounded-[1.9rem] bg-card p-7">
-              <h3 className="font-display text-xl font-bold">Plano Premium</h3>
-              <p className="mt-1 text-sm font-semibold text-pink-deep">Anual</p>
-              <p className="mt-3 font-display text-4xl font-extrabold text-gradient">R$ 99,99</p>
-              <p className="text-sm font-semibold text-muted-foreground">
-                ou 12x de R$ 8,33 no cartão de crédito
-              </p>
-              <p className="mt-3 text-sm text-muted-foreground">
-                Um ano inteiro de Vitrine por menos que um café por mês.
-              </p>
-              <div className="mt-7">
-                <ShinyButton href={LINKS.anual} className="w-full animate-float px-6 py-3.5 text-sm">
-                  Quero o plano anual ✨
-                </ShinyButton>
-              </div>
-            </div>
-          </div>
-        </div>
-      </Section>
-
-      {/* FAQ */}
-      <Section>
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-display text-3xl font-extrabold sm:text-4xl">Perguntas frequentes</h2>
-        </div>
-        <div className="mx-auto mt-12 max-w-3xl space-y-4">
-          {faq.map((f, i) => (
-            <div key={f.q} className="glass overflow-hidden rounded-3xl shadow-card">
-              <button
-                onClick={() => setOpen(open === i ? null : i)}
-                className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-display text-base font-bold transition-colors hover:text-primary"
-              >
-                {f.q}
-                <ChevronDown
-                  className={`h-5 w-5 shrink-0 text-primary transition-transform duration-300 ${open === i ? "rotate-180" : ""}`}
-                />
-              </button>
-              <div
-                className={`grid transition-all duration-300 ${open === i ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
-              >
-                <div className="overflow-hidden">
-                  <p className="px-6 pb-6 text-sm leading-relaxed text-muted-foreground">{f.a}</p>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      {/* CTA final */}
-      <Section>
-        <div className="relative overflow-hidden rounded-[2.5rem] px-6 py-16 text-center shadow-soft sm:px-12">
-          <Blobs />
-          <div className="glass relative rounded-[2rem] px-6 py-12 sm:px-12">
-            <h2 className="mx-auto max-w-2xl font-display text-3xl font-extrabold leading-tight sm:text-4xl">
-              Seu trabalho já é incrível. Agora ele merece uma{" "}
-              <span className="text-gradient">Vitrine à altura</span>. ✨
-            </h2>
-            <p className="mx-auto mt-5 max-w-xl text-muted-foreground">
-              Garanta o plano anual e tenha um ano inteiro de vitrine por apenas R$ 8,33 por mês no
-              cartão.
-            </p>
-            <div className="mt-9 flex justify-center">
-              <ShinyButton href={LINKS.anual} className="animate-float">
-                Criar minha Vitrine <Heart className="h-4 w-4" />
-              </ShinyButton>
-            </div>
-          </div>
-        </div>
-      </Section>
-
-      <footer className="border-t border-border px-5 py-10 text-center">
-        <p className="font-display text-sm font-bold">
-          Vitrine Criativa — <span className="text-gradient">por Meell Criativa</span>
+      <section className="sales-section bg-secondary/40 text-center">
+        <h2 className="font-display text-3xl font-extrabold sm:text-4xl">
+          Conheça o Vitrine Criativa!
+        </h2>
+        <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
+          Veja como funciona o programa e descubra tudo o que você pode fazer com ele.
         </p>
-        <p className="mt-2 text-xs text-muted-foreground">
-          Feito com carinho para quem cria com carinho 💜
-        </p>
+        <video
+          src={demonstration.url}
+          controls
+          playsInline
+          preload="metadata"
+          className="sales-video"
+          aria-label="Vídeo demonstrativo do Vitrine Criativa"
+        />
+      </section>
+
+      <section id="oferta" className="sales-section text-center">
+        <div className="mx-auto max-w-2xl">
+          <img
+            src={offer.url}
+            width={1078}
+            height={1426}
+            alt="Tenha um catálogo completo por R$ 49,90 vitalício — Meell Criativa"
+            loading="lazy"
+            className="sales-media shadow-card"
+          />
+        </div>
+        <div className="mx-auto mt-10 max-w-xl">
+          <h2 className="font-display text-2xl font-extrabold sm:text-3xl">
+            TENHA SEU CATÁLOGO COMPLETO!
+          </h2>
+          <p className="mt-4 font-display text-5xl font-extrabold text-primary">{price}</p>
+          <p className="mt-2 text-lg font-bold text-primary">VITALÍCIO</p>
+          <p className="mt-3 text-muted-foreground">Pagamento único, sem mensalidade.</p>
+          <div className="mt-7">
+            <Action
+              url={PAYMENT_URL}
+              className="sales-purchase btn-shine text-primary-foreground"
+              label="Comprar Vitrine Criativa"
+            >
+              <ShoppingBag className="h-5 w-5" />
+              QUERO COMPRAR AGORA
+            </Action>
+          </div>
+          <section className="mt-10 border-t border-border pt-8" aria-labelledby="cadastro-title">
+            <h3 id="cadastro-title" className="font-display text-2xl font-extrabold">
+              COMPROU? AGORA É SÓ FINALIZAR SEU CADASTRO!
+            </h3>
+            <p className="mt-4 leading-relaxed text-muted-foreground">
+              Depois que efetuar a compra, entre em contato com a gente pelo WhatsApp e envie o
+              comprovante de pagamento para criarmos o seu cadastro e liberarmos seu acesso ao
+              Vitrine Criativa.
+            </p>
+            <div className="mt-6">
+              <Action
+                url={WHATSAPP_URL}
+                className="h-12 rounded-full bg-contact px-6 font-bold text-contact-foreground hover:bg-accent hover:text-accent-foreground"
+                label="Enviar comprovante pelo WhatsApp"
+              >
+                <WhatsAppIcon />
+                Enviar comprovante pelo WhatsApp
+              </Action>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <footer className="border-t border-border px-5 py-9 text-center text-sm font-semibold">
+        Vitrine Criativa — por Meell Criativa
       </footer>
+      <nav className="sales-actions" aria-label="Compra e atendimento">
+        <Action
+          url={PAYMENT_URL}
+          className="sales-purchase btn-shine text-primary-foreground"
+          label="Comprar Vitrine Criativa"
+        >
+          <ShoppingBag />
+          QUERO COMPRAR AGORA
+        </Action>
+        <Action
+          url={WHATSAPP_URL}
+          className="sales-contact"
+          label="Conversar com a Meell Criativa pelo WhatsApp"
+        >
+          <WhatsAppIcon />
+        </Action>
+      </nav>
     </main>
   );
 }
