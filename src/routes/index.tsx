@@ -20,6 +20,7 @@ import {
 import mascot from "@/assets/mascote-transparente.webp";
 import presentation from "@/assets/apresentacao.png.asset.json";
 import benefits from "@/assets/beneficios.png.asset.json";
+import saleNotification from "@/assets/nova-venda.jpg.asset.json";
 import demonstration from "@/assets/demonstracao.mp4.asset.json";
 import offer from "@/assets/oferta.png.asset.json";
 
@@ -183,6 +184,41 @@ function Index() {
           />
         </div>
       </section>
+
+      <figure className="sales-section mx-auto max-w-2xl">
+        <img
+          src={saleNotification.url}
+          width={saleNotification.width}
+          height={saleNotification.height}
+          alt="A mascote da Vitrine Criativa aponta para um celular com duas notificações de novos pedidos."
+          loading="lazy"
+          className="sales-media mx-auto max-w-md shadow-card"
+        />
+        <figcaption className="mx-auto mt-6 max-w-xl space-y-4 leading-relaxed">
+          <h2 className="text-center font-display text-2xl font-extrabold text-primary sm:text-3xl">
+            🔔 NOVA VENDA! Você fica sabendo na hora! 💖
+          </h2>
+          <p>
+            Com o <strong>Vitrine Criativa</strong>, cada nova venda gera uma notificação para você
+            acompanhar seus pedidos em tempo real!
+          </p>
+          <p>
+            Assim que um cliente realizar uma compra, você recebe um aviso no seu celular, sabendo
+            quem comprou e podendo acessar sua loja para conferir os detalhes do pedido.
+          </p>
+          <p>✨ Não precisa ficar entrando no site toda hora para verificar se vendeu!</p>
+          <p>
+            <strong>
+              Mais praticidade, agilidade e tranquilidade para acompanhar suas vendas de onde
+              estiver.
+            </strong>{" "}
+            🛍️💗
+          </p>
+          <p>
+            <strong>Vitrine Criativa — sua loja sempre pertinho de você!</strong>
+          </p>
+        </figcaption>
+      </figure>
 
       <section className="sales-section bg-secondary/40 text-center">
         <h2 className="font-display text-3xl font-extrabold sm:text-4xl">
