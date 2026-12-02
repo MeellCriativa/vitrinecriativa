@@ -73,6 +73,9 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
+const shareImageUrl = "https://vitrinecriativa.lovable.app/vitrine-criativa-social.jpg";
+const shareImageAlt = "Sacola rosa com um coração e o nome Vitrine Criativa";
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     meta: [
@@ -92,7 +95,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Conheça o Vitrine Criativa, seu programa completo para criar e personalizar seu catálogo digital.",
       },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: shareImageUrl },
+      { property: "og:image:type", content: "image/jpeg" },
+      { property: "og:image:width", content: "600" },
+      { property: "og:image:height", content: "600" },
+      { property: "og:image:alt", content: shareImageAlt },
+      { name: "twitter:card", content: "summary" },
+      { name: "twitter:image", content: shareImageUrl },
+      { name: "twitter:image:alt", content: shareImageAlt },
       { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
@@ -106,7 +116,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.ico?v=2", type: "image/x-icon", sizes: "16x16 32x32 48x48" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
     ],
   }),
   shellComponent: RootShell,
