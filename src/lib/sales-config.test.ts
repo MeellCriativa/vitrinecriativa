@@ -1,6 +1,13 @@
 import { describe, test } from "node:test";
 import { strict as assert } from "node:assert";
-import { OFFER, isConfiguredUrl } from "./sales-config";
+import {
+  OFFER,
+  WHATSAPP_PHONE,
+  WHATSAPP_PURCHASE_MESSAGE,
+  WHATSAPP_PURCHASE_URL,
+  WHATSAPP_URL,
+  isConfiguredUrl,
+} from "./sales-config";
 
 describe("oferta vitalícia", () => {
   test("custa R$ 49,90", () => {
@@ -16,5 +23,24 @@ describe("oferta vitalícia", () => {
     assert.equal(isConfiguredUrl(""), false);
     assert.equal(isConfiguredUrl("javascript:alert(1)"), false);
     assert.equal(isConfiguredUrl("https://wa.me/5511999999999"), true);
+  });
+});
+
+describe("whatsapp de cadastro", () => {
+  test("usa o número informado pela Meell", () => {
+    assert.equal(WHATSAPP_PHONE, "5551985165608");
+    assert.equal(WHATSAPP_URL, "https://wa.me/5551985165608");
+  });
+
+  test("leva a mensagem de compra pronta", () => {
+    assert.equal(
+      WHATSAPP_PURCHASE_MESSAGE,
+      "Efetuei a compra, quero criar meu cadastro!\n\nE-mail:\nSenha:",
+    );
+    assert.equal(
+      WHATSAPP_PURCHASE_URL,
+      `${WHATSAPP_URL}?text=${encodeURIComponent(WHATSAPP_PURCHASE_MESSAGE)}`,
+    );
+    assert.equal(isConfiguredUrl(WHATSAPP_PURCHASE_URL), true);
   });
 });

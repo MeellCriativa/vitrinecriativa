@@ -1,8 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ShoppingBag, Heart } from "lucide-react";
 import type { ReactNode } from "react";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
-import { OFFER, PAYMENT_URL, WHATSAPP_URL, isConfiguredUrl } from "@/lib/sales-config";
+import { FAQ_ITEMS } from "@/lib/faq";
+import {
+  OFFER,
+  PAYMENT_URL,
+  WHATSAPP_PURCHASE_URL,
+  WHATSAPP_URL,
+  isConfiguredUrl,
+} from "@/lib/sales-config";
 import mascot from "@/assets/mascote.png.asset.json";
 import presentation from "@/assets/apresentacao.png.asset.json";
 import benefits from "@/assets/beneficios.png.asset.json";
@@ -48,12 +61,7 @@ function Action({
 }) {
   if (!isConfiguredUrl(url)) {
     return (
-      <Button
-        disabled
-        className={className}
-        aria-label={label}
-        title="Link de pagamento ainda não informado"
-      >
+      <Button disabled className={className} aria-label={label} title="Link ainda não informado">
         {children}
       </Button>
     );
@@ -103,7 +111,7 @@ function Index() {
       <header className="sales-intro animate-fade-up">
         <p className="mb-4 text-sm font-bold text-primary">
           <TypewriterText text="por Meell Criativa" delay={0.3} />{" "}
-          <Heart className="inline h-4 w-4" />
+          <Heart className="inline h-4 w-4 fill-current text-pink-deep" aria-hidden="true" />
         </p>
         <h1 className="font-display font-extrabold text-primary">
           <TypewriterText text="Vitrine Criativa" delay={1.4} />
@@ -167,6 +175,53 @@ function Index() {
         />
       </section>
 
+      <section id="faq" className="sales-section" aria-labelledby="faq-title">
+        <div className="mx-auto max-w-2xl">
+          <div className="text-center">
+            <h2 id="faq-title" className="font-display text-3xl font-extrabold sm:text-4xl">
+              AINDA TEM DÚVIDAS?
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
+              Confira as respostas para conhecer melhor o Vitrine Criativa e descobrir como ele pode
+              facilitar seu trabalho!
+            </p>
+          </div>
+
+          <Accordion type="single" collapsible className="mt-8 space-y-3">
+            {FAQ_ITEMS.map((item, index) => (
+              <AccordionItem
+                key={item.question}
+                value={`faq-${index}`}
+                className="overflow-hidden rounded-2xl border border-border/70 bg-card/85 shadow-card"
+              >
+                <AccordionTrigger className="px-5 py-4 text-left font-display text-base font-bold text-foreground transition-colors hover:bg-secondary/60 hover:no-underline data-[state=open]:text-primary sm:text-lg">
+                  {item.question}
+                </AccordionTrigger>
+                <AccordionContent className="px-5 pb-5 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                  <p>{item.answer}</p>
+                  {item.bullets ? (
+                    <ul className="mt-3 space-y-2">
+                      {item.bullets.map((bullet) => (
+                        <li key={bullet.label} className="flex gap-2">
+                          <span
+                            aria-hidden="true"
+                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary"
+                          />
+                          <span>
+                            <strong className="font-bold text-foreground">{bullet.label}:</strong>{" "}
+                            {bullet.text}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+      </section>
+
       <section id="oferta" className="sales-section text-center">
         <div className="mx-auto max-w-2xl">
           <img
@@ -206,12 +261,12 @@ function Index() {
             </p>
             <div className="mt-6">
               <Action
-                url={WHATSAPP_URL}
-                className="h-12 rounded-full bg-contact px-6 font-bold text-contact-foreground hover:bg-accent hover:text-accent-foreground"
-                label="Enviar comprovante pelo WhatsApp"
+                url={WHATSAPP_PURCHASE_URL}
+                className="h-auto min-h-12 whitespace-normal rounded-full bg-contact px-6 py-3 text-center text-sm font-bold leading-snug text-contact-foreground hover:bg-accent hover:text-accent-foreground sm:text-base"
+                label="Efetuei a compra, quero criar meu cadastro pelo WhatsApp"
               >
                 <WhatsAppIcon />
-                Enviar comprovante pelo WhatsApp
+                Efetuei a compra, quero criar meu cadastro!
               </Action>
             </div>
           </section>

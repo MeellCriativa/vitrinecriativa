@@ -381,14 +381,23 @@
   white-space: pre;
 }
 .typewriter-character {
-  visibility: hidden;
-  animation: typewriter-reveal 0.001s step-end forwards;
+  display: inline-block;
+  opacity: 1;
+  animation: typewriter-reveal 0.08s linear both;
 }
 @keyframes typewriter-reveal {
-  to { visibility: visible; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .typewriter-character { visibility: visible; }
+  .typewriter-character {
+    opacity: 1;
+    animation: none;
+  }
   *,
   *::before,
   *::after {
