@@ -129,7 +129,7 @@ function Index() {
   const typewriterCycle = useTypewriterCycle(TITLE_TYPING_INTERVAL_MS);
 
   return (
-    <main className="sales-page overflow-x-clip bg-background">
+    <main className="sales-page overflow-x-clip bg-background text-center">
       <header className="sales-intro animate-fade-up">
         <div key={typewriterCycle}>
           <p className="mb-4 text-sm font-bold text-primary">
@@ -259,23 +259,17 @@ function Index() {
                 value={`faq-${index}`}
                 className="overflow-hidden rounded-2xl border border-border/70 bg-card/85 shadow-card"
               >
-                <AccordionTrigger className="px-5 py-4 text-left font-display text-base font-bold text-foreground transition-colors hover:bg-secondary/60 hover:no-underline data-[state=open]:text-primary sm:text-lg">
+                <AccordionTrigger className="relative justify-center px-12 py-4 text-center font-display text-base font-bold text-foreground transition-colors hover:bg-secondary/60 hover:no-underline data-[state=open]:text-primary sm:text-lg [&>svg]:absolute [&>svg]:right-5">
                   {item.question}
                 </AccordionTrigger>
                 <AccordionContent className="px-5 pb-5 text-sm leading-relaxed text-muted-foreground sm:text-base">
                   <p>{item.answer}</p>
                   {item.bullets ? (
-                    <ul className="mt-3 space-y-2">
+                    <ul className="mt-3 list-inside list-disc space-y-2 marker:text-primary">
                       {item.bullets.map((bullet) => (
-                        <li key={bullet.label} className="flex gap-2">
-                          <span
-                            aria-hidden="true"
-                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary"
-                          />
-                          <span>
-                            <strong className="font-bold text-foreground">{bullet.label}:</strong>{" "}
-                            {bullet.text}
-                          </span>
+                        <li key={bullet.label}>
+                          <strong className="font-bold text-foreground">{bullet.label}:</strong>{" "}
+                          {bullet.text}
                         </li>
                       ))}
                     </ul>
