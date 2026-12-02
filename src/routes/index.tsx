@@ -18,6 +18,7 @@ import {
   isConfiguredUrl,
 } from "@/lib/sales-config";
 import mascot from "@/assets/mascote-transparente.webp";
+import customerVideos from "@/assets/videos-clientes.asset.json";
 import presentation from "@/assets/apresentacao.png.asset.json";
 import benefits from "@/assets/beneficios.png.asset.json";
 import saleNotification from "@/assets/nova-venda.jpg.asset.json";
@@ -128,7 +129,16 @@ function Index() {
   const typewriterCycle = useTypewriterCycle(TITLE_TYPING_INTERVAL_MS);
 
   return (
-    <main className="sales-page overflow-x-clip bg-background text-center">
+    <main
+      className="sales-page overflow-x-clip bg-background text-center"
+      onPlayCapture={(event) => {
+        const playing = event.target;
+        if (!(playing instanceof HTMLVideoElement)) return;
+        for (const video of event.currentTarget.querySelectorAll("video")) {
+          if (video !== playing && !video.paused) video.pause();
+        }
+      }}
+    >
       <header className="sales-intro animate-fade-up">
         <div key={typewriterCycle}>
           <p className="mb-4 text-sm font-bold text-primary">
@@ -154,6 +164,41 @@ function Index() {
           />
         </div>
       </header>
+
+      <section className="sales-section" aria-labelledby="clientes-title">
+        <h2
+          id="clientes-title"
+          className="font-display text-3xl font-extrabold text-primary sm:text-4xl"
+        >
+          Cada vitrine, uma história
+        </h2>
+        <div className="mx-auto mt-8 grid max-w-4xl gap-6 md:grid-cols-2">
+          {customerVideos.map((video) => (
+            <figure
+              key={video.url}
+              className="mx-auto w-full max-w-md overflow-hidden rounded-2xl border border-border bg-card shadow-card"
+            >
+              <video
+                src={video.url}
+                poster={video.poster}
+                width={478}
+                height={850}
+                controls
+                playsInline
+                preload="none"
+                aria-label={video.title}
+                className="block h-auto w-full"
+              />
+              <figcaption className="px-5 py-5">
+                <h3 className="font-display text-xl font-bold">{video.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                  {video.description}
+                </p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
 
       <section
         className="sales-section bg-secondary/40"
