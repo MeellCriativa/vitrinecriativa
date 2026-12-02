@@ -376,7 +376,19 @@
     font-size: 12px;
   }
 }
+.typewriter-word {
+  display: inline-block;
+  white-space: pre;
+}
+.typewriter-character {
+  visibility: hidden;
+  animation: typewriter-reveal 0.001s step-end forwards;
+}
+@keyframes typewriter-reveal {
+  to { visibility: visible; }
+}
 @media (prefers-reduced-motion: reduce) {
+  .typewriter-character { visibility: visible; }
   *,
   *::before,
   *::after {

@@ -67,6 +67,33 @@ function Action({
   );
 }
 
+function TypewriterText({ text, delay }: { text: string; delay: number }) {
+  let characterIndex = 0;
+  return (
+    <span className="typewriter-text">
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true">
+        {text.split(/(\s+)/).map((word, wordIndex) => (
+          <span className="typewriter-word" key={wordIndex}>
+            {Array.from(word).map((character) => {
+              const index = characterIndex++;
+              return (
+                <span
+                  className="typewriter-character"
+                  key={index}
+                  style={{ animationDelay: `${delay + index * 0.055}s` }}
+                >
+                  {character}
+                </span>
+              );
+            })}
+          </span>
+        ))}
+      </span>
+    </span>
+  );
+}
+
 function Index() {
   const price = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(
     OFFER.priceInCents / 100,
@@ -75,10 +102,15 @@ function Index() {
     <main className="sales-page overflow-x-clip bg-background">
       <header className="sales-intro animate-fade-up">
         <p className="mb-4 text-sm font-bold text-primary">
-          por Meell Criativa <Heart className="inline h-4 w-4" />
+          <TypewriterText text="por Meell Criativa" delay={0.3} />{" "}
+          <Heart className="inline h-4 w-4" />
         </p>
-        <h1 className="font-display font-extrabold text-primary">Vitrine Criativa</h1>
-        <p className="mt-4 text-lg font-semibold sm:text-xl">Seu programa de catálogo completo!</p>
+        <h1 className="font-display font-extrabold text-primary">
+          <TypewriterText text="Vitrine Criativa" delay={1.4} />
+        </h1>
+        <p className="mt-4 text-lg font-semibold sm:text-xl">
+          <TypewriterText text="Seu programa de catálogo completo!" delay={2.5} />
+        </p>
         <img
           src={mascot.url}
           width={1070}
