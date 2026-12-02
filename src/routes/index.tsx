@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ShoppingBag, Heart } from "lucide-react";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import {
   Accordion,
   AccordionContent,
@@ -12,11 +12,12 @@ import { FAQ_ITEMS } from "@/lib/faq";
 import {
   OFFER,
   PAYMENT_URL,
+  TITLE_TYPING_INTERVAL_MS,
   WHATSAPP_PURCHASE_URL,
   WHATSAPP_URL,
   isConfiguredUrl,
 } from "@/lib/sales-config";
-import mascot from "@/assets/mascote.png.asset.json";
+import mascot from "@/assets/mascote-transparente.webp";
 import presentation from "@/assets/apresentacao.png.asset.json";
 import benefits from "@/assets/beneficios.png.asset.json";
 import demonstration from "@/assets/demonstracao.mp4.asset.json";
@@ -102,31 +103,56 @@ function TypewriterText({ text, delay }: { text: string; delay: number }) {
   );
 }
 
+/**
+ * Retypes the hero title on a loop: the whole typewriter group is remounted so
+ * the CSS delays replay from the first character.
+ */
+function useTypewriterCycle(intervalMs: number) {
+  const [cycle, setCycle] = useState(0);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const id = window.setInterval(() => setCycle((current) => current + 1), intervalMs);
+    return () => window.clearInterval(id);
+  }, [intervalMs]);
+
+  return cycle;
+}
+
 function Index() {
   const price = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(
     OFFER.priceInCents / 100,
   );
+  const typewriterCycle = useTypewriterCycle(TITLE_TYPING_INTERVAL_MS);
+
   return (
     <main className="sales-page overflow-x-clip bg-background">
       <header className="sales-intro animate-fade-up">
-        <p className="mb-4 text-sm font-bold text-primary">
-          <TypewriterText text="por Meell Criativa" delay={0.3} />{" "}
-          <Heart className="inline h-4 w-4 fill-current text-pink-deep" aria-hidden="true" />
-        </p>
-        <h1 className="font-display font-extrabold text-primary">
-          <TypewriterText text="Vitrine Criativa" delay={1.4} />
-        </h1>
-        <p className="mt-4 text-lg font-semibold sm:text-xl">
-          <TypewriterText text="Seu programa de catálogo completo!" delay={2.5} />
-        </p>
-        <img
-          src={mascot.url}
-          width={1070}
-          height={1470}
-          alt="Mascote da Meell Criativa com cabelo rosa e blusa rosa"
-          className="sales-mascot"
-          fetchPriority="high"
-        />
+        <div key={typewriterCycle}>
+          <p className="mb-4 text-sm font-bold text-primary">
+            <TypewriterText text="por Meell Criativa" delay={0.3} />{" "}
+            <Heart className="inline h-4 w-4 fill-current text-pink-deep" aria-hidden="true" />
+          </p>
+          <h1 className="font-display font-extrabold text-primary">
+            <TypewriterText text="Vitrine Criativa" delay={1.4} />
+          </h1>
+          <p className="mt-4 text-lg font-semibold sm:text-xl">
+            <TypewriterText text="Seu programa de catálogo completo!" delay={2.5} />
+          </p>
+        </div>
+        <div className="sales-mascot-wrap">
+          <div className="sales-mascot-glow" aria-hidden="true" />
+          <img
+            src={mascot}
+            width={720}
+            height={989}
+            alt="Mascote da Meell Criativa com cabelo rosa e blusa rosa"
+            className="sales-mascot"
+            fetchPriority="high"
+          />
+        </div>
       </header>
 
       <section
@@ -168,8 +194,11 @@ function Index() {
         <video
           src={demonstration.url}
           controls
+          autoPlay
+          loop
+          muted
           playsInline
-          preload="metadata"
+          preload="auto"
           className="sales-video"
           aria-label="Vídeo demonstrativo do Vitrine Criativa"
         />
@@ -230,7 +259,7 @@ function Index() {
             height={1426}
             alt="Tenha um catálogo completo por R$ 49,90 vitalício — Meell Criativa"
             loading="lazy"
-            className="sales-media shadow-card"
+            className="sales-media sales-offer shadow-card"
           />
         </div>
         <div className="mx-auto mt-10 max-w-xl">

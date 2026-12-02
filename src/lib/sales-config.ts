@@ -15,6 +15,9 @@ export const OFFER = {
   recurring: false,
 } as const;
 
+/** Hero title retypes itself on this interval (30 seconds). */
+export const TITLE_TYPING_INTERVAL_MS = 30_000;
+
 export function isConfiguredUrl(value: string): boolean {
   try {
     return new URL(value).protocol === "https:";

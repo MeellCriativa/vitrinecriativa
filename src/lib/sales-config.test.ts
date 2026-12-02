@@ -2,6 +2,7 @@ import { describe, test } from "node:test";
 import { strict as assert } from "node:assert";
 import {
   OFFER,
+  TITLE_TYPING_INTERVAL_MS,
   WHATSAPP_PHONE,
   WHATSAPP_PURCHASE_MESSAGE,
   WHATSAPP_PURCHASE_URL,
@@ -42,5 +43,11 @@ describe("whatsapp de cadastro", () => {
       `${WHATSAPP_URL}?text=${encodeURIComponent(WHATSAPP_PURCHASE_MESSAGE)}`,
     );
     assert.equal(isConfiguredUrl(WHATSAPP_PURCHASE_URL), true);
+  });
+});
+
+describe("máquina de escrever do título", () => {
+  test("reinicia a cada 30 segundos", () => {
+    assert.equal(TITLE_TYPING_INTERVAL_MS, 30_000);
   });
 });
