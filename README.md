@@ -110,3 +110,73 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Meta Pixel
+
+O Meta Pixel só carrega após consentimento de marketing, uma vez por documento.
+Aceitar ou recusar é opcional para comprar. **Preferências de cookies** permite
+rever a escolha; a revogação alcança as outras abas da mesma origem. GPC ou DNT
+ativo prevalece sobre uma aceitação anterior. Sem JavaScript não há rastreamento.
+
+### Configuração
+
+O ID do Pixel fica na variável de ambiente `VITE_META_PIXEL_ID` — nunca no código.
+
+- **Local**: crie `.env` (não versionado) a partir de `.env.example`:
+
+  ```sh
+  cp .env.example .env
+  # valor fornecido: VITE_META_PIXEL_ID=1616946365350921
+  ```
+
+- **Lovable / produção**: cadastre `VITE_META_PIXEL_ID` nas variáveis de ambiente
+  de build do projeto. Sem um ID numérico o site funciona sem carregar o Pixel.
+
+Depois de alterar a variável, reinicie o `npm run dev` ou gere um novo build.
+
+### Eventos
+
+`PageView` acompanha a rota resolvida (caminho e consulta). Uma âncora como
+`#faq` não é outra página. Ao aceitar, registra-se apenas a página atual, sem
+reconstruir o histórico anterior. `ViewContent` ocorre quando a imagem da
+oferta entra na tela, uma vez por visualização da página.
+
+A landing não contém formulário de cadastro nem checkout. O WhatsApp abre uma
+conversa e “Comprar” abre a ficha do produto no catálogo externo. Nenhum desses
+cliques confirma uma conversão. Os eventos abaixo estão preparados em
+`src/lib/meta-pixel.ts`, mas **não estão ligados**
+aos sistemas externos:
+
+| Evento             | Sinal necessário no fluxo responsável                   |
+| ------------------ | ------------------------------------------------------- |
+| `Lead`             | Cadastro ou envio de formulário aceito.                 |
+| `InitiateCheckout` | Início efetivo da tentativa de checkout.                |
+| `AddPaymentInfo`   | Dados de pagamento informados e aceitos.                |
+| `Purchase`         | Pedido com pagamento aprovado, verificado pelo backend. |
+
+`trackConfirmedConversion` recebe o nome de uma das três primeiras etapas e o
+UUID estável da tentativa. `Purchase` tem entrada separada:
+`trackVerifiedPurchase(orderId, checkoutToken)`. Para ligá-la no checkout, o
+chamador precisa estar no fluxo da oferta Vitrine Criativa e possuir a sessão
+do pedido; **não instalar globalmente nas vendas de outros lojistas**. O adaptador
+consulta `payments?action=payment_status` do backend configurado no build do
+checkout (`VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, chave pública).
+Não requer credencial privada nem alteração na função. Envia `{value, currency:
+"BRL"}` somente para o mesmo pedido, liquidado, aprovado/capturado, com total
+positivo em BRL. Não pede `refresh`, não captura nem cria pagamento. A landing
+não lê tokens de query string, não recebe callbacks de outros sites e não
+compartilha o consentimento local automaticamente com outra origem.
+
+A deduplicação usa UUID por evento/pedido e `eventID` estável; armazenamento
+local cobre recargas e Web Locks coordenam abas quando disponíveis. O payload
+não inclui dados de formulário, cartão ou token. Como o SDK também lê a URL e o
+referenciador, o rastreamento é bloqueado em endereços com parâmetros fora da
+lista de campanha (`utm_source/medium/campaign/term/content/id`, `fbclid`) ou
+do catálogo (`produto` e `valor`, somente UUIDs públicos). Não
+incluir dados pessoais nos nomes de campanhas.
+
+No Gerenciador de Eventos, conferir a fonte de dados e eventuais permissões
+de tráfego do domínio. Não configurar eventos automáticos por clique que
+dupliquem os eventos do código, nem correspondência avançada automática com
+dados de clientes. A confirmação de recebimento em “Testar eventos” depende
+de um ambiente autorizado com o Pixel habilitado e consentimento concedido.

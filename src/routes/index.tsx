@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { FAQ_ITEMS } from "@/lib/faq";
+import { useViewContentOnce } from "@/hooks/use-view-content-once";
 import {
   OFFER,
   PAYMENT_URL,
@@ -137,6 +138,7 @@ function Index() {
     OFFER.priceInCents / 100,
   );
   const typewriterCycle = useTypewriterCycle(TITLE_TYPING_INTERVAL_MS);
+  const offerRef = useViewContentOnce<HTMLImageElement>();
 
   return (
     <main
@@ -334,6 +336,7 @@ function Index() {
       <section id="oferta" className="sales-section text-center">
         <div className="mx-auto max-w-2xl">
           <img
+            ref={offerRef}
             src={offer.url}
             width={1078}
             height={1426}

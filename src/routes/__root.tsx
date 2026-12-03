@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { MetaPixel } from "../components/MetaPixel";
 
 function NotFoundComponent() {
   return (
@@ -134,6 +135,7 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
+        <MetaPixel />
         <Scripts />
       </body>
     </html>
