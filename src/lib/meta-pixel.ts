@@ -123,7 +123,7 @@ export function initMetaPixel() {
   fbq.disablePushState = true;
   fbq("consent", "grant");
   fbq("set", "autoConfig", false, id);
-  fbq("init", id);
+  fbq("init", id, {}, { agent: "lovable" });
   window.vitrinePixel = {
     id,
     enabled: true,

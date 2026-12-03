@@ -129,7 +129,7 @@ describe("Pixel da página de vendas", () => {
     );
     assert.deepEqual(
       window.fbq?.queue?.filter((c) => c[0] === "init"),
-      [["init", pixelId]],
+      [["init", pixelId, {}, { agent: "lovable" }]],
     );
     assert.deepEqual(
       events().map((c) => c[2]),

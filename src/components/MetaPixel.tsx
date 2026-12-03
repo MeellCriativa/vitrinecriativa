@@ -1,7 +1,7 @@
 import { useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
-import { saveMarketingConsent, useMarketingConsent } from "@/lib/marketing-consent";
+import { bannerNeeded, saveMarketingConsent, useMarketingConsent } from "@/lib/marketing-consent";
 import { getPixelId, trackPageView } from "@/lib/meta-pixel";
 
 /**
@@ -31,7 +31,7 @@ export function MetaPixel() {
       <button type="button" className="underline" onClick={() => setEditing(true)}>
         Preferências de cookies
       </button>
-      {(consent === "undecided" || editing) && (
+      {((consent === "undecided" && bannerNeeded()) || editing) && (
         <section
           aria-label="Cookies de marketing"
           className="fixed inset-x-3 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-50 mx-auto max-h-[60dvh] max-w-md overflow-y-auto rounded-xl border bg-card p-4 text-left shadow-lg"

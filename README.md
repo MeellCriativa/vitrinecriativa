@@ -126,7 +126,7 @@ O ID do Pixel fica na variável de ambiente `VITE_META_PIXEL_ID` — nunca no c�
 
   ```sh
   cp .env.example .env
-  # valor fornecido: VITE_META_PIXEL_ID=1616946365350921
+  # valor fornecido: VITE_META_PIXEL_ID=1444679157372640
   ```
 
 - **Lovable / produção**: `npm run build` usa o modo `production` do Vite e lê
