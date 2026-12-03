@@ -129,8 +129,9 @@ O ID do Pixel fica na variável de ambiente `VITE_META_PIXEL_ID` — nunca no c�
   # valor fornecido: VITE_META_PIXEL_ID=1616946365350921
   ```
 
-- **Lovable / produção**: cadastre `VITE_META_PIXEL_ID` nas variáveis de ambiente
-  de build do projeto. Sem um ID numérico o site funciona sem carregar o Pixel.
+- **Lovable / produção**: `npm run build` usa o modo `production` do Vite e lê
+  `VITE_META_PIXEL_ID` do `.env.production` versionado na raiz. Esse arquivo
+  contém apenas o ID público do Pixel; não é necessário cadastrá-lo em Secrets.
 
 Depois de alterar a variável, reinicie o `npm run dev` ou gere um novo build.
 
