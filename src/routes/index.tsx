@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ShoppingBag, Heart } from "lucide-react";
-import { useEffect, useState, type ReactNode, type SyntheticEvent } from "react";
+import { useEffect, useState, type ReactNode, type RefObject, type SyntheticEvent } from "react";
 import {
   Accordion,
   AccordionContent,
@@ -78,6 +78,81 @@ function Action({
   );
 }
 
+const price = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(
+  OFFER.priceInCents / 100,
+);
+
+/**
+ * Bloco de preço reutilizável: banner da oferta, valor e botão de compra.
+ * O banner também é um link direto para o checkout quando a URL está configurada.
+ */
+function PriceSection({
+  id,
+  heading,
+  imageRef,
+  className,
+  children,
+}: {
+  id?: string;
+  heading: string;
+  imageRef?: RefObject<HTMLImageElement | null>;
+  className?: string;
+  children?: ReactNode;
+}) {
+  const banner = (
+    <img
+      ref={imageRef}
+      src={offer.url}
+      width={1078}
+      height={1426}
+      alt="Tenha um catálogo completo por R$ 49,90 vitalício — Meell Criativa"
+      loading="lazy"
+      className="sales-media sales-offer shadow-card"
+    />
+  );
+
+  return (
+    <section
+      id={id}
+      className={`sales-section sales-price-section text-center${className ? ` ${className}` : ""}`}
+    >
+      <div className="mx-auto max-w-2xl">
+        {isConfiguredUrl(PAYMENT_URL) ? (
+          <a
+            href={PAYMENT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="offer-banner-link"
+            aria-label="Ir direto para a compra do Vitrine Criativa"
+            title="Comprar agora"
+          >
+            {banner}
+          </a>
+        ) : (
+          banner
+        )}
+      </div>
+      <div className="mx-auto mt-10 max-w-xl">
+        <h2 className="font-display text-2xl font-extrabold sm:text-3xl">{heading}</h2>
+        <p className="sales-price mt-4 font-display text-5xl font-extrabold">{price}</p>
+        <p className="mt-2 text-lg font-bold text-primary">VITALÍCIO</p>
+        <p className="mt-3 text-muted-foreground">Pagamento único, sem mensalidade.</p>
+        <div className="mt-7">
+          <Action
+            url={PAYMENT_URL}
+            className="sales-purchase btn-shine btn-glow text-primary-foreground"
+            label="Comprar Vitrine Criativa"
+          >
+            <ShoppingBag className="h-5 w-5" />
+            QUERO COMPRAR AGORA
+          </Action>
+        </div>
+        {children}
+      </div>
+    </section>
+  );
+}
+
 function TypewriterText({ text, delay }: { text: string; delay: number }) {
   let characterIndex = 0;
   return (
@@ -134,10 +209,8 @@ function pauseOtherAudibleVideos(event: SyntheticEvent<HTMLElement>) {
 }
 
 function Index() {
-  const price = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(
-    OFFER.priceInCents / 100,
-  );
   const typewriterCycle = useTypewriterCycle(TITLE_TYPING_INTERVAL_MS);
+  const previewOfferRef = useViewContentOnce<HTMLImageElement>();
   const offerRef = useViewContentOnce<HTMLImageElement>();
 
   return (
@@ -292,6 +365,13 @@ function Index() {
         />
       </section>
 
+      <PriceSection
+        id="comprar"
+        heading="GARANTA SEU ACESSO VITALÍCIO"
+        imageRef={previewOfferRef}
+        className="bg-secondary/40"
+      />
+
       <section id="faq" className="sales-section" aria-labelledby="faq-title">
         <div className="mx-auto max-w-2xl">
           <div className="text-center">
@@ -311,7 +391,7 @@ function Index() {
                 value={`faq-${index}`}
                 className="overflow-hidden rounded-2xl border border-border/70 bg-card/85 shadow-card"
               >
-                <AccordionTrigger className="relative justify-center px-12 py-4 text-center font-display text-base font-bold text-foreground transition-colors hover:bg-secondary/60 hover:no-underline data-[state=open]:text-primary sm:text-lg [&>svg]:absolute [&>svg]:right-5">
+                <AccordionTrigger className="faq-trigger relative justify-center px-12 py-4 text-center font-display text-base font-bold text-foreground transition-colors hover:bg-secondary/60 hover:no-underline data-[state=open]:text-primary sm:text-lg [&>svg]:absolute [&>svg]:right-5">
                   {item.question}
                 </AccordionTrigger>
                 <AccordionContent className="px-5 pb-5 text-sm leading-relaxed text-muted-foreground sm:text-base">
@@ -333,57 +413,28 @@ function Index() {
         </div>
       </section>
 
-      <section id="oferta" className="sales-section text-center">
-        <div className="mx-auto max-w-2xl">
-          <img
-            ref={offerRef}
-            src={offer.url}
-            width={1078}
-            height={1426}
-            alt="Tenha um catálogo completo por R$ 49,90 vitalício — Meell Criativa"
-            loading="lazy"
-            className="sales-media sales-offer shadow-card"
-          />
-        </div>
-        <div className="mx-auto mt-10 max-w-xl">
-          <h2 className="font-display text-2xl font-extrabold sm:text-3xl">
-            TENHA SEU CATÁLOGO COMPLETO!
-          </h2>
-          <p className="mt-4 font-display text-5xl font-extrabold text-primary">{price}</p>
-          <p className="mt-2 text-lg font-bold text-primary">VITALÍCIO</p>
-          <p className="mt-3 text-muted-foreground">Pagamento único, sem mensalidade.</p>
-          <div className="mt-7">
+      <PriceSection id="oferta" heading="TENHA SEU CATÁLOGO COMPLETO!" imageRef={offerRef}>
+        <section className="mt-10 border-t border-border pt-8" aria-labelledby="cadastro-title">
+          <h3 id="cadastro-title" className="font-display text-2xl font-extrabold">
+            COMPROU? AGORA É SÓ FINALIZAR SEU CADASTRO!
+          </h3>
+          <p className="mt-4 leading-relaxed text-muted-foreground">
+            Depois que efetuar a compra, entre em contato com a gente pelo WhatsApp e envie o
+            comprovante de pagamento para criarmos o seu cadastro e liberarmos seu acesso ao Vitrine
+            Criativa.
+          </p>
+          <div className="mt-6">
             <Action
-              url={PAYMENT_URL}
-              className="sales-purchase btn-shine text-primary-foreground"
-              label="Comprar Vitrine Criativa"
+              url={WHATSAPP_PURCHASE_URL}
+              className="btn-glow btn-glow-contact btn-shine h-auto min-h-12 whitespace-normal rounded-full bg-contact px-6 py-3 text-center text-sm font-bold leading-snug text-contact-foreground hover:bg-accent hover:text-accent-foreground sm:text-base"
+              label="Efetuei a compra, quero criar meu cadastro pelo WhatsApp"
             >
-              <ShoppingBag className="h-5 w-5" />
-              QUERO COMPRAR AGORA
+              <WhatsAppIcon />
+              Efetuei a compra, quero criar meu cadastro!
             </Action>
           </div>
-          <section className="mt-10 border-t border-border pt-8" aria-labelledby="cadastro-title">
-            <h3 id="cadastro-title" className="font-display text-2xl font-extrabold">
-              COMPROU? AGORA É SÓ FINALIZAR SEU CADASTRO!
-            </h3>
-            <p className="mt-4 leading-relaxed text-muted-foreground">
-              Depois que efetuar a compra, entre em contato com a gente pelo WhatsApp e envie o
-              comprovante de pagamento para criarmos o seu cadastro e liberarmos seu acesso ao
-              Vitrine Criativa.
-            </p>
-            <div className="mt-6">
-              <Action
-                url={WHATSAPP_PURCHASE_URL}
-                className="h-auto min-h-12 whitespace-normal rounded-full bg-contact px-6 py-3 text-center text-sm font-bold leading-snug text-contact-foreground hover:bg-accent hover:text-accent-foreground sm:text-base"
-                label="Efetuei a compra, quero criar meu cadastro pelo WhatsApp"
-              >
-                <WhatsAppIcon />
-                Efetuei a compra, quero criar meu cadastro!
-              </Action>
-            </div>
-          </section>
-        </div>
-      </section>
+        </section>
+      </PriceSection>
 
       <footer className="border-t border-border px-5 py-9 text-center text-sm font-semibold">
         Vitrine Criativa — por Meell Criativa
@@ -391,7 +442,7 @@ function Index() {
       <nav className="sales-actions" aria-label="Compra e atendimento">
         <Action
           url={PAYMENT_URL}
-          className="sales-purchase btn-shine text-primary-foreground"
+          className="sales-purchase btn-shine btn-glow text-primary-foreground"
           label="Comprar Vitrine Criativa"
         >
           <ShoppingBag />

@@ -359,6 +359,83 @@
   box-shadow: var(--shadow-soft);
   font-weight: 800;
 }
+/* Preço em destaque com gradiente da marca. */
+.sales-price {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 10px 22px oklch(0.62 0.19 305 / 22%));
+}
+/* Banner da oferta clicável: link direto para o checkout. */
+.offer-banner-link {
+  display: block;
+  position: relative;
+  border-radius: 20px;
+  transition:
+    transform 0.28s ease,
+    filter 0.28s ease;
+}
+.offer-banner-link .sales-offer {
+  transition: filter 0.28s ease;
+}
+.offer-banner-link:hover {
+  transform: translateY(-3px);
+  filter: saturate(112%);
+}
+.offer-banner-link:hover .sales-offer {
+  filter: drop-shadow(0 26px 38px oklch(0.62 0.15 310 / 30%));
+}
+.offer-banner-link:focus-visible {
+  outline: 3px solid oklch(0.62 0.19 305 / 55%);
+  outline-offset: 6px;
+}
+/* Brilho pulsante e resposta ao toque em todos os botões de ação. */
+.btn-glow {
+  --glow-color: oklch(0.62 0.19 305 / 55%);
+  animation: btn-glow 3.2s ease-in-out infinite;
+  transition:
+    transform 0.22s ease,
+    filter 0.22s ease;
+}
+.btn-glow-contact {
+  --glow-color: oklch(0.72 0.13 350 / 55%);
+}
+.btn-glow:hover {
+  transform: translateY(-2px) scale(1.02);
+  filter: brightness(1.05) saturate(1.08);
+}
+.btn-glow:active {
+  transform: translateY(0) scale(0.98);
+}
+.btn-glow:disabled {
+  animation: none;
+}
+@keyframes btn-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 0 var(--glow-color),
+      0 12px 28px -12px var(--glow-color);
+  }
+  50% {
+    box-shadow:
+      0 0 0 9px transparent,
+      0 20px 44px -10px var(--glow-color);
+  }
+}
+/* Perguntas do FAQ também respondem ao toque. */
+.faq-trigger {
+  border-radius: 1rem;
+}
+.faq-trigger:hover {
+  box-shadow:
+    0 0 0 1px oklch(0.62 0.19 305 / 18%),
+    0 10px 26px -18px oklch(0.62 0.19 305 / 60%);
+}
+.faq-trigger[data-state="open"] {
+  background: linear-gradient(135deg, oklch(0.94 0.04 320 / 85%), oklch(0.92 0.05 305 / 70%));
+}
 .sales-contact {
   width: 56px;
   height: 56px;
@@ -366,7 +443,9 @@
   background: var(--contact);
   color: var(--contact-foreground);
   box-shadow: var(--shadow-card);
-  animation: contact-float 5s ease-in-out infinite;
+  animation:
+    contact-float 5s ease-in-out infinite,
+    contact-ring 3.2s ease-in-out infinite;
 }
 .sales-contact:hover {
   background: var(--accent);
@@ -388,6 +467,19 @@
   }
   50% {
     transform: translateY(-4px);
+  }
+}
+@keyframes contact-ring {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 0 oklch(0.72 0.13 350 / 45%),
+      var(--shadow-card);
+  }
+  50% {
+    box-shadow:
+      0 0 0 10px transparent,
+      var(--shadow-card);
   }
 }
 @media (min-width: 768px) {
