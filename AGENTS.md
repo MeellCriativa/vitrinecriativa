@@ -11,3 +11,5 @@
 
 - Keep purchase and support URLs in `src/lib/sales-config.ts` and disable actions with unconfigured destinations; payment and support must remain independent and never use invented URLs.
 - Serve uploaded sales media through asset pointers and preserve their order and native proportions; this avoids repository binaries and cropped content.
+
+- Meta Pixel loads only with marketing consent; outside consent regions (EU/EEA, UK, CH, CA, unknown) consent defaults to granted with no banner, because the owner chose a regional banner.

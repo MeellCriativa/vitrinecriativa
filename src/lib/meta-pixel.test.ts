@@ -240,3 +240,17 @@ describe("Pixel da página de vendas", () => {
     assert.equal(scripts.length, 0);
   });
 });
+
+import { consentRequiredForCountry } from "./marketing-consent";
+
+describe("região do aviso de cookies", () => {
+  test("Brasil não precisa de aviso", () => {
+    assert.equal(consentRequiredForCountry("BR"), false);
+  });
+  test("Europa, Reino Unido e Canadá precisam de aviso", () => {
+    for (const c of ["DE", "GB", "CA"]) assert.equal(consentRequiredForCountry(c), true);
+  });
+  test("região desconhecida pede aviso", () => {
+    for (const c of [undefined, "XX", "T1"]) assert.equal(consentRequiredForCountry(c), true);
+  });
+});
