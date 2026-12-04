@@ -282,6 +282,13 @@ function Index() {
         </div>
       </section>
 
+      <PriceSection
+        id="comprar"
+        heading="GARANTA SEU ACESSO VITALÍCIO"
+        imageRef={previewOfferRef}
+        className="bg-secondary/40"
+      />
+
       <section
         className="sales-section bg-secondary/40"
         aria-label="Apresentação do Vitrine Criativa"
@@ -364,13 +371,6 @@ function Index() {
           aria-label="Vídeo demonstrativo do Vitrine Criativa"
         />
       </section>
-
-      <PriceSection
-        id="comprar"
-        heading="GARANTA SEU ACESSO VITALÍCIO"
-        imageRef={previewOfferRef}
-        className="bg-secondary/40"
-      />
 
       <section id="faq" className="sales-section" aria-labelledby="faq-title">
         <div className="mx-auto max-w-2xl">
