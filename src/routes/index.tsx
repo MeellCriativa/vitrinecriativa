@@ -220,6 +220,16 @@ function Index() {
       onPlayCapture={pauseOtherAudibleVideos}
       onVolumeChangeCapture={pauseOtherAudibleVideos}
     >
+      <nav className="sales-top-action" aria-label="Compra no topo">
+        <Action
+          url={PAYMENT_URL}
+          className="sales-top-purchase glass shadow-soft text-primary hover:bg-background/80"
+          label="Comprar Vitrine"
+        >
+          <ShoppingBag aria-hidden="true" />
+          Comprar Vitrine
+        </Action>
+      </nav>
       <header className="sales-intro animate-fade-up">
         <div key={typewriterCycle}>
           <p className="mb-4 text-sm font-bold text-primary">
