@@ -1,5 +1,5 @@
 export const PAYMENT_URL: string =
-  "https://vitrine.meellcriativa.workers.dev/c/meell-criativa?produto=ef77ac78-c358-41a1-8041-7df85c6eff9c";
+  "https://vitrinecriativa.link/c/meell-criativa?produto=ef77ac78-c358-41a1-8041-7df85c6eff9c&checkout=1";
 
 export const WHATSAPP_PHONE: string = "5551985165608";
 export const WHATSAPP_URL: string = `https://wa.me/${WHATSAPP_PHONE}`;

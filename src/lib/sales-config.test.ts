@@ -2,6 +2,7 @@ import { describe, test } from "node:test";
 import { strict as assert } from "node:assert";
 import {
   OFFER,
+  PAYMENT_URL,
   TITLE_TYPING_INTERVAL_MS,
   WHATSAPP_PHONE,
   WHATSAPP_PURCHASE_MESSAGE,
@@ -11,6 +12,12 @@ import {
 } from "./sales-config";
 
 describe("oferta vitalícia", () => {
+  test("usa o checkout informado pela Meell", () => {
+    assert.equal(
+      PAYMENT_URL,
+      "https://vitrinecriativa.link/c/meell-criativa?produto=ef77ac78-c358-41a1-8041-7df85c6eff9c&checkout=1",
+    );
+  });
   test("custa R$ 49,90", () => {
     assert.equal(OFFER.priceInCents, 4990);
   });
