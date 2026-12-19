@@ -282,14 +282,87 @@
   pointer-events: none;
 }
 .sales-top-purchase {
+  position: relative;
+  overflow: hidden;
   width: 100%;
   height: calc(60px + env(safe-area-inset-top));
   max-width: 100%;
   border-radius: 0;
-  padding: env(safe-area-inset-top) 28px 0;
+  padding: env(safe-area-inset-top) 0 0;
   font-size: 16px;
   font-weight: 800;
   pointer-events: auto;
+  background: linear-gradient(110deg, oklch(1 0 0 / 70%), oklch(0.92 0.05 305 / 75%), oklch(0.93 0.06 350 / 70%));
+  box-shadow: 0 4px 24px oklch(0.62 0.19 305 / 30%), inset 0 -1px 0 oklch(1 0 0 / 85%);
+}
+.sales-top-purchase::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, oklch(1 0 0 / 85%) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: purchase-shimmer 4s ease-in-out infinite;
+  pointer-events: none;
+}
+.sales-purchase-track {
+  display: flex;
+  flex-shrink: 0;
+  width: max-content;
+  animation: purchase-scroll 24s linear infinite;
+}
+.sales-purchase-loop {
+  display: flex;
+  min-width: 100vw;
+  justify-content: space-around;
+}
+.sales-purchase-message {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 320px;
+  padding: 0 28px;
+  white-space: nowrap;
+  text-shadow: 0 0 16px oklch(1 0 0 / 90%);
+}
+.sales-motion-toggle {
+  position: absolute;
+  right: 8px;
+  top: calc(10px + env(safe-area-inset-top));
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.sales-motion-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+.sales-motion-toggle:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.sales-top-action[data-paused="true"] .sales-purchase-track,
+.sales-top-action[data-paused="true"] .sales-top-purchase::after {
+  animation-play-state: paused;
+}
+@keyframes purchase-scroll {
+  to { transform: translateX(-50%); }
+}
+@keyframes purchase-shimmer {
+  60%, 100% { transform: translateX(100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sales-purchase-track { animation: none; width: 100%; }
+  .sales-purchase-loop { min-width: 0; width: 100%; }
+  .sales-purchase-loop:nth-child(2),
+  .sales-purchase-message:not(:first-child),
+  .sales-motion-toggle { display: none; }
+  .sales-purchase-message { min-width: 0; padding: 0 12px; }
+  .sales-top-purchase::after { display: none; }
 }
 .sales-intro {
   padding: 44px 20px 32px;

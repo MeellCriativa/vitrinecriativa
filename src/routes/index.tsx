@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ShoppingBag, Heart } from "lucide-react";
+import { ShoppingBag, Heart, Pause, Play } from "lucide-react";
 import { useEffect, useState, type ReactNode, type RefObject, type SyntheticEvent } from "react";
 import {
   Accordion,
@@ -18,7 +18,7 @@ import {
   WHATSAPP_URL,
   isConfiguredUrl,
 } from "@/lib/sales-config";
-import mascot from "@/assets/mascote-transparente.webp";
+import mascot from "@/assets/mascote-natal.webp.asset.json";
 import customerVideos from "@/assets/videos-clientes.asset.json";
 import presentation from "@/assets/apresentacao.png.asset.json";
 import benefits from "@/assets/beneficios.png.asset.json";
@@ -210,6 +210,7 @@ function pauseOtherAudibleVideos(event: SyntheticEvent<HTMLElement>) {
 }
 
 function Index() {
+  const [purchaseMotionPaused, setPurchaseMotionPaused] = useState(false);
   const typewriterCycle = useTypewriterCycle(TITLE_TYPING_INTERVAL_MS);
   const previewOfferRef = useViewContentOnce<HTMLImageElement>();
   const offerRef = useViewContentOnce<HTMLImageElement>();
@@ -220,15 +221,32 @@ function Index() {
       onPlayCapture={pauseOtherAudibleVideos}
       onVolumeChangeCapture={pauseOtherAudibleVideos}
     >
-      <nav className="sales-top-action" aria-label="Compra no topo">
+      <nav className="sales-top-action" aria-label="Compra no topo" data-paused={purchaseMotionPaused}>
         <Action
           url={PAYMENT_URL}
           className="sales-top-purchase glass shadow-soft text-primary hover:bg-background/80"
           label="Comprar Vitrine"
         >
-          <ShoppingBag aria-hidden="true" />
-          Comprar Vitrine
+          <span className="sales-purchase-track" aria-hidden="true">
+            {[0, 1].map((copy) => (
+              <span className="sales-purchase-loop" key={copy}>
+                {[0, 1, 2, 3].map((item) => (
+                  <span className="sales-purchase-message" key={item}>
+                    <ShoppingBag /> Comprar agora · Vitrine Criativa <span>✦</span>
+                  </span>
+                ))}
+              </span>
+            ))}
+          </span>
         </Action>
+        <button
+          type="button"
+          className="sales-motion-toggle glass text-primary"
+          aria-label={purchaseMotionPaused ? "Retomar animação do botão" : "Pausar animação do botão"}
+          onClick={() => setPurchaseMotionPaused((paused) => !paused)}
+        >
+          {purchaseMotionPaused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
+        </button>
       </nav>
       <header className="sales-intro animate-fade-up">
         <div key={typewriterCycle}>
@@ -246,10 +264,10 @@ function Index() {
         <div className="sales-mascot-wrap">
           <div className="sales-mascot-glow" aria-hidden="true" />
           <img
-            src={mascot}
-            width={720}
-            height={989}
-            alt="Mascote da Meell Criativa com cabelo rosa e blusa rosa"
+            src={mascot.url}
+            width={1070}
+            height={1470}
+            alt="Mascote da Meell Criativa com cabelo rosa, blusa rosa e toquinha de Papai Noel"
             className="sales-mascot"
             fetchPriority="high"
           />
