@@ -188,7 +188,7 @@ function CountUp({ target }: { target: number }) {
         if (!entry?.isIntersecting) return;
         observer.disconnect();
         const start = performance.now();
-        const duration = 1800;
+        const duration = 1000;
 
         const tick = (now: number) => {
           const progress = Math.min((now - start) / duration, 1);
