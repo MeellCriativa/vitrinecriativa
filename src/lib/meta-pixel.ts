@@ -20,7 +20,6 @@ declare global {
       enabled: boolean;
       route: string | null;
       viewedOffer: boolean;
-      conversions: Set<string>;
     };
   }
 }
@@ -128,7 +127,6 @@ export function initMetaPixel() {
     enabled: true,
     route: null,
     viewedOffer: false,
-    conversions: new Set(),
   };
   subscribeMarketingConsent(revokeIfNeeded);
   return window.vitrinePixel;
@@ -171,93 +169,4 @@ export function trackInitiateCheckout(plan: { name: string; priceInCents: number
     { eventID },
   );
   return true;
-}
-
-// Para os fluxos que possuem confirmação própria. Usar UUIDs estáveis do registro
-// ou tentativa (nunca dados do comprador). A landing não recebe esses resultados.
-type CheckoutStep = "Lead" | "InitiateCheckout" | "AddPaymentInfo";
-
-async function sendConversion(
-  event: CheckoutStep | "Purchase",
-  id: string,
-  params: { value?: number; currency?: "BRL" },
-) {
-  const pixelId = getPixelId();
-  if (!pixelId || !allowedHere()) return false;
-  const eventID = `${event}:${id.toLowerCase()}`;
-  const key = `vitrine.pixel.${pixelId}.${eventID}`;
-  function sendOnce() {
-    const pixel = initMetaPixel();
-    if (!pixel || pixel.conversions.has(eventID)) return false;
-    try {
-      if (window.localStorage.getItem(key)) return false;
-    } catch {
-      // A memória do documento continua disponível com armazenamento bloqueado.
-    }
-    window.fbq!("trackSingle", pixel.id, event, params, { eventID });
-    pixel.conversions.add(eventID);
-    try {
-      window.localStorage.setItem(key, "1");
-    } catch {
-      // O eventID continua estável em uma nova tentativa.
-    }
-    return true;
-  }
-  // Impede duas abas de verificar/gravar a mesma chave simultaneamente.
-  return window.navigator.locks ? window.navigator.locks.request(key, sendOnce) : sendOnce();
-}
-
-export function trackConfirmedConversion(result: { event: CheckoutStep; id: string }) {
-  if (
-    !uuid.test(result.id) ||
-    !["Lead", "InitiateCheckout", "AddPaymentInfo"].includes(result.event)
-  )
-    return false;
-  return sendConversion(result.event, result.id, {});
-}
-
-/** O checkout desta oferta possui o token do comprador. Nunca usar um status
- * de URL, botão, armazenamento local ou mensagem como comprovante. */
-export async function trackVerifiedPurchase(orderId: string, checkoutToken: string) {
-  const backend = import.meta.env?.VITE_SUPABASE_URL;
-  const apiKey = import.meta.env?.VITE_SUPABASE_PUBLISHABLE_KEY;
-  if (
-    !getPixelId() ||
-    !uuid.test(orderId) ||
-    !checkoutToken ||
-    !backend ||
-    !apiKey ||
-    !allowedHere()
-  )
-    return false;
-  try {
-    const url = new URL("/functions/v1/payments?action=payment_status", backend);
-    if (url.protocol !== "https:") return false;
-    // Consulta autenticada pela sessão do pedido, sem refresh/captura.
-    const response = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", apikey: apiKey },
-      body: JSON.stringify({ order_id: orderId, checkout_token: checkoutToken }),
-      redirect: "error",
-      cache: "no-store",
-      credentials: "omit",
-      referrerPolicy: "no-referrer",
-    });
-    if (!response.ok) return false;
-    const receipt = await response.json();
-    if (
-      receipt?.success !== true ||
-      receipt.order_id !== orderId ||
-      receipt.settled !== true ||
-      !["approved", "captured"].includes(receipt.payment_status) ||
-      receipt.currency !== "BRL" ||
-      !Number.isFinite(receipt.total) ||
-      receipt.total <= 0
-    )
-      return false;
-    // sendConversion revalida consentimento inclusive se mudou durante o fetch.
-    return sendConversion("Purchase", orderId, { value: receipt.total, currency: "BRL" });
-  } catch {
-    return false;
-  }
 }

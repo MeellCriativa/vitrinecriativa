@@ -4,30 +4,13 @@ import { getMarketingConsent, saveMarketingConsent } from "./marketing-consent";
 import {
   getPixelId,
   initMetaPixel,
-  trackConfirmedConversion,
   trackInitiateCheckout,
   trackPageView,
-  trackVerifiedPurchase,
   trackViewContent,
 } from "./meta-pixel";
 
 const pixelId = "1616946365350921";
-const id = "d92bd7ca-bb03-4249-90c7-ff43d1a08e14";
-const config = {
-  VITE_META_PIXEL_ID: pixelId,
-  VITE_SUPABASE_URL: "https://checkout.example",
-  VITE_SUPABASE_PUBLISHABLE_KEY: "test-only",
-};
-const originalEnv = Object.fromEntries(Object.keys(config).map((key) => [key, process.env[key]]));
-const realFetch = globalThis.fetch;
-const receipt = {
-  success: true,
-  order_id: id,
-  payment_status: "approved",
-  settled: true,
-  currency: "BRL",
-  total: 41.9,
-};
+const originalPixelId = process.env["VITE_META_PIXEL_ID"];
 
 describe("Pixel da página de vendas", () => {
   const stored = new Map<string, string>();
@@ -58,25 +41,19 @@ describe("Pixel da página de vendas", () => {
   }
 
   beforeEach(() => {
-    Object.assign(process.env, config);
+    process.env["VITE_META_PIXEL_ID"] = pixelId;
     stored.clear();
     scripts.length = 0;
     browser();
-    globalThis.fetch = async () => {
-      throw new Error("Network disabled");
-    };
   });
   afterEach(() => {
     Reflect.deleteProperty(globalThis, "window");
     Reflect.deleteProperty(globalThis, "document");
-    for (const [key, value] of Object.entries(originalEnv)) {
-      if (value === undefined) delete process.env[key];
-      else process.env[key] = value;
-    }
-    globalThis.fetch = realFetch;
+    if (originalPixelId === undefined) delete process.env["VITE_META_PIXEL_ID"];
+    else process.env["VITE_META_PIXEL_ID"] = originalPixelId;
   });
 
-  test("default, recusa, GPC e DNT não carregam nem enfileiram o Pixel", async () => {
+  test("default, recusa, GPC e DNT não carregam nem enfileiram o Pixel", () => {
     assert.equal(getMarketingConsent(), "undecided");
     trackPageView("/");
     trackViewContent();
@@ -84,9 +61,6 @@ describe("Pixel da página de vendas", () => {
     saveMarketingConsent("denied");
     browser();
     assert.equal(getMarketingConsent(), "denied");
-    assert.equal(await trackConfirmedConversion({ event: "Lead", id }), false);
-    globalThis.fetch = async () => assert.fail("não consultar pedido sem consentimento");
-    assert.equal(await trackVerifiedPurchase(id, "sessao"), false);
     saveMarketingConsent("granted");
     for (const signal of [{ globalPrivacyControl: true }, { doNotTrack: "1" }]) {
       browser();
@@ -190,95 +164,6 @@ describe("Pixel da página de vendas", () => {
     trackPageView("/outra");
     assert.equal(scripts.length, 1);
     assert.deepEqual(events(), [["trackSingle", pixelId, "PageView"]]);
-  });
-
-  test("cada resultado de cadastro/checkout conta uma vez, sem campos livres nem atalho para Purchase", async () => {
-    saveMarketingConsent("granted");
-    for (const event of ["Lead", "InitiateCheckout", "AddPaymentInfo"] as const) {
-      assert.equal(await trackConfirmedConversion({ event, id: "cliente@example.org" }), false);
-      assert.equal(await trackConfirmedConversion({ event, id }), true);
-      assert.equal(await trackConfirmedConversion({ event, id }), false);
-      assert.deepEqual(events().at(-1), [
-        "trackSingle",
-        pixelId,
-        event,
-        {},
-        { eventID: `${event}:${id}` },
-      ]);
-    }
-    assert.equal(
-      // @ts-expect-error Simula entrada de JS fora do contrato TypeScript.
-      await trackConfirmedConversion({ event: "Purchase", id, paymentStatus: "approved" }),
-      false,
-    );
-  });
-
-  test("Purchase exige consulta bem-sucedida do pedido correto e total positivo em BRL", async () => {
-    saveMarketingConsent("granted");
-    assert.equal(await trackVerifiedPurchase(id, "sessao"), false); // offline
-    for (const overrides of [
-      ...["pending", "authorized", "refunded", "disputed", "failed", "cancelled"].map(
-        (payment_status) => ({ payment_status }),
-      ),
-      { success: false },
-      { settled: false },
-      { order_id: "outro" },
-      { currency: "USD" },
-      { total: undefined },
-      { total: null },
-      { total: 0 },
-      { total: -2 },
-    ]) {
-      globalThis.fetch = async () => Response.json({ ...receipt, ...overrides });
-      assert.equal(await trackVerifiedPurchase(id, "sessao"), false);
-    }
-    globalThis.fetch = async () => Response.json(receipt, { status: 403 });
-    assert.equal(await trackVerifiedPurchase(id, "sessao"), false);
-    assert.deepEqual(events(), []);
-    for (const payment_status of ["approved", "captured"]) {
-      stored.clear();
-      browser();
-      saveMarketingConsent("granted");
-      globalThis.fetch = async (url, init) => {
-        assert.equal(
-          String(url),
-          "https://checkout.example/functions/v1/payments?action=payment_status",
-        );
-        assert.deepEqual(JSON.parse(String(init?.body)), {
-          order_id: id,
-          checkout_token: "sessao",
-        });
-        return Response.json({ ...receipt, payment_status });
-      };
-      assert.deepEqual(
-        await Promise.all([
-          trackVerifiedPurchase(id, "sessao"),
-          trackVerifiedPurchase(id, "sessao"),
-        ]),
-        [true, false],
-      );
-      assert.deepEqual(events(), [
-        [
-          "trackSingle",
-          pixelId,
-          "Purchase",
-          { value: 41.9, currency: "BRL" },
-          { eventID: `Purchase:${id}` },
-        ],
-      ]);
-      browser();
-      assert.equal(await trackVerifiedPurchase(id, "sessao"), false);
-    }
-  });
-
-  test("consentimento retirado durante a confirmação impede Purchase", async () => {
-    saveMarketingConsent("granted");
-    globalThis.fetch = async () => {
-      saveMarketingConsent("denied");
-      return Response.json(receipt);
-    };
-    assert.equal(await trackVerifiedPurchase(id, "sessao"), false);
-    assert.equal(scripts.length, 0);
   });
 });
 

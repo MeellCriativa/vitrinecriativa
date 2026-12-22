@@ -146,29 +146,13 @@ A landing não contém formulário de cadastro nem checkout. Os links dos planos
 Anual e Vitalício abrem seus respectivos checkouts externos. Um clique real
 nesses links registra `InitiateCheckout` quando o Pixel está autorizado;
 isso indica uma tentativa, não confirma que o checkout carregou ou que houve
-pagamento. O contato geral pelo WhatsApp não dispara esse evento.
-
-| Evento             | Sinal necessário no fluxo responsável                   |
-| ------------------ | ------------------------------------------------------- |
-| `Lead`             | Cadastro ou envio de formulário aceito.                 |
-| `InitiateCheckout` | Clique em um destino de plano; não confirma pagamento.  |
-| `AddPaymentInfo`   | Dados de pagamento informados e aceitos.                |
-| `Purchase`         | Pedido com pagamento aprovado, verificado pelo backend. |
+pagamento. O contato geral pelo WhatsApp não dispara esse evento. A landing
+emite somente `PageView`, `ViewContent` e `InitiateCheckout`; não envia
+`Lead`, `AddPaymentInfo` ou `Purchase`. A confirmação de pagamento e qualquer
+evento `Purchase` pertencem ao app externo de checkout, não a esta página.
 
 `trackInitiateCheckout` descreve o plano e seu valor publicado, sem incluir
-dados de comprador. `trackConfirmedConversion` recebe o nome de uma das três
-primeiras etapas e o UUID estável da tentativa quando esse sinal estiver
-disponível no fluxo responsável. `Purchase` tem entrada separada:
-`trackVerifiedPurchase(orderId, checkoutToken)`. Para ligá-la no checkout, o
-chamador precisa estar no fluxo da oferta Vitrine Criativa e possuir a sessão
-do pedido; **não instalar globalmente nas vendas de outros lojistas**. O adaptador
-consulta `payments?action=payment_status` do backend configurado no build do
-checkout (`VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, chave pública).
-Não requer credencial privada nem alteração na função. Envia `{value, currency:
-"BRL"}` somente para o mesmo pedido, liquidado, aprovado/capturado, com total
-positivo em BRL. Não pede `refresh`, não captura nem cria pagamento. A landing
-não lê tokens de query string, não recebe callbacks de outros sites e não
-compartilha o consentimento local automaticamente com outra origem.
+dados de comprador.
 
 Os cinco parâmetros de campanha (`utm_source`, `utm_medium`, `utm_campaign`,
 `utm_content` e `utm_term`) são copiados dos links de entrada para destinos
