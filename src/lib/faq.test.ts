@@ -10,12 +10,12 @@ describe("perguntas frequentes", () => {
     assert.match(text, /Vitalício.*Pix/s);
   });
 
-  test("informa entrega por e-mail e não promete suporte 24 horas", () => {
+  test("informa entrega por e-mail e o suporte 24 horas no Vitalício", () => {
     const support = FAQ_ITEMS.find((item) => item.question === "Como funciona o suporte?");
     const lifetime = FAQ_ITEMS.find(
       (item) => item.question === "Como recebo o acesso depois de comprar?",
     );
-    assert.match(support?.answer ?? "", /não há promessa de atendimento 24 horas/i);
+    assert.match(support?.answer ?? "", /Vitalício inclui suporte 24 horas/i);
     assert.match(lifetime?.answer ?? "", /enviado por e-mail após a confirmação/i);
   });
 

@@ -3469,3 +3469,493 @@
     max-width: 270px;
   }
 }
+
+/* Sales-page proof, richer storefront mockups and plan comparison. */
+.vc-proof-stats {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(240px, 1fr);
+  min-height: 154px;
+  align-items: center;
+  gap: clamp(18px, 4vw, 56px);
+  padding-block: 20px;
+}
+
+.vc-proof-stat strong {
+  font-size: clamp(54px, 6vw, 76px);
+}
+
+.vc-proof-stat > span:last-child {
+  font-size: 15px;
+}
+
+.vc-proof-since {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--primary);
+  font-size: 15px;
+  text-align: center;
+}
+
+.vc-proof-since svg {
+  color: var(--pink-deep);
+}
+
+.vc-proof-since strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 17px;
+}
+
+.vc-storefront-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1060px;
+  margin-inline: auto;
+}
+
+.vc-storefront-card {
+  padding: 13px;
+}
+
+.vc-storefront-screen {
+  overflow: hidden;
+  border: 1px solid oklch(0.9 0.045 315);
+  border-radius: 15px;
+  background: white;
+}
+
+.vc-storefront-header {
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  color: var(--foreground);
+}
+
+.vc-storefront-mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--primary);
+  background: var(--secondary);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.vc-storefront-header > span:nth-child(2) {
+  display: grid;
+  min-width: 0;
+  gap: 1px;
+}
+
+.vc-storefront-header small,
+.vc-storefront-photo-caption span {
+  color: var(--muted-foreground);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+}
+
+.vc-storefront-header strong {
+  overflow: hidden;
+  color: var(--primary);
+  font-family: var(--font-display);
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vc-storefront-header > svg {
+  width: 18px;
+  height: 18px;
+  margin-left: auto;
+  color: var(--primary);
+}
+
+.vc-storefront-banner {
+  position: relative;
+  display: flex;
+  min-height: 132px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  overflow: hidden;
+  padding: 22px;
+  color: var(--primary);
+  background:
+    radial-gradient(circle at 87% 17%, oklch(1 0 0 / 65%) 0 8%, transparent 8.5%),
+    radial-gradient(circle at 93% 82%, oklch(1 0 0 / 55%) 0 12%, transparent 12.5%),
+    linear-gradient(115deg, oklch(0.96 0.075 345), oklch(0.91 0.09 302));
+}
+
+.vc-storefront-banner::after {
+  position: absolute;
+  right: 23px;
+  bottom: -34px;
+  width: 118px;
+  height: 118px;
+  border: 1px solid oklch(1 0 0 / 68%);
+  border-radius: 50%;
+  content: "";
+}
+
+.vc-storefront-banner > span {
+  position: relative;
+  z-index: 1;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.vc-storefront-banner > strong {
+  position: relative;
+  z-index: 1;
+  max-width: 280px;
+  color: var(--primary);
+  font-family: var(--font-display);
+  font-size: clamp(17px, 2.2vw, 24px);
+  line-height: 1.15;
+}
+
+.vc-storefront-card:nth-child(2) .vc-storefront-banner {
+  color: oklch(0.38 0.08 45);
+  background:
+    radial-gradient(circle at 88% 22%, oklch(1 0 0 / 65%) 0 10%, transparent 10.5%),
+    linear-gradient(115deg, oklch(0.95 0.055 55), oklch(0.9 0.065 350));
+}
+
+.vc-storefront-card:nth-child(2) .vc-storefront-banner > strong {
+  color: oklch(0.38 0.08 45);
+}
+
+.vc-storefront-card:nth-child(3) .vc-storefront-banner {
+  background:
+    radial-gradient(circle at 88% 20%, oklch(1 0 0 / 65%) 0 10%, transparent 10.5%),
+    linear-gradient(115deg, oklch(0.96 0.07 350), oklch(0.91 0.07 305));
+}
+
+.vc-storefront-card:nth-child(4) .vc-storefront-banner {
+  color: oklch(0.4 0.08 75);
+  background:
+    radial-gradient(circle at 88% 20%, oklch(1 0 0 / 65%) 0 10%, transparent 10.5%),
+    linear-gradient(115deg, oklch(0.95 0.055 80), oklch(0.93 0.055 350));
+}
+
+.vc-storefront-card:nth-child(4) .vc-storefront-banner > strong {
+  color: oklch(0.4 0.08 75);
+}
+
+.vc-storefront-tabs {
+  display: flex;
+  gap: 7px;
+  overflow: hidden;
+  padding: 11px 12px;
+  border-bottom: 1px solid oklch(0.94 0.025 320);
+}
+
+.vc-storefront-tabs span {
+  flex: 0 0 auto;
+  padding: 6px 9px;
+  border: 1px solid oklch(0.91 0.04 320);
+  border-radius: 999px;
+  color: var(--muted-foreground);
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.vc-storefront-tabs .vc-storefront-tab-active {
+  border-color: var(--primary);
+  color: white;
+  background: var(--primary);
+}
+
+.vc-storefront-image {
+  border-radius: 0;
+  filter: none;
+}
+
+.vc-storefront-photo-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-top: 1px solid oklch(0.94 0.025 320);
+}
+
+.vc-storefront-photo-caption strong {
+  color: var(--primary);
+  font-size: 11px;
+}
+
+.vc-store-category {
+  margin: 12px 3px 3px;
+  font-size: 15px;
+}
+
+.vc-category-list-title {
+  margin: 28px 0 0;
+  color: var(--primary);
+  font-size: 15px;
+  font-weight: 750;
+  text-align: center;
+}
+
+.vc-niche-list {
+  max-width: 940px;
+  margin-inline: auto;
+}
+
+.vc-niche-list span {
+  padding: 10px 15px;
+  font-size: 13px;
+}
+
+.vc-real-storefront {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  align-items: center;
+  gap: 34px;
+  max-width: 950px;
+  margin: 48px auto 0;
+  padding: clamp(22px, 4vw, 40px);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 12% 10%, oklch(0.97 0.045 350 / 70%), transparent 42%), var(--card);
+}
+
+.vc-real-storefront-copy h3 {
+  max-width: 510px;
+  font-size: clamp(23px, 3vw, 32px);
+  line-height: 1.2;
+}
+
+.vc-real-storefront-copy > p:last-child {
+  margin-top: 14px;
+  color: var(--muted-foreground);
+}
+
+.vc-real-storefront-phone {
+  display: grid;
+  justify-items: center;
+}
+
+.vc-real-storefront-phone .vc-phone {
+  width: min(100%, 250px);
+}
+
+.vc-feature-image .vc-phone {
+  width: min(100%, 340px);
+}
+
+.vc-plan-comparison-wrap {
+  max-width: 1060px;
+  overflow-x: auto;
+  margin: 28px auto 0;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: 0 12px 32px oklch(0.47 0.12 305 / 6%);
+}
+
+.vc-plan-comparison {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.vc-plan-comparison-hint {
+  display: none;
+}
+
+.vc-plan-comparison caption {
+  padding: 15px;
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 750;
+  text-align: left;
+}
+
+.vc-plan-comparison thead th {
+  padding: 16px;
+  color: var(--primary);
+  background: oklch(0.97 0.035 330);
+  font-size: 15px;
+}
+
+.vc-plan-comparison thead th:first-child,
+.vc-plan-comparison tbody th {
+  width: 52%;
+  text-align: left;
+}
+
+.vc-plan-comparison thead th strong {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+
+.vc-plan-comparison tbody th,
+.vc-plan-comparison tbody td {
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.vc-plan-comparison tbody th {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.vc-plan-comparison tbody td:last-child,
+.vc-plan-comparison thead th:last-child {
+  background: oklch(0.97 0.045 345 / 55%);
+}
+
+.vc-comparison-included {
+  color: var(--primary);
+  font-weight: 750;
+}
+
+.vc-comparison-not-included {
+  color: var(--muted-foreground);
+}
+
+.vc-plan-extras {
+  margin-top: 20px;
+  padding: 18px;
+  border: 1px solid oklch(0.85 0.1 330);
+  border-radius: 16px;
+  background: oklch(0.97 0.04 330 / 70%);
+}
+
+.vc-plan-extras h4 {
+  color: var(--primary);
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.vc-plan-extras .vc-checks {
+  gap: 10px;
+  margin-bottom: 0;
+}
+
+.vc-plan-extras .vc-checks li {
+  font-size: 13px;
+}
+
+.vc-plan-price-disclaimer {
+  max-width: 760px;
+  margin: 28px auto 0;
+  color: var(--muted-foreground);
+  font-size: 14px;
+  text-align: center;
+}
+
+@media (max-width: 1000px) {
+  .vc-proof-stats {
+    gap: 22px;
+  }
+
+  .vc-feature-image .vc-phone {
+    width: min(100%, 310px);
+  }
+}
+
+@media (max-width: 767px) {
+  .vc-proof-stats {
+    grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+    min-height: 0;
+    gap: 14px;
+    padding-block: 22px;
+  }
+
+  .vc-proof-stat strong {
+    font-size: clamp(44px, 12vw, 58px);
+  }
+
+  .vc-proof-stat > span:last-child {
+    font-size: 12px;
+  }
+
+  .vc-proof-divider {
+    height: 44px;
+  }
+
+  .vc-proof-since {
+    grid-column: 1 / -1;
+    margin: 2px 0 0;
+    font-size: 13px;
+  }
+
+  .vc-proof-since strong {
+    font-size: 14px;
+  }
+
+  .vc-storefront-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .vc-storefront-card {
+    padding: 10px;
+  }
+
+  .vc-storefront-banner {
+    min-height: 114px;
+  }
+
+  .vc-storefront-banner > strong {
+    font-size: 19px;
+  }
+
+  .vc-real-storefront {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 36px;
+    padding: 22px 18px;
+  }
+
+  .vc-real-storefront-phone .vc-phone {
+    width: min(100%, 270px);
+  }
+
+  .vc-feature-image {
+    padding: 16px;
+  }
+
+  .vc-feature-image .vc-phone {
+    width: min(100%, 310px);
+  }
+
+  .vc-plan-comparison-wrap {
+    margin-top: 22px;
+  }
+
+  .vc-plan-comparison-hint {
+    display: block;
+    margin: 8px 0 0;
+    color: var(--muted-foreground);
+    font-size: 11px;
+    text-align: center;
+  }
+
+  .vc-plan-comparison {
+    min-width: 620px;
+  }
+
+  .vc-plan-extras {
+    padding: 15px;
+  }
+}

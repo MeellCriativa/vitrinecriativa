@@ -81,7 +81,7 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
   {
     question: "Como funciona o suporte?",
     answer:
-      "O canal de contato informado é o WhatsApp da Meell Criativa. Horários, prazo de resposta e condições específicas de suporte não estão publicados; não há promessa de atendimento 24 horas.",
+      "O plano Vitalício inclui suporte 24 horas pelo WhatsApp da Meell Criativa. O canal de contato é o mesmo informado no rodapé.",
   },
   {
     question: "Posso consultar os Termos e a Política de Privacidade?",

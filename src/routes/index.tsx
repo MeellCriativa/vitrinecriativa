@@ -21,7 +21,7 @@ import {
   Truck,
   Warehouse,
 } from "lucide-react";
-import { type MouseEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import {
   Accordion,
   AccordionContent,
@@ -145,15 +145,82 @@ function SectionTitle({ eyebrow, title, text }: { eyebrow: string; title: string
   );
 }
 const storeCategories = [
+  "Moda e acessórios",
+  "Cosméticos e beleza",
   "Papelaria personalizada",
   "Doces e confeitaria",
-  "Moda e acessórios",
-  "Semijoias",
-  "Beleza e autocuidado",
   "Artesanato",
-  "Decoração",
+  "Laços, bodies e infantil",
+  "Semijoias e acessórios",
+  "Decoração e presentes",
   "Produtos digitais",
-  "Pequenos negócios",
+  "Artigos religiosos",
+];
+
+const storefrontExamples = [
+  {
+    type: "Moda e acessórios",
+    image: "/showcase-moda.webp",
+    alt: "Fotografia ilustrativa de moda, acessórios e bolsas em tons suaves",
+    tabs: ["Novidades", "Roupas", "Acessórios"],
+  },
+  {
+    type: "Beleza e cosméticos",
+    image: "/showcase-beleza.webp",
+    alt: "Fotografia ilustrativa de cosméticos e produtos de beleza",
+    tabs: ["Cuidados", "Maquiagem", "Kits"],
+  },
+  {
+    type: "Doces e confeitaria",
+    image: "/showcase-doces.webp",
+    alt: "Fotografia ilustrativa de doces e confeitaria artesanal",
+    tabs: ["Bolos", "Doces", "Presentes"],
+  },
+  {
+    type: "Semijoias e acessórios",
+    image: "/showcase-acessorios.webp",
+    alt: "Fotografia ilustrativa de semijoias e acessórios",
+    tabs: ["Colares", "Brincos", "Pulseiras"],
+  },
+];
+
+const SHARED_PLAN_FEATURES = [
+  "Catálogo de produtos organizado por categorias",
+  "Personalização com logotipo, capa e cores da marca",
+  "Link da loja e QR Code para compartilhar",
+  "Painel para consultar pedidos e acompanhar vendas",
+  "Checkout com meios de pagamento conforme a configuração da loja",
+];
+
+const LIFETIME_PLAN_FEATURES = [
+  "Link personalizado da loja",
+  "Todas as atualizações automáticas do programa",
+  "Suporte 24 horas",
+  "Geração de etiquetas e envio de produtos físicos com Melhor Envio",
+  "Entrega automática por e-mail para produtos digitais",
+  "Controle de estoque",
+  "Cálculo de frete pelo CEP, somado ao valor dos produtos no checkout",
+  "Cupons de desconto personalizados",
+  "Datas comemorativas",
+  "Pagamentos diretamente na sua chave Pix ou por QR Code",
+];
+
+const PLAN_COMPARISON_ROWS = [
+  { label: "Acesso à plataforma", annual: "12 meses", lifetime: "Para sempre" },
+  { label: "Catálogo, produtos e categorias", annual: true, lifetime: true },
+  { label: "Personalização com logotipo, capa e cores", annual: true, lifetime: true },
+  { label: "Link e QR Code para compartilhar a loja", annual: true, lifetime: true },
+  { label: "Painel de pedidos", annual: true, lifetime: true },
+  { label: "Link personalizado da loja", annual: false, lifetime: true },
+  { label: "Atualizações automáticas do programa", annual: false, lifetime: true },
+  { label: "Suporte 24 horas", annual: false, lifetime: true },
+  { label: "Etiquetas e envio pelo Melhor Envio", annual: false, lifetime: true },
+  { label: "Entrega automática de produtos digitais por e-mail", annual: false, lifetime: true },
+  { label: "Controle de estoque", annual: false, lifetime: true },
+  { label: "Frete pelo CEP somado aos produtos no checkout", annual: false, lifetime: true },
+  { label: "Cupons de desconto personalizados", annual: false, lifetime: true },
+  { label: "Datas comemorativas", annual: false, lifetime: true },
+  { label: "Recebimento na chave Pix ou por QR Code", annual: false, lifetime: true },
 ];
 
 const catalogOptionGroups = [
@@ -197,6 +264,52 @@ const catalogOptionGroups = [
     ],
   },
 ];
+
+function CountUp({ target }: { target: number }) {
+  const valueRef = useRef<HTMLSpanElement>(null);
+  const [value, setValue] = useState(0);
+
+  useEffect(() => {
+    const element = valueRef.current;
+    if (!element) return;
+
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      typeof IntersectionObserver === "undefined"
+    ) {
+      setValue(target);
+      return;
+    }
+
+    let frame = 0;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        observer.disconnect();
+        const start = performance.now();
+        const duration = 1300;
+        const tick = (now: number) => {
+          const progress = Math.min((now - start) / duration, 1);
+          setValue(Math.round(target * (1 - (1 - progress) ** 3)));
+          if (progress < 1) frame = requestAnimationFrame(tick);
+        };
+        frame = requestAnimationFrame(tick);
+      },
+      { threshold: 0.6 },
+    );
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [target]);
+
+  return (
+    <span className="vc-count-up-value" ref={valueRef}>
+      {value.toLocaleString("pt-BR")}
+    </span>
+  );
+}
 const features = [
   {
     icon: LayoutDashboard,
@@ -377,19 +490,29 @@ function Index() {
         </div>
       </section>
       <div className="vc-trust-strip">
-        <div className="vc-container vc-trust-items">
-          <span>
-            <Check aria-hidden="true" /> Catálogo personalizado
-          </span>
-          <span>
-            <Check aria-hidden="true" /> Checkout configurável
-          </span>
-          <span>
-            <Check aria-hidden="true" /> Pedidos organizados
-          </span>
-          <span>
-            <Heart aria-hidden="true" /> Feita com carinho pela Meell Criativa
-          </span>
+        <div className="vc-container vc-proof-stats">
+          <div className="vc-proof-stat">
+            <strong>
+              <CountUp target={1000} />
+              <span className="vc-proof-plus">+</span>
+            </strong>
+            <span>vitrines criadas</span>
+          </div>
+          <span className="vc-proof-divider" aria-hidden="true" />
+          <div className="vc-proof-stat">
+            <strong>
+              <CountUp target={5000} />
+              <span className="vc-proof-plus">+</span>
+            </strong>
+            <span>produtos cadastrados</span>
+          </div>
+          <span className="vc-proof-divider" aria-hidden="true" />
+          <p className="vc-proof-since">
+            <Heart aria-hidden="true" />
+            <span>
+              Vitrine Criativa desde <strong>20 de agosto de 2026</strong>
+            </span>
+          </p>
         </div>
       </div>
       <section id="vitrines" className="vc-section vc-tinted">
@@ -631,49 +754,73 @@ function Index() {
           <SectionTitle
             eyebrow="FEITA PARA DIFERENTES TIPOS DE NEGÓCIO"
             title="Uma vitrine profissional para quem transforma ideias em produtos."
-            text="Personalize a loja para combinar com o que você vende. As imagens abaixo são exemplos ilustrativos, não representam clientes reais."
+            text="Veja exemplos visuais de vitrines com banner, categorias e fotografias de produtos. As composições são ilustrativas e não representam lojas ou clientes reais."
           />
           <div className="vc-storefront-grid">
-            {[
-              {
-                type: "Moda e acessórios",
-                image: "/showcase-moda.webp",
-                alt: "Exemplo ilustrativo de vitrine de moda e acessórios",
-              },
-              {
-                type: "Beleza e autocuidado",
-                image: "/showcase-beleza.webp",
-                alt: "Exemplo ilustrativo de vitrine de beleza e autocuidado",
-              },
-              {
-                type: "Doces e confeitaria",
-                image: "/showcase-doces.webp",
-                alt: "Exemplo ilustrativo de vitrine de doces e confeitaria",
-              },
-              {
-                type: "Acessórios e semijoias",
-                image: "/showcase-acessorios.webp",
-                alt: "Exemplo ilustrativo de vitrine de acessórios e semijoias",
-              },
-            ].map((store) => (
+            {storefrontExamples.map((store) => (
               <article className="vc-storefront-card" key={store.type}>
-                <img
-                  className="vc-storefront-image"
-                  src={store.image}
-                  alt={store.alt}
-                  width={912}
-                  height={1152}
-                  loading="lazy"
-                  decoding="async"
-                />
+                <div className="vc-storefront-screen">
+                  <header className="vc-storefront-header">
+                    <span className="vc-storefront-mark" aria-hidden="true">
+                      VC
+                    </span>
+                    <span>
+                      <small>SUA LOJA</small>
+                      <strong>{store.type}</strong>
+                    </span>
+                    <ShoppingBag aria-hidden="true" />
+                  </header>
+                  <div className="vc-storefront-banner">
+                    <span>BANNER DA LOJA</span>
+                    <strong>Uma vitrine com a sua identidade</strong>
+                  </div>
+                  <div className="vc-storefront-tabs" aria-label={`Categorias de ${store.type}`}>
+                    <span className="vc-storefront-tab-active">Todos</span>
+                    {store.tabs.map((tab) => (
+                      <span key={tab}>{tab}</span>
+                    ))}
+                  </div>
+                  <img
+                    className="vc-storefront-image"
+                    src={store.image}
+                    alt={store.alt}
+                    width={912}
+                    height={1152}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div className="vc-storefront-photo-caption">
+                    <span>FOTOS DOS PRODUTOS</span>
+                    <strong>{store.type}</strong>
+                  </div>
+                </div>
                 <span className="vc-store-category">{store.type}</span>
               </article>
             ))}
           </div>
+          <p className="vc-category-list-title">
+            Exemplos de segmentos que podem montar sua vitrine:
+          </p>
           <div className="vc-niche-list" aria-label="Exemplos de negócios atendidos">
             {storeCategories.map((category) => (
               <span key={category}>{category}</span>
             ))}
+          </div>
+          <div className="vc-real-storefront">
+            <div className="vc-real-storefront-copy">
+              <p className="vc-eyebrow">VITRINE REAL</p>
+              <h3>Banner, categorias e fotos de produtos em uma loja publicada.</h3>
+              <p>
+                Captura real do catálogo público da Meell Criativa, usada como referência visual
+                para apresentar os exemplos de vitrine.
+              </p>
+            </div>
+            <div className="vc-real-storefront-phone">
+              <Phone
+                src={catalog.url}
+                alt="Captura real da vitrine Meell Criativa com banner, categorias e fotografias dos produtos"
+              />
+            </div>
           </div>
         </div>
       </section>
@@ -705,9 +852,53 @@ function Index() {
         <div className="vc-container">
           <SectionTitle
             eyebrow="ESCOLHA SEU PRÓXIMO PASSO"
-            title="Uma loja digital própria, sem mensalidade."
-            text={`Anual: ${formatPrice(annualPlan.priceInCents)} por 12 meses. Vitalício: ${formatPrice(lifetimePlan.priceInCents)} em pagamento único, sem renovação anual.`}
+            title="Anual ou Vitalício: escolha como quer manter sua loja."
+            text={`Anual: ${formatPrice(annualPlan.priceInCents)} por 12 meses. Vitalício: ${formatPrice(lifetimePlan.priceInCents)} em pagamento único, para sempre.`}
           />
+          <div className="vc-plan-comparison-wrap">
+            <table className="vc-plan-comparison">
+              <caption>Compare os recursos dos planos Anual e Vitalício</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Recursos</th>
+                  <th scope="col">
+                    Plano Anual
+                    <strong>{formatPrice(annualPlan.priceInCents)} / 12 meses</strong>
+                  </th>
+                  <th scope="col">
+                    Plano Vitalício
+                    <strong>{formatPrice(lifetimePlan.priceInCents)} / pagamento único</strong>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {PLAN_COMPARISON_ROWS.map((row) => (
+                  <tr key={row.label}>
+                    <th scope="row">{row.label}</th>
+                    <td>
+                      {row.annual === true ? (
+                        <span className="vc-comparison-included">Incluído</span>
+                      ) : row.annual === false ? (
+                        <span className="vc-comparison-not-included">—</span>
+                      ) : (
+                        row.annual
+                      )}
+                    </td>
+                    <td>
+                      {row.lifetime === true ? (
+                        <span className="vc-comparison-included">Incluído</span>
+                      ) : (
+                        row.lifetime
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="vc-plan-comparison-hint">
+            No celular, deslize a tabela para comparar todos os recursos.
+          </p>
           <div ref={plansRef} className="vc-plan-grid">
             {PLANS.map((plan) => (
               <article
@@ -722,18 +913,12 @@ function Index() {
                 <div className="vc-plan-price">
                   <span>R$</span>
                   {formatPrice(plan.priceInCents).replace("R$", "").trim()}
-                  <small>{plan.lifetime ? "acesso vitalício" : "por ano"}</small>
+                  <small>{plan.lifetime ? "pagamento único · para sempre" : "por 12 meses"}</small>
                 </div>
                 <ul className="vc-checks">
                   {[
-                    plan.lifetime
-                      ? "Acesso vitalício, sem renovação anual"
-                      : "Acesso durante 12 meses",
-                    "Catálogo personalizado com produtos e categorias",
-                    "Logotipo, capa e cores da sua marca",
-                    "Link da loja e QR Code para compartilhar",
-                    "Painel para consultar pedidos",
-                    "Checkout, pagamentos e entregas conforme integrações habilitadas",
+                    plan.lifetime ? "Acesso vitalício, sem renovação" : "Acesso durante 12 meses",
+                    ...SHARED_PLAN_FEATURES,
                   ].map((point) => (
                     <li key={point}>
                       <Check />
@@ -741,6 +926,26 @@ function Index() {
                     </li>
                   ))}
                 </ul>
+                {plan.lifetime && (
+                  <div className="vc-plan-extras">
+                    <h4>
+                      Por apenas{" "}
+                      {formatPrice(lifetimePlan.priceInCents - annualPlan.priceInCents).replace(
+                        ",00",
+                        "",
+                      )}{" "}
+                      a mais que o Anual:
+                    </h4>
+                    <ul className="vc-checks">
+                      {LIFETIME_PLAN_FEATURES.map((feature) => (
+                        <li key={feature}>
+                          <Check aria-hidden="true" />
+                          {feature}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
                 {plan.lifetime && (
                   <div className="vc-plan-mascot">
                     <img
@@ -773,6 +978,10 @@ function Index() {
               </article>
             ))}
           </div>
+          <p className="vc-plan-price-disclaimer">
+            O Anual custa R$ 49,90 por 12 meses. O Vitalício custa R$ 69,90, pagamento único e sem
+            renovação: R$ 20 a mais pela permanência e pelos benefícios listados.
+          </p>
           <p className="vc-plans-disclaimer">
             Os dois links abrem a página do checkout. Hoje, o Anual orienta finalizar o pedido pelo
             WhatsApp e o Vitalício oferece Pix online. Nenhum clique nesta página é registrado como
