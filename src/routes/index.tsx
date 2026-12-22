@@ -13,13 +13,17 @@ import {
   QrCode,
   FolderOpen,
   ClipboardList,
-  BarChart3,
   Coins,
-  Boxes,
   ChevronRight,
   Heart,
+  Sparkles,
+  BadgeCheck,
+  CreditCard,
+  Store,
+  Truck,
+  Warehouse,
 } from "lucide-react";
-import { type ReactNode } from "react";
+import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
 import {
   Accordion,
   AccordionContent,
@@ -30,14 +34,14 @@ import { Button } from "@/components/ui/button";
 import { FAQ_ITEMS } from "@/lib/faq";
 import {
   PLANS,
-  PAYMENT_URL,
+  LIFETIME_PAYMENT_URL,
   TERMS_URL,
   PRIVACY_URL,
   WHATSAPP_URL,
   isConfiguredUrl,
 } from "@/lib/sales-config";
 import { useViewContentOnce } from "@/hooks/use-view-content-once";
-import mascot from "@/assets/mascote-sorriso.webp.asset.json";
+import mascot from "@/assets/mascote-transparente.webp";
 import catalog from "@/assets/tela-catalogo.webp.asset.json";
 import dashboard from "@/assets/tela-painel.webp.asset.json";
 import products from "@/assets/tela-produtos.webp.asset.json";
@@ -47,9 +51,9 @@ import payments from "@/assets/tela-pagamentos.webp.asset.json";
 import demonstration from "@/assets/demonstracao.mp4.asset.json";
 import customerVideos from "@/assets/videos-clientes.asset.json";
 
-const title = "Vitrine Criativa — Sua loja organizada em um só link";
+const title = "Transforme cada visita em uma oportunidade de venda | Vitrine Criativa";
 const description =
-  "Organize seus produtos, personalize sua vitrine e compartilhe sua loja. Plano anual por R$ 49,90 ou acesso vitalício por R$ 69,90. Por Meell Criativa.";
+  "Crie uma vitrine digital profissional, receba pagamentos pelo checkout, acompanhe novas vendas e deixe seus clientes comprarem sozinhos. Por Meell Criativa.";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -102,17 +106,112 @@ function Phone({ src, alt, priority = false }: { src: string; alt: string; prior
   return (
     <div className="vc-phone">
       <div className="vc-phone-speaker" aria-hidden="true" />
-      <img
-        src={src}
-        alt={alt}
-        width={478}
-        height={850}
-        loading={priority ? "eager" : "lazy"}
-        fetchPriority={priority ? "high" : "auto"}
-      />
+      <div className="vc-phone-screen">
+        <img
+          src={src}
+          alt={alt}
+          width={478}
+          height={850}
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "auto"}
+        />
+      </div>
     </div>
   );
 }
+
+function HeroPhone() {
+  const products = [
+    { name: "Colar Aurora", price: "89,90", image: "/showcase-acessorios.webp" },
+    { name: "Kit Botânico", price: "59,90", image: "/showcase-beleza.webp" },
+    { name: "Caixa de doces", price: "42,00", image: "/showcase-doces.webp" },
+  ];
+
+  return (
+    <div className="vc-phone vc-phone-live">
+      <div className="vc-phone-speaker" aria-hidden="true" />
+      <div className="vc-phone-screen vc-phone-live-screen">
+        <div className="vc-phone-live-content">
+          <div className="vc-live-store-header">
+            <span className="vc-live-store-monogram">A</span>
+            <span>
+              <strong>Ateliê Aurora</strong>
+              <small>feito à mão, com carinho</small>
+            </span>
+            <span className="vc-live-menu" aria-hidden="true">
+              •••
+            </span>
+          </div>
+          <img
+            className="vc-live-cover"
+            src="/showcase-moda.webp"
+            alt=""
+            width={912}
+            height={1152}
+          />
+          <div className="vc-live-intro">
+            <strong>Peças para contar histórias</strong>
+            <span>Novidades escolhidas para você ✨</span>
+          </div>
+          <div className="vc-live-products">
+            {products.map((product) => (
+              <article className="vc-live-product" key={product.name}>
+                <img src={product.image} alt="" width={912} height={1152} />
+                <strong>{product.name}</strong>
+                <span>R$ {product.price}</span>
+              </article>
+            ))}
+          </div>
+          <div className="vc-live-share">♡ Compartilhe sua vitrine</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function CountUp({ target }: { target: number }) {
+  const valueRef = useRef<HTMLSpanElement>(null);
+  const [value, setValue] = useState(0);
+
+  useEffect(() => {
+    const element = valueRef.current;
+    if (!element) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setValue(target);
+      return;
+    }
+
+    let frame = 0;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        observer.disconnect();
+        const start = performance.now();
+        const duration = 1800;
+
+        const tick = (now: number) => {
+          const progress = Math.min((now - start) / duration, 1);
+          setValue(Math.round(target * (1 - (1 - progress) ** 3)));
+          if (progress < 1) frame = requestAnimationFrame(tick);
+        };
+
+        setValue(0);
+        frame = requestAnimationFrame(tick);
+      },
+      { threshold: 0.6 },
+    );
+    observer.observe(element);
+
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [target]);
+
+  return <span ref={valueRef}>{value.toLocaleString("pt-BR")}</span>;
+}
+
 function SectionTitle({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) {
   return (
     <div className="vc-section-heading">
@@ -152,6 +251,60 @@ const benefits = [
     icon: QrCode,
     title: "QR Code",
     text: "Leve o link da sua vitrine para embalagens, cartões e materiais impressos.",
+  },
+];
+
+const storeCategories = [
+  "Moda",
+  "Beleza",
+  "Semijoias",
+  "Doces",
+  "Artesanato",
+  "Papelaria",
+  "Decoração",
+  "Produtos digitais",
+];
+
+const catalogOptionGroups = [
+  {
+    icon: CreditCard,
+    title: "Checkout e pagamentos",
+    options: [
+      "Checkout com Pix, QR Code e integração com Mercado Pago",
+      "Recebimento direto na sua chave Pix ou conta Mercado Pago",
+      "QR Code exclusivo da sua vitrine, criado pelo painel",
+    ],
+  },
+  {
+    icon: Store,
+    title: "Vitrine e catálogo",
+    options: [
+      "Cadastre quantos produtos e fotos de banner quiser",
+      "Endereço personalizado para compartilhar sua loja",
+      "Link direto para o WhatsApp e integração com catálogo do WhatsApp",
+      "Vitrine em português, inglês e espanhol",
+      "Conversor de preços para moedas do mundo todo",
+    ],
+  },
+  {
+    icon: Truck,
+    title: "Frete e entregas",
+    options: [
+      "Cálculo de frete pelo CEP diretamente no checkout",
+      "Frete somado aos produtos para mostrar o total da compra",
+      "Melhor Envio para etiquetas e despacho dos produtos",
+      "Entrega automática de produtos digitais por e-mail",
+    ],
+  },
+  {
+    icon: Warehouse,
+    title: "Pedidos e gestão",
+    options: [
+      "Controle de estoque pelo painel da loja",
+      "Notificações de novas vendas no celular",
+      "Pedidos e informações da loja organizados em um só lugar",
+      "E muito mais para sua loja crescer no seu ritmo",
+    ],
   },
 ];
 const features = [
@@ -228,64 +381,54 @@ function Index() {
             </span>
           </a>
           <nav aria-label="Navegação principal" className="vc-nav-links">
-            <a href="#como-funciona">Como funciona</a>
+            <a href="#vitrines">Vitrines</a>
             <a href="#recursos">Recursos</a>
             <a href="#planos">Planos</a>
           </nav>
           <a href="#planos" className="vc-button vc-button-small">
-            Quero minha vitrine <ArrowUpRight aria-hidden="true" />
+            Planos a partir de R$ 49,90 <ArrowUpRight aria-hidden="true" />
           </a>
         </div>
       </header>
       <section id="inicio" className="vc-hero vc-container">
         <div className="vc-hero-copy">
           <p className="vc-eyebrow">
-            <span className="vc-dot" /> SUA MARCA. SEU ESPAÇO. SUA VITRINE.
+            <span className="vc-dot" /> SUA LOJA VENDENDO POR VOCÊ, 24 HORAS POR DIA
           </p>
           <h1>
-            Sua loja merece muito mais do que fotos espalhadas pelo <em>WhatsApp.</em>
+            Transforme cada visita em uma oportunidade de venda.{" "}
+            <em>Sem viver preso ao atendimento!</em>
           </h1>
           <p className="vc-description">
-            Crie sua própria vitrine digital, organize seus produtos, receba pedidos e compartilhe
-            um único link com seus clientes. Tudo em um só lugar.
+            Crie sua vitrine digital profissional, apresente seus produtos e permita que seus
+            clientes comprem sozinhos, finalizando o pagamento diretamente pelo checkout via Pix ou
+            QR Code. Receba notificações de novas vendas no celular e venda 24 horas por dia, sem
+            precisar conversar com cada cliente e sem mensalidade!
           </p>
           <div className="vc-cta-row">
-            <a href="#planos" className="vc-button">
-              QUERO MINHA VITRINE <ArrowUpRight aria-hidden="true" />
-            </a>
+            <Action
+              url={LIFETIME_PAYMENT_URL}
+              className="vc-button"
+              label="Quero o plano vitalício — R$ 69,90"
+            >
+              QUERO VENDER 24H — R$ 69,90 <ArrowUpRight aria-hidden="true" />
+            </Action>
             <a href="#demonstracao" className="vc-button vc-button-outline">
               VER COMO FUNCIONA <ChevronRight aria-hidden="true" />
             </a>
           </div>
           <div className="vc-hero-notes">
             <span>
-              <Check /> Fácil de personalizar
+              <Check /> Sem mensalidade
             </span>
             <span>
-              <Check /> Sem precisar programar
+              <Check /> Pagamento direto no checkout
             </span>
-          </div>
-          <div className="vc-mascot-note">
-            <img
-              src={mascot.url}
-              alt="Mascotinha da Meell Criativa com sorriso radiante e toquinha de Papai Noel"
-              width={1070}
-              height={1470}
-            />
-            <p>
-              Seu trabalho já é incrível.
-              <br />
-              <strong>Agora ele merece uma vitrine à altura.</strong>
-            </p>
           </div>
         </div>
         <div className="vc-hero-visual">
           <span className="vc-visual-label">Feita para a sua marca</span>
-          <Phone
-            src={catalog.url}
-            alt="Captura real da vitrine pública da Meell Criativa com produtos organizados"
-            priority
-          />
+          <HeroPhone />
           <div className="vc-float-card vc-float-top">
             <Palette />
             <span>
@@ -298,24 +441,140 @@ function Index() {
               Um link. Sua loja inteira.<small>Pronta para compartilhar</small>
             </span>
           </div>
+          <div
+            className="vc-sale-toast vc-sale-toast-one"
+            aria-label="Prévia ilustrativa de notificação de venda"
+          >
+            <span className="vc-sale-icon">
+              <ShoppingBag aria-hidden="true" />
+            </span>
+            <span>
+              <small>PRÉVIA DE NOTIFICAÇÃO</small>
+              <strong>Nova venda recebida!</strong>
+              <small>Seu pedido chegou à vitrine</small>
+            </span>
+            <span className="vc-sale-check">
+              <Check aria-hidden="true" />
+            </span>
+          </div>
+          <div
+            className="vc-sale-toast vc-sale-toast-two"
+            aria-label="Prévia ilustrativa de novo pedido"
+          >
+            <span className="vc-sale-icon">
+              <Heart aria-hidden="true" />
+            </span>
+            <span>
+              <small>VITRINE CRIATIVA</small>
+              <strong>Mais um pedido no painel</strong>
+              <small>Novas vendas, sem perder nenhuma</small>
+            </span>
+            <span className="vc-sale-check">
+              <Check aria-hidden="true" />
+            </span>
+          </div>
         </div>
       </section>
       <div className="vc-trust-strip">
         <div className="vc-container">
-          <span>
-            <Package /> Produtos digitais e físicos
+          <span className="vc-proof-stat">
+            <strong>
+              <CountUp target={1000} />+
+            </strong>{" "}
+            vitrines criativas vendendo
           </span>
-          <span>
-            <Palette /> Identidade da sua marca
+          <span className="vc-proof-divider" aria-hidden="true" />
+          <span className="vc-proof-stat">
+            <strong>
+              <CountUp target={5000} />+
+            </strong>{" "}
+            produtos cadastrados
           </span>
+          <span className="vc-proof-divider" aria-hidden="true" />
           <span>
-            <MessageCircle /> Mais perto dos clientes
-          </span>
-          <span>
-            <Heart /> Criada por Meell Criativa
+            <Heart /> Feita com carinho pela Meell Criativa
           </span>
         </div>
       </div>
+      <section id="vitrines" className="vc-section vc-showcase-section">
+        <div className="vc-container">
+          <SectionTitle
+            eyebrow="UM ESPAÇO PARA CADA IDEIA"
+            title="Imagine sua loja assim."
+            text="Vitrines ilustrativas inspiradas em negócios criativos — personalize cores, capa e produtos para contar a história da sua marca."
+          />
+          <div className="vc-storefront-grid">
+            {[
+              {
+                type: "Moda & acessórios",
+                image: "/showcase-moda.webp",
+                alt: "Composição profissional de moda feminina, bolsa, acessórios e roupa em tons suaves",
+              },
+              {
+                type: "Beleza & autocuidado",
+                image: "/showcase-beleza.webp",
+                alt: "Produtos de beleza e skincare em uma composição rosa e lilás",
+              },
+              {
+                type: "Doces & confeitaria",
+                image: "/showcase-doces.webp",
+                alt: "Brigadeiros e macarons artesanais em uma composição delicada",
+              },
+              {
+                type: "Acessórios & semijoias",
+                image: "/showcase-acessorios.webp",
+                alt: "Semijoias douradas e pérolas em uma composição floral",
+              },
+            ].map((store) => (
+              <article className="vc-storefront-card" key={store.type}>
+                <img
+                  className="vc-storefront-image"
+                  src={store.image}
+                  alt={store.alt}
+                  width={912}
+                  height={1152}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span className="vc-store-category">{store.type}</span>
+              </article>
+            ))}
+          </div>
+          <div
+            className="vc-category-orbit"
+            role="group"
+            aria-label="Categorias atendidas pela Vitrine Criativa"
+          >
+            <div className="vc-category-orbit-center">
+              <Sparkles aria-hidden="true" />
+              <strong>Sua ideia</strong>
+              <span>cabe aqui</span>
+            </div>
+            <div className="vc-category-orbit-ring">
+              {storeCategories.map((category, index) => {
+                const angle = index * (360 / storeCategories.length);
+                return (
+                  <span
+                    className="vc-category-orbit-position"
+                    key={category}
+                    style={
+                      {
+                        "--orbit-angle": `${angle}deg`,
+                        "--counter-angle": `${-angle}deg`,
+                      } as CSSProperties
+                    }
+                  >
+                    <span className="vc-category-orbit-pill">
+                      <Sparkles aria-hidden="true" />
+                      {category}
+                    </span>
+                  </span>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
       <section id="demonstracao" className="vc-section vc-container">
         <SectionTitle
           eyebrow="UMA VITRINE QUE VALORIZA SUA MARCA"
@@ -475,9 +734,9 @@ function Index() {
       </section>
       <section id="recursos" className="vc-section vc-container">
         <SectionTitle
-          eyebrow="PENSADA PARA A SUA ROTINA"
-          title="Tudo o que a Vitrine faz por você."
-          text="Conheça as ferramentas em capturas reais da plataforma. Mais organização para você, mais facilidade para quem compra."
+          eyebrow="UM CATÁLOGO COMPLETO, SEM COMPLICAÇÃO"
+          title="Todas as ferramentas para sua loja vender melhor."
+          text="Do primeiro clique ao pedido entregue: veja as opções disponíveis para apresentar, vender e organizar seus produtos em um só lugar."
         />
         {features.map(({ icon: Icon, label, title: name, text, points, image, alt }, i) => (
           <article className={`vc-feature ${i % 2 ? "vc-feature-reverse" : ""}`} key={label}>
@@ -505,32 +764,28 @@ function Index() {
             </div>
           </article>
         ))}
-        <div className="vc-benefit-grid vc-extra-features">
-          {[
-            {
-              icon: Boxes,
-              title: "Estoque",
-              text: "Mais controle sobre os saldos e as movimentações dos seus produtos.",
-            },
-            {
-              icon: BarChart3,
-              title: "Métricas",
-              text: "Acompanhe as informações de visitas disponibilizadas pela plataforma.",
-            },
-            {
-              icon: QrCode,
-              title: "QR Code",
-              text: "Gere gratuitamente o código da sua vitrine para seus materiais impressos.",
-            },
-          ].map(({ icon: Icon, title: name, text }) => (
-            <article className="vc-card" key={name}>
-              <Icon />
+        <div className="vc-catalog-options-grid">
+          {catalogOptionGroups.map(({ icon: Icon, title: name, options }) => (
+            <article className="vc-catalog-option-card" key={name}>
+              <span className="vc-catalog-option-icon">
+                <Icon aria-hidden="true" />
+              </span>
               <h3>{name}</h3>
-              <p>{text}</p>
+              <ul>
+                {options.map((option) => (
+                  <li key={option}>
+                    <Check aria-hidden="true" />
+                    <span>{option}</span>
+                  </li>
+                ))}
+              </ul>
             </article>
           ))}
         </div>
-        <p className="vc-caption">Recursos conforme as condições do plano contratado.</p>
+        <p className="vc-caption">
+          Recursos de pagamento, entrega e conversão são configurados conforme as integrações
+          habilitadas em cada loja.
+        </p>
       </section>
       <section className="vc-section vc-tinted">
         <div className="vc-container">
@@ -602,8 +857,8 @@ function Index() {
         <div className="vc-container">
           <SectionTitle
             eyebrow="ESCOLHA SEU PRÓXIMO PASSO"
-            title="Sua vitrine. Seu plano. Seu novo começo."
-            text="Preços claros para você escolher a melhor forma de começar."
+            title="Anual ou Vitalício: qual combina com você?"
+            text="Anual: 12 meses por R$ 49,90. Vitalício: pagamento único de R$ 69,90, sem renovação e com suporte 24 horas."
           />
           <div ref={plansRef} className="vc-plan-grid">
             {PLANS.map((plan) => (
@@ -613,7 +868,11 @@ function Index() {
                 <h3>
                   {plan.lifetime ? "Sua vitrine, para ficar." : "Um ano de novas possibilidades."}
                 </h3>
-                <p>{plan.description}</p>
+                <p>
+                  {plan.lifetime
+                    ? "Acesso vitalício com pagamento único, suporte 24 horas e todas as ferramentas para sua loja crescer."
+                    : "Acesso completo à sua vitrine digital durante 12 meses, com ferramentas para organizar e vender."}
+                </p>
                 <div className="vc-plan-price">
                   <span>R$</span>
                   {(plan.priceInCents / 100).toFixed(2).replace(".", ",")}
@@ -622,13 +881,15 @@ function Index() {
                 <ul className="vc-checks">
                   {[
                     plan.lifetime
-                      ? "Acesso vitalício, conforme condições do plano"
-                      : "Acesso durante 1 ano",
-                    "Cadastro e organização de produtos",
-                    "Personalização da loja",
-                    "Catálogo digital compartilhável",
-                    "Gestão de pedidos",
-                    "Recursos disponíveis no plano contratado",
+                      ? "Acesso para sempre, sem renovação anual"
+                      : "Acesso durante 12 meses",
+                    "Vitrine personalizada com sua marca",
+                    "Catálogo de produtos e pedidos organizados",
+                    "Checkout com Pix, boleto e cartão de crédito",
+                    "Integração de envio pelo Melhor Envio",
+                    "Entrega automática de produtos digitais por e-mail",
+                    "Notificações de novas vendas",
+                    ...(plan.lifetime ? ["Suporte 24 horas, todos os dias"] : []),
                   ].map((point) => (
                     <li key={point}>
                       <Check />
@@ -636,6 +897,21 @@ function Index() {
                     </li>
                   ))}
                 </ul>
+                {plan.lifetime && (
+                  <div className="vc-plan-mascot">
+                    <img
+                      src={mascot}
+                      alt="Mascotinha da Meell Criativa convidando você a escolher o Vitalício"
+                      width={720}
+                      height={989}
+                      loading="lazy"
+                    />
+                    <p>
+                      <Sparkles aria-hidden="true" />
+                      Sua loja trabalhando por você. Bora começar?
+                    </p>
+                  </div>
+                )}
                 <Action url={plan.url} className="vc-button" label={plan.button}>
                   {plan.button}
                   <ArrowUpRight />
@@ -685,16 +961,24 @@ function Index() {
         </Accordion>
       </section>
       <section className="vc-final">
+        <span className="vc-final-orbit vc-final-orbit-one" aria-hidden="true" />
+        <span className="vc-final-orbit vc-final-orbit-two" aria-hidden="true" />
+        <span className="vc-final-sparkle vc-final-sparkle-one" aria-hidden="true">
+          ✦
+        </span>
+        <span className="vc-final-sparkle vc-final-sparkle-two" aria-hidden="true">
+          ✧
+        </span>
         <div className="vc-container">
           <span className="vc-eyebrow">SEU TRABALHO MERECE SER VISTO</span>
           <h2>
-            Sua loja pode ser muito mais organizada.
+            Seu talento merece
             <br />
-            <em>Comece hoje!</em>
+            <em>uma vitrine à altura.</em>
           </h2>
           <p>
-            Apresente seus produtos de uma maneira profissional, facilite o acesso dos seus clientes
-            e tenha sua própria vitrine digital.
+            Apresente seus produtos, receba pagamentos pelo checkout e deixe sua loja pronta para
+            vender enquanto você faz o que ama.
           </p>
           <div className="vc-cta-row">
             {PLANS.map((plan) => (
@@ -757,10 +1041,23 @@ function Index() {
           <span>Feita com cuidado, para quem cria.</span>
         </div>
       </footer>
+      <div className="vc-quality-seal" aria-label="Selo de qualidade Meell Criativa">
+        <BadgeCheck aria-hidden="true" />
+        <span>SELO DE QUALIDADE</span>
+        <strong>
+          MEELL
+          <br />
+          CRIATIVA
+        </strong>
+      </div>
       <nav className="vc-floating" aria-label="Compra e atendimento">
-        <a href="#planos" className="vc-button">
-          Escolher meu plano <ArrowUpRight />
-        </a>
+        <Action
+          url={LIFETIME_PAYMENT_URL}
+          className="vc-button"
+          label="Quero acesso vitalício — R$ 69,90"
+        >
+          Plano Vitalício <ArrowUpRight />
+        </Action>
         <Action
           url={WHATSAPP_URL}
           className="vc-whatsapp"
