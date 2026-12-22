@@ -117,6 +117,22 @@ function closeMobileMenu(event: MouseEvent<HTMLAnchorElement>) {
   if (menu) menu.open = false;
 }
 
+function scrollToPlans(event: MouseEvent<HTMLAnchorElement>) {
+  const target = document.getElementById("planos");
+  if (!target) return;
+
+  event.preventDefault();
+  closeMobileMenu(event);
+  if (window.location.hash !== "#planos") {
+    window.history.pushState(window.history.state, "", "#planos");
+  }
+  target.scrollIntoView({
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    block: "start",
+  });
+  target.focus({ preventScroll: true });
+}
+
 function Phone({ src, alt, priority = false }: { src: string; alt: string; priority?: boolean }) {
   return (
     <div className="vc-phone">
@@ -405,7 +421,9 @@ function Index() {
           <nav aria-label="Navegação principal" className="vc-nav-links">
             <a href="#como-funciona">Como funciona</a>
             <a href="#recursos">Recursos</a>
-            <a href="#planos">Planos</a>
+            <a href="#planos" onClick={scrollToPlans}>
+              Planos
+            </a>
             <a href="#faq">Dúvidas</a>
           </nav>
           <details className="vc-mobile-menu">
@@ -421,7 +439,7 @@ function Index() {
               <a href="#recursos" onClick={closeMobileMenu}>
                 Recursos
               </a>
-              <a href="#planos" onClick={closeMobileMenu}>
+              <a href="#planos" onClick={scrollToPlans}>
                 Planos e preços
               </a>
               <a href="#faq" onClick={closeMobileMenu}>
@@ -429,7 +447,7 @@ function Index() {
               </a>
             </nav>
           </details>
-          <a href="#planos" className="vc-button vc-button-small">
+          <a href="#planos" className="vc-button vc-button-small" onClick={scrollToPlans}>
             Planos <ArrowUpRight aria-hidden="true" />
           </a>
         </div>
@@ -448,7 +466,7 @@ function Index() {
             no celular, sem depender de uma conversa individual para cada compra.
           </p>
           <div className="vc-cta-row">
-            <a href="#planos" className="vc-button">
+            <a href="#planos" className="vc-button" onClick={scrollToPlans}>
               VER PLANOS E ESCOLHER MEU ACESSO <ArrowUpRight aria-hidden="true" />
             </a>
             <a href="#demonstracao" className="vc-button vc-button-outline">
@@ -602,7 +620,7 @@ function Index() {
                 <Check aria-hidden="true" /> Pedidos consultáveis no painel
               </li>
             </ul>
-            <a href="#planos" className="vc-text-link">
+            <a href="#planos" className="vc-text-link" onClick={scrollToPlans}>
               Ver planos e recursos <ArrowRight aria-hidden="true" />
             </a>
           </div>
@@ -686,7 +704,7 @@ function Index() {
             ))}
           </div>
           <div className="vc-centered">
-            <a href="#planos" className="vc-button">
+            <a href="#planos" className="vc-button" onClick={scrollToPlans}>
               QUERO COMEÇAR AGORA <ArrowUpRight />
             </a>
           </div>
@@ -744,7 +762,7 @@ function Index() {
           configuradas em cada loja.
         </p>
         <div className="vc-centered">
-          <a href="#planos" className="vc-button">
+          <a href="#planos" className="vc-button" onClick={scrollToPlans}>
             VER PLANOS E ESCOLHER MEU ACESSO <ArrowUpRight aria-hidden="true" />
           </a>
         </div>
@@ -848,7 +866,7 @@ function Index() {
           ))}
         </div>
       </section>
-      <section id="planos" className="vc-section vc-tinted">
+      <section id="planos" className="vc-section vc-tinted" tabIndex={-1}>
         <div className="vc-container">
           <SectionTitle
             eyebrow="ESCOLHA SEU PRÓXIMO PASSO"
@@ -1074,7 +1092,9 @@ function Index() {
           </div>
           <nav aria-label="Links do rodapé">
             <a href="#inicio">Página inicial</a>
-            <a href="#planos">Planos e preços</a>
+            <a href="#planos" onClick={scrollToPlans}>
+              Planos e preços
+            </a>
             {isConfiguredUrl(WHATSAPP_URL) ? (
               <a
                 href={WHATSAPP_URL}
