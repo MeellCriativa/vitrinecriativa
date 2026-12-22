@@ -11,6 +11,9 @@ import {
   WHATSAPP_PURCHASE_MESSAGE,
   WHATSAPP_PURCHASE_URL,
   WHATSAPP_URL,
+  TERMS_URL,
+  PRIVACY_URL,
+  DATA_DELETION_URL,
   isConfiguredUrl,
 } from "./sales-config";
 
@@ -35,6 +38,15 @@ describe("oferta vitalícia", () => {
     assert.equal(isConfiguredUrl("javascript:alert(1)"), false);
     assert.equal(isConfiguredUrl("https://wa.me/5511999999999"), true);
   });
+
+  test("aponta para páginas legais públicas verificadas", () => {
+    assert.equal(TERMS_URL, "https://vitrinecriativa.link/termos");
+    assert.equal(PRIVACY_URL, "https://vitrinecriativa.link/privacidade");
+    assert.equal(DATA_DELETION_URL, "https://vitrinecriativa.link/exclusao-de-dados");
+    for (const url of [TERMS_URL, PRIVACY_URL, DATA_DELETION_URL]) {
+      assert.equal(isConfiguredUrl(url), true);
+    }
+  });
 });
 
 describe("whatsapp de cadastro", () => {
@@ -46,8 +58,9 @@ describe("whatsapp de cadastro", () => {
   test("leva a mensagem de compra pronta", () => {
     assert.equal(
       WHATSAPP_PURCHASE_MESSAGE,
-      "Efetuei a compra, quero criar meu cadastro!\n\nE-mail:\nSenha:",
+      "Olá! Já comprei a Vitrine Criativa e preciso de ajuda com o acesso.\n\nE-mail usado na compra:",
     );
+    assert.equal(WHATSAPP_PURCHASE_MESSAGE.toLowerCase().includes("senha"), false);
     assert.equal(
       WHATSAPP_PURCHASE_URL,
       `${WHATSAPP_URL}?text=${encodeURIComponent(WHATSAPP_PURCHASE_MESSAGE)}`,

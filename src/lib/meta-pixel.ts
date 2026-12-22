@@ -1,4 +1,3 @@
-import { OFFER } from "./sales-config";
 import { getMarketingConsent, subscribeMarketingConsent } from "./marketing-consent";
 
 const uuid = /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i;
@@ -149,10 +148,29 @@ export function trackViewContent() {
   if (!pixel || pixel.viewedOffer) return;
   pixel.viewedOffer = true;
   window.fbq!("trackSingle", pixel.id, "ViewContent", {
-    content_name: "Vitrine Criativa",
-    value: OFFER.priceInCents / 100,
-    currency: "BRL",
+    content_name: "Planos da Vitrine Criativa",
+    content_type: "product_group",
   });
+}
+
+/** Registra apenas a tentativa iniciada ao abrir um destino de compra. */
+export function trackInitiateCheckout(plan: { name: string; priceInCents: number }) {
+  const pixel = initMetaPixel();
+  const eventID = globalThis.crypto?.randomUUID?.();
+  if (!pixel || !eventID) return false;
+  window.fbq!(
+    "trackSingle",
+    pixel.id,
+    "InitiateCheckout",
+    {
+      content_name: `Vitrine Criativa — ${plan.name}`,
+      content_category: "Plano de acesso",
+      value: plan.priceInCents / 100,
+      currency: "BRL",
+    },
+    { eventID },
+  );
+  return true;
 }
 
 // Para os fluxos que possuem confirmação própria. Usar UUIDs estáveis do registro

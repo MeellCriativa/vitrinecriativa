@@ -5,6 +5,7 @@ import {
   getPixelId,
   initMetaPixel,
   trackConfirmedConversion,
+  trackInitiateCheckout,
   trackPageView,
   trackVerifiedPurchase,
   trackViewContent,
@@ -79,6 +80,7 @@ describe("Pixel da página de vendas", () => {
     assert.equal(getMarketingConsent(), "undecided");
     trackPageView("/");
     trackViewContent();
+    assert.equal(trackInitiateCheckout({ name: "Anual", priceInCents: 4990 }), false);
     saveMarketingConsent("denied");
     browser();
     assert.equal(getMarketingConsent(), "denied");
@@ -135,6 +137,45 @@ describe("Pixel da página de vendas", () => {
       events().map((c) => c[2]),
       ["PageView", "PageView", "PageView", "PageView", "ViewContent"],
     );
+    assert.deepEqual(events().at(-1)?.[3], {
+      content_name: "Planos da Vitrine Criativa",
+      content_type: "product_group",
+    });
+  });
+
+  test("iniciar checkout informa o plano e valor, sem simular Purchase", () => {
+    saveMarketingConsent("granted");
+    assert.equal(trackInitiateCheckout({ name: "Anual", priceInCents: 4990 }), true);
+    assert.equal(trackInitiateCheckout({ name: "Vitalício", priceInCents: 6990 }), true);
+    assert.deepEqual(
+      events().map((event) => [event[2], event[3]]),
+      [
+        [
+          "InitiateCheckout",
+          {
+            content_name: "Vitrine Criativa — Anual",
+            content_category: "Plano de acesso",
+            value: 49.9,
+            currency: "BRL",
+          },
+        ],
+        [
+          "InitiateCheckout",
+          {
+            content_name: "Vitrine Criativa — Vitalício",
+            content_category: "Plano de acesso",
+            value: 69.9,
+            currency: "BRL",
+          },
+        ],
+      ],
+    );
+    assert.equal(
+      events().some((event) => event[2] === "Purchase"),
+      false,
+    );
+    const options = events()[0]?.[4] as { eventID?: string } | undefined;
+    assert.match(String(options?.eventID), /^InitiateCheckout:[\da-f-]{36}$/i);
   });
 
   test("retirada antes do SDK carregar remove eventos pendentes; reaceite não reinstala", () => {

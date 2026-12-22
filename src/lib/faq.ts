@@ -11,71 +11,81 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
   {
     question: "O que é a Vitrine Criativa?",
     answer:
-      "É uma plataforma para criar uma loja digital personalizada, organizar seus produtos e compartilhar um endereço próprio com seus clientes.",
+      "É uma plataforma para criar uma loja digital personalizada, organizar produtos e compartilhar um endereço próprio. Com o checkout configurado, o cliente pode concluir o pedido pela loja, sem depender de uma conversa para cada compra.",
   },
   {
     question: "Preciso saber programar?",
     answer:
-      "Não. Você configura a loja e cadastra os produtos pelas ferramentas da plataforma, sem precisar desenvolver um site.",
+      "Não. Você configura a loja e cadastra os produtos pelas ferramentas da plataforma, sem desenvolver um site.",
   },
   {
-    question: "Como funciona o acesso depois da compra?",
+    question: "Como meus clientes compram na minha loja?",
     answer:
-      "Depois de concluir a compra do plano, envie o comprovante pelo WhatsApp para a equipe finalizar seu cadastro e liberar o acesso.",
+      "Eles acessam o link, encontram e escolhem produtos e seguem para o checkout. As formas de pagamento e a conclusão online dependem das integrações habilitadas na loja. O WhatsApp permanece como canal opcional de contato.",
   },
   {
-    question: "Como meus clientes fazem um pedido?",
+    question: "Quais pagamentos posso oferecer aos meus clientes?",
     answer:
-      "Eles acessam sua vitrine pelo link, encontram os produtos e escolhem como seguir. Com o checkout e os meios de pagamento configurados, podem concluir a compra diretamente na loja; o WhatsApp continua disponível como canal de contato.",
+      "A loja pode usar Pix, QR Code e integrações como Mercado Pago, conforme os meios habilitados e configurados pelo lojista. A disponibilidade final é apresentada no checkout da própria loja.",
   },
   {
-    question: "Quais formas de pagamento posso oferecer?",
+    question: "Como acompanho os pedidos?",
     answer:
-      "A plataforma inclui checkout com opções como Pix, QR Code e integração com Mercado Pago. As opções disponíveis para cada cliente dependem das integrações habilitadas e configuradas na loja.",
+      "Os pedidos ficam disponíveis no painel administrativo. A plataforma também oferece notificações de novas vendas no celular.",
   },
   {
-    question: "Posso receber na minha chave Pix ou conta do Mercado Pago?",
+    question: "Posso compartilhar a loja pelo WhatsApp?",
     answer:
-      "Sim. O recebimento pode ser configurado para sua chave Pix ou sua conta do Mercado Pago, conforme a integração habilitada na loja.",
-  },
-  {
-    question: "Como acompanho novos pedidos e vendas?",
-    answer:
-      "Os pedidos ficam organizados no painel administrativo. A plataforma também oferece notificações de novas vendas no celular.",
-  },
-  {
-    question: "Posso usar o WhatsApp?",
-    answer:
-      "Sim. Você pode compartilhar o link da loja, usar o link direto para WhatsApp e integrar o catálogo do WhatsApp. O atendimento continua sendo uma opção; o checkout pode concluir a compra quando estiver configurado.",
+      "Sim. Você pode compartilhar o link da loja e, conforme os recursos habilitados, usar o link direto ou integrar o catálogo do WhatsApp. O cliente também pode concluir pelo checkout quando configurado.",
   },
   {
     question: "Posso cadastrar produtos e personalizar a loja?",
     answer:
-      "Sim. Cadastre produtos e fotos de banner sem limite, com fotos, nomes, descrições, preços e categorias. Também é possível personalizar logotipo, capa e cores.",
+      "Sim. Cadastre produtos com fotos, nomes, descrições, preços e categorias. Também é possível personalizar logotipo, capa e cores.",
   },
   {
-    question: "Como funcionam o frete e o Melhor Envio?",
+    question: "Como funcionam frete e Melhor Envio?",
     answer:
-      "Com os recursos de entrega habilitados, o cliente pode consultar o frete pelo CEP no checkout. A integração com Melhor Envio ajuda a emitir etiquetas e despachar os pedidos.",
+      "Quando a entrega e a integração estiverem habilitadas, o checkout pode calcular o frete pelo CEP. O Melhor Envio oferece recursos de cotação e etiquetas conforme a configuração da loja.",
   },
   {
-    question: "Como é feita a entrega de produtos digitais?",
+    question: "Como são entregues os produtos digitais?",
     answer:
-      "Produtos digitais podem ser enviados automaticamente por e-mail após a confirmação do pagamento, conforme a configuração da loja.",
+      "A entrega depende da configuração do produto. O checkout anual da Vitrine Criativa informa que o link de acesso é enviado por e-mail após a confirmação do pagamento. Para produtos digitais de uma loja, confira as instruções exibidas pelo lojista.",
   },
   {
-    question: "A vitrine pode ser acessada em outros idiomas e moedas?",
+    question: "Quais são as formas de pagamento dos planos?",
     answer:
-      "A vitrine oferece português, inglês e espanhol, além de recursos para converter a apresentação dos preços em moedas internacionais. A conversão de preços não altera as opções de pagamento.",
+      "Os dois links abrem a página de checkout. No Anual, a página atual oferece finalizar o pedido pelo WhatsApp. No Vitalício, o checkout apresenta pagamento online por Pix. Confira as opções exibidas no destino do plano escolhido.",
   },
   {
-    question: "Qual a diferença entre o plano anual e o Vitalício?",
+    question: "Como recebo o acesso depois de comprar?",
     answer:
-      "O plano anual dá acesso por 12 meses. O Vitalício é pago uma vez e não tem renovação anual. Os valores atuais e os links de compra estão nos cards de planos desta página.",
+      "As páginas dos dois planos informam que o acesso será enviado por e-mail após a confirmação do pagamento. No Anual, a página orienta finalizar o pedido pelo WhatsApp; no Vitalício, o pagamento pode ser feito por Pix no checkout.",
+  },
+  {
+    question: "Qual a diferença entre o plano Anual e o Vitalício?",
+    answer:
+      "O Anual custa R$ 49,90 e oferece 12 meses de acesso. O Vitalício custa R$ 69,90 em pagamento único, sem renovação anual. Os dois planos e seus respectivos destinos estão nos cards acima.",
+  },
+  {
+    question: "O plano Vitalício tem checkout online?",
+    answer:
+      "Sim. O link atual abre o checkout da Vitrine Criativa por R$ 69,90 e apresenta pagamento por Pix. Após a confirmação, o acesso é enviado por e-mail, conforme informado no checkout.",
+  },
+  {
+    question: "Existe mensalidade ou renovação?",
+    answer:
+      "Não há cobrança mensal. O Anual cobre 12 meses; o Vitalício é pagamento único e não tem renovação anual.",
   },
   {
     question: "Como funciona o suporte?",
     answer:
-      "O contato com a equipe é feito pelo WhatsApp. Como os horários e as condições específicas de suporte não estão detalhados nesta página, confirme essas informações com a equipe antes da compra.",
+      "O canal de contato informado é o WhatsApp da Meell Criativa. Horários, prazo de resposta e condições específicas de suporte não estão publicados; não há promessa de atendimento 24 horas.",
+  },
+  {
+    question: "Posso consultar os Termos e a Política de Privacidade?",
+    answer:
+      "Sim. Os links oficiais para os Termos de Serviço, a Política de Privacidade e a página de exclusão de dados estão no rodapé.",
   },
 ];

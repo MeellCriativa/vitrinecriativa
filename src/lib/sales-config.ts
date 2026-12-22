@@ -3,8 +3,9 @@ export const ANNUAL_PAYMENT_URL =
 export const LIFETIME_PAYMENT_URL =
   "https://vitrinecriativa.link/c/meell-criativa?produto=ef77ac78-c358-41a1-8041-7df85c6eff9c&valor=b5a5a07f-04b6-420b-b0fc-83ba9903d5d3&checkout=1";
 export const PAYMENT_URL: string = LIFETIME_PAYMENT_URL;
-export const TERMS_URL = "";
-export const PRIVACY_URL = "";
+export const TERMS_URL = "https://vitrinecriativa.link/termos";
+export const PRIVACY_URL = "https://vitrinecriativa.link/privacidade";
+export const DATA_DELETION_URL = "https://vitrinecriativa.link/exclusao-de-dados";
 export const PLANS = [
   {
     name: "Anual",
@@ -27,7 +28,7 @@ export const PLANS = [
 export const WHATSAPP_PHONE: string = "5551985165608";
 export const WHATSAPP_URL: string = `https://wa.me/${WHATSAPP_PHONE}`;
 export const WHATSAPP_PURCHASE_MESSAGE: string =
-  "Efetuei a compra, quero criar meu cadastro!\n\nE-mail:\nSenha:";
+  "Olá! Já comprei a Vitrine Criativa e preciso de ajuda com o acesso.\n\nE-mail usado na compra:";
 export const WHATSAPP_PURCHASE_URL: string = `${WHATSAPP_URL}?text=${encodeURIComponent(
   WHATSAPP_PURCHASE_MESSAGE,
 )}`;

@@ -7,20 +7,21 @@ import {
   X,
   Bell,
   Package,
-  MessageCircle,
   LayoutDashboard,
   Palette,
   QrCode,
   ClipboardList,
   ChevronRight,
+  ChevronDown,
   Heart,
+  Menu,
   Sparkles,
   CreditCard,
   Store,
   Truck,
   Warehouse,
 } from "lucide-react";
-import { type ReactNode } from "react";
+import { type MouseEvent, type ReactNode } from "react";
 import {
   Accordion,
   AccordionContent,
@@ -33,10 +34,12 @@ import {
   PLANS,
   TERMS_URL,
   PRIVACY_URL,
+  DATA_DELETION_URL,
   WHATSAPP_URL,
-  WHATSAPP_PURCHASE_URL,
   isConfiguredUrl,
 } from "@/lib/sales-config";
+import { appendCampaignParams } from "@/lib/campaign-attribution";
+import { trackInitiateCheckout } from "@/lib/meta-pixel";
 import { useViewContentOnce } from "@/hooks/use-view-content-once";
 import mascot from "@/assets/mascote-transparente.webp";
 import catalog from "@/assets/tela-catalogo.webp.asset.json";
@@ -49,9 +52,9 @@ import saleNotification from "@/assets/nova-venda.jpg.asset.json";
 import demonstration from "@/assets/demonstracao.mp4.asset.json";
 import customerVideos from "@/assets/videos-clientes.asset.json";
 
-const title = "Sua loja digital profissional, pronta para seus clientes | Vitrine Criativa";
+const title = "Sua loja apresenta. Seu cliente escolhe. O checkout finaliza. | Vitrine Criativa";
 const description =
-  "Organize seus produtos em uma loja digital profissional. Seus clientes conhecem a vitrine e podem finalizar a compra pelo checkout quando os pagamentos estiverem configurados.";
+  "Apresente produtos em uma loja digital organizada. Com o checkout configurado, o cliente pode concluir o pedido na vitrine e você acompanha pelo painel.";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -70,11 +73,13 @@ function Action({
   children,
   className,
   label,
+  onClick,
 }: {
   url: string;
   children: ReactNode;
   className: string;
   label: string;
+  onClick?: (event: MouseEvent<HTMLAnchorElement>) => void;
 }) {
   if (!isConfiguredUrl(url)) {
     return (
@@ -83,13 +88,33 @@ function Action({
       </Button>
     );
   }
+  const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    event.currentTarget.href = appendCampaignParams(url, window.location.search);
+    onClick?.(event);
+  };
   return (
     <Button asChild className={className}>
-      <a href={url} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={label}
+        title={label}
+        onClick={handleClick}
+      >
         {children}
       </a>
     </Button>
   );
+}
+
+function preserveCampaignOnClick(event: MouseEvent<HTMLAnchorElement>) {
+  event.currentTarget.href = appendCampaignParams(event.currentTarget.href, window.location.search);
+}
+
+function closeMobileMenu(event: MouseEvent<HTMLAnchorElement>) {
+  const menu = event.currentTarget.closest("details");
+  if (menu) menu.open = false;
 }
 
 function Phone({ src, alt, priority = false }: { src: string; alt: string; priority?: boolean }) {
@@ -268,9 +293,31 @@ function Index() {
             <a href="#como-funciona">Como funciona</a>
             <a href="#recursos">Recursos</a>
             <a href="#planos">Planos</a>
+            <a href="#faq">Dúvidas</a>
           </nav>
+          <details className="vc-mobile-menu">
+            <summary aria-label="Abrir navegação">
+              <Menu aria-hidden="true" />
+              <span className="sr-only">Menu</span>
+              <ChevronDown aria-hidden="true" />
+            </summary>
+            <nav aria-label="Navegação móvel">
+              <a href="#como-funciona" onClick={closeMobileMenu}>
+                Como funciona
+              </a>
+              <a href="#recursos" onClick={closeMobileMenu}>
+                Recursos
+              </a>
+              <a href="#planos" onClick={closeMobileMenu}>
+                Planos e preços
+              </a>
+              <a href="#faq" onClick={closeMobileMenu}>
+                Dúvidas frequentes
+              </a>
+            </nav>
+          </details>
           <a href="#planos" className="vc-button vc-button-small">
-            Ver planos <ArrowUpRight aria-hidden="true" />
+            Planos <ArrowUpRight aria-hidden="true" />
           </a>
         </div>
       </header>
@@ -280,17 +327,16 @@ function Index() {
             <span className="vc-dot" /> SUA LOJA DIGITAL, DISPONÍVEL PARA SEUS CLIENTES
           </p>
           <h1>
-            Sua loja fica disponível enquanto você <em>cuida do seu negócio.</em>
+            Sua loja apresenta. Seu cliente escolhe. <em>O checkout finaliza.</em>
           </h1>
           <p className="vc-description">
-            Crie uma vitrine digital profissional onde seus clientes encontram seus produtos,
-            escolhem o que desejam e, com o checkout configurado, finalizam a compra diretamente
-            pela loja. Você acompanha os pedidos e recebe notificações no celular, sem depender de
-            uma conversa individual para concluir cada venda.
+            Organize produtos em uma loja digital profissional. Com pagamentos configurados, seu
+            cliente conclui o pedido na própria vitrine; você acompanha pelo painel e recebe avisos
+            no celular, sem depender de uma conversa individual para cada compra.
           </p>
           <div className="vc-cta-row">
             <a href="#planos" className="vc-button">
-              QUERO MINHA VITRINE PROFISSIONAL <ArrowUpRight aria-hidden="true" />
+              VER PLANOS E ESCOLHER MEU ACESSO <ArrowUpRight aria-hidden="true" />
             </a>
             <a href="#demonstracao" className="vc-button vc-button-outline">
               VER COMO FUNCIONA <ChevronRight aria-hidden="true" />
@@ -301,10 +347,10 @@ function Index() {
               <Check aria-hidden="true" /> Sem mensalidade
             </span>
             <span>
-              <Check aria-hidden="true" /> Pix e QR Code quando habilitados
+              <Check aria-hidden="true" /> Checkout com meios configuráveis
             </span>
             <span>
-              <Check aria-hidden="true" /> A loja pode ser acessada a qualquer hora
+              <Check aria-hidden="true" /> Pix e QR Code quando habilitados
             </span>
             <span>
               <Check aria-hidden="true" /> Pedidos no painel e avisos no celular
@@ -496,7 +542,7 @@ function Index() {
             {[
               [
                 "Crie seu acesso",
-                "Escolha o plano, conclua a compra e finalize o cadastro com a equipe.",
+                "Escolha o plano e siga as instruções exibidas no checkout correspondente.",
               ],
               ["Cadastre produtos", "Adicione fotos, nomes, descrições, preços e categorias."],
               ["Personalize", "Configure logotipo, capa e cores da sua marca."],
@@ -664,8 +710,10 @@ function Index() {
           />
           <div ref={plansRef} className="vc-plan-grid">
             {PLANS.map((plan) => (
-              <article className={`vc-plan ${plan.lifetime ? "vc-plan-best" : ""}`} key={plan.name}>
-                {plan.lifetime && <span className="vc-plan-badge">MELHOR ESCOLHA</span>}
+              <article
+                className={`vc-plan ${plan.lifetime ? "vc-plan-highlight" : ""}`}
+                key={plan.name}
+              >
                 <span className="vc-eyebrow">PLANO {plan.name.toUpperCase()}</span>
                 <h3>
                   {plan.lifetime ? "Sua vitrine, para ficar." : "Um ano de novas possibilidades."}
@@ -708,30 +756,28 @@ function Index() {
                     </p>
                   </div>
                 )}
-                <Action url={plan.url} className="vc-button" label={plan.button}>
+                <Action
+                  url={plan.url}
+                  className="vc-button"
+                  label={plan.button}
+                  onClick={() => trackInitiateCheckout(plan)}
+                >
                   {plan.button}
                   <ArrowUpRight />
                 </Action>
+                <p className="vc-plan-checkout-note">
+                  {plan.lifetime
+                    ? "Checkout online por Pix. O acesso é enviado por e-mail após a confirmação do pagamento."
+                    : "A página do checkout orienta finalizar o pedido pelo WhatsApp. A entrega informada é por e-mail após a confirmação."}
+                </p>
               </article>
             ))}
           </div>
-          <div className="vc-activation">
-            <MessageCircle />
-            <div>
-              <h3>Comprou? Finalize seu cadastro com a equipe.</h3>
-              <p>
-                Após concluir a compra, envie o comprovante pelo WhatsApp para a equipe criar seu
-                cadastro e liberar o acesso.
-              </p>
-            </div>
-            <Action
-              url={WHATSAPP_PURCHASE_URL}
-              className="vc-button vc-button-outline"
-              label="Finalizar meu cadastro pelo WhatsApp"
-            >
-              Finalizar meu cadastro <ArrowUpRight />
-            </Action>
-          </div>
+          <p className="vc-plans-disclaimer">
+            Os dois links abrem a página do checkout. Hoje, o Anual orienta finalizar o pedido pelo
+            WhatsApp e o Vitalício oferece Pix online. Nenhum clique nesta página é registrado como
+            compra.
+          </p>
         </div>
       </section>
       <section id="faq" className="vc-section vc-container vc-faq">
@@ -787,6 +833,7 @@ function Index() {
                 key={plan.name}
                 url={plan.url}
                 className={`vc-button ${plan.lifetime ? "" : "vc-button-outline"}`}
+                onClick={() => trackInitiateCheckout(plan)}
                 label={
                   plan.lifetime
                     ? `Quero o Plano Vitalício — ${formatPrice(plan.priceInCents)}`
@@ -820,7 +867,12 @@ function Index() {
             <a href="#inicio">Página inicial</a>
             <a href="#planos">Planos e preços</a>
             {isConfiguredUrl(WHATSAPP_URL) ? (
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={preserveCampaignOnClick}
+              >
                 Contato pelo WhatsApp
               </a>
             ) : (
@@ -835,6 +887,11 @@ function Index() {
               <a href={PRIVACY_URL}>Política de privacidade</a>
             ) : (
               <span aria-disabled="true">Política de privacidade — em breve</span>
+            )}
+            {isConfiguredUrl(DATA_DELETION_URL) ? (
+              <a href={DATA_DELETION_URL}>Exclusão de dados</a>
+            ) : (
+              <span aria-disabled="true">Exclusão de dados — indisponível</span>
             )}
           </nav>
         </div>

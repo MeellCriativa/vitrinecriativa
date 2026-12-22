@@ -142,21 +142,23 @@ Depois de alterar a variável, reinicie o `npm run dev` ou gere um novo build.
 reconstruir o histórico anterior. `ViewContent` ocorre quando a imagem da
 oferta entra na tela, uma vez por visualização da página.
 
-A landing não contém formulário de cadastro nem checkout. O WhatsApp abre uma
-conversa e “Comprar” abre a ficha do produto no catálogo externo. Nenhum desses
-cliques confirma uma conversão. Os eventos abaixo estão preparados em
-`src/lib/meta-pixel.ts`, mas **não estão ligados**
-aos sistemas externos:
+A landing não contém formulário de cadastro nem checkout. Os links dos planos
+Anual e Vitalício abrem seus respectivos checkouts externos. Um clique real
+nesses links registra `InitiateCheckout` quando o Pixel está autorizado;
+isso indica uma tentativa, não confirma que o checkout carregou ou que houve
+pagamento. O contato geral pelo WhatsApp não dispara esse evento.
 
 | Evento             | Sinal necessário no fluxo responsável                   |
 | ------------------ | ------------------------------------------------------- |
 | `Lead`             | Cadastro ou envio de formulário aceito.                 |
-| `InitiateCheckout` | Início efetivo da tentativa de checkout.                |
+| `InitiateCheckout` | Clique em um destino de plano; não confirma pagamento.  |
 | `AddPaymentInfo`   | Dados de pagamento informados e aceitos.                |
 | `Purchase`         | Pedido com pagamento aprovado, verificado pelo backend. |
 
-`trackConfirmedConversion` recebe o nome de uma das três primeiras etapas e o
-UUID estável da tentativa. `Purchase` tem entrada separada:
+`trackInitiateCheckout` descreve o plano e seu valor publicado, sem incluir
+dados de comprador. `trackConfirmedConversion` recebe o nome de uma das três
+primeiras etapas e o UUID estável da tentativa quando esse sinal estiver
+disponível no fluxo responsável. `Purchase` tem entrada separada:
 `trackVerifiedPurchase(orderId, checkoutToken)`. Para ligá-la no checkout, o
 chamador precisa estar no fluxo da oferta Vitrine Criativa e possuir a sessão
 do pedido; **não instalar globalmente nas vendas de outros lojistas**. O adaptador
@@ -167,6 +169,12 @@ Não requer credencial privada nem alteração na função. Envia `{value, curre
 positivo em BRL. Não pede `refresh`, não captura nem cria pagamento. A landing
 não lê tokens de query string, não recebe callbacks de outros sites e não
 compartilha o consentimento local automaticamente com outra origem.
+
+Os cinco parâmetros de campanha (`utm_source`, `utm_medium`, `utm_campaign`,
+`utm_content` e `utm_term`) são copiados dos links de entrada para destinos
+HTTPS de compra e contato, preservando a consulta já existente. Só são aceitos
+valores curtos com caracteres seguros; outros parâmetros, inclusive e-mail e
+tokens, não são copiados. Os valores não devem conter dados pessoais.
 
 A deduplicação usa UUID por evento/pedido e `eventID` estável; armazenamento
 local cobre recargas e Web Locks coordenam abas quando disponíveis. O payload

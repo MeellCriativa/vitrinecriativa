@@ -1493,23 +1493,9 @@
   width: 100%;
   margin-top: 8px;
 }
-.vc-plan-best {
+.vc-plan-highlight {
   border: 2px solid var(--primary);
   box-shadow: 0 16px 42px color-mix(in oklab, var(--primary) 10%, transparent);
-}
-.vc-plan-badge {
-  position: absolute;
-  top: -15px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: var(--primary);
-  color: var(--primary-foreground);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  padding: 8px 18px;
-  border-radius: 20px;
-  white-space: nowrap;
 }
 .vc-activation {
   max-width: 900px;
@@ -2241,7 +2227,7 @@
   color: oklch(0.57 0.17 325);
 }
 
-.vc-plan-best {
+.vc-plan-highlight {
   position: relative;
   overflow: visible;
   border-color: oklch(0.75 0.12 325);
@@ -2254,19 +2240,14 @@
   animation: vc-lifetime-float 5s ease-in-out infinite;
 }
 
-.vc-plan-best .vc-plan-badge {
-  background: linear-gradient(100deg, oklch(0.61 0.2 350), oklch(0.52 0.18 305));
-  box-shadow: 0 8px 22px oklch(0.55 0.15 325 / 24%);
-}
-
-.vc-plan-best .vc-plan-price {
+.vc-plan-highlight .vc-plan-price {
   color: transparent;
   background: linear-gradient(100deg, oklch(0.61 0.2 350), oklch(0.52 0.18 305));
   background-clip: text;
   -webkit-background-clip: text;
 }
 
-.vc-plan-best .vc-button,
+.vc-plan-highlight .vc-button,
 .vc-hero .vc-cta-row > .vc-button:first-child {
   position: relative;
   overflow: hidden;
@@ -2275,7 +2256,7 @@
   box-shadow: 0 10px 24px oklch(0.57 0.16 325 / 24%);
 }
 
-.vc-plan-best .vc-button::after,
+.vc-plan-highlight .vc-button::after,
 .vc-hero .vc-cta-row > .vc-button:first-child::after {
   position: absolute;
   inset: 0;
@@ -2632,12 +2613,8 @@
   color: oklch(0.65 0.21 345);
 }
 
-.vc-plan-best .vc-button {
+.vc-plan-highlight .vc-button {
   background: linear-gradient(100deg, oklch(0.62 0.21 345), oklch(0.51 0.2 302));
-}
-
-.vc-plan-best .vc-plan-badge {
-  color: white;
 }
 
 .vc-final {
@@ -2906,7 +2883,7 @@
   .vc-extra-features .vc-card p {
     font-size: 14px;
   }
-  .vc-plan-best {
+  .vc-plan-highlight {
     margin-top: 3px;
   }
 }
@@ -2920,6 +2897,120 @@
   }
   .vc-sale-toast {
     width: 212px;
+  }
+}
+
+.vc-mobile-menu {
+  display: none;
+}
+
+.vc-plan-checkout-note,
+.vc-plans-disclaimer {
+  color: var(--muted-foreground);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.vc-plan-checkout-note {
+  margin: 12px 0 0;
+}
+
+.vc-plans-disclaimer {
+  max-width: 760px;
+  margin: 26px auto 0;
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .vc-nav-inner {
+    gap: 8px;
+  }
+
+  .vc-mobile-menu {
+    position: relative;
+    display: block;
+    margin-left: auto;
+  }
+
+  .vc-mobile-menu summary {
+    display: flex;
+    min-width: 42px;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--primary);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .vc-mobile-menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .vc-mobile-menu summary svg:last-child {
+    width: 14px;
+    height: 14px;
+  }
+
+  .vc-mobile-menu[open] summary svg:last-child {
+    transform: rotate(180deg);
+  }
+
+  .vc-mobile-menu > nav {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 45;
+    display: grid;
+    width: min(260px, calc(100vw - 36px));
+    gap: 4px;
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--card);
+    box-shadow: 0 14px 40px oklch(0.29 0.075 302 / 18%);
+  }
+
+  .vc-mobile-menu > nav a {
+    padding: 12px;
+    border-radius: 9px;
+    color: var(--foreground);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .vc-mobile-menu > nav a:hover,
+  .vc-mobile-menu > nav a:focus-visible {
+    background: var(--secondary);
+    color: var(--primary);
+  }
+}
+
+@media (max-width: 380px) {
+  .vc-nav-inner {
+    gap: 6px;
+  }
+
+  .vc-brand {
+    font-size: 14px;
+  }
+
+  .vc-brand small {
+    font-size: 10px;
+  }
+
+  .vc-nav .vc-button {
+    max-width: 82px;
+    padding-inline: 8px;
+    font-size: 11px;
+  }
+
+  .vc-mobile-menu summary {
+    min-width: 38px;
+    min-height: 38px;
   }
 }
 
@@ -3030,11 +3121,11 @@
   .vc-category-orbit-ring,
   .vc-category-orbit::after,
   .vc-category-orbit-pill,
-  .vc-plan-best,
+  .vc-plan-highlight,
   .vc-final::before,
   .vc-final-orbit,
   .vc-final-sparkle,
-  .vc-plan-best .vc-button::after,
+  .vc-plan-highlight .vc-button::after,
   .vc-hero .vc-cta-row > .vc-button:first-child::after {
     animation: none !important;
   }
