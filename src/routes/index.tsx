@@ -1,6 +1,25 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ShoppingBag, Heart, Pause, Play } from "lucide-react";
-import { useEffect, useState, type ReactNode, type RefObject, type SyntheticEvent } from "react";
+import {
+  ShoppingBag,
+  ArrowUpRight,
+  ArrowRight,
+  Check,
+  X,
+  Package,
+  MessageCircle,
+  LayoutDashboard,
+  Palette,
+  Share2,
+  QrCode,
+  FolderOpen,
+  ClipboardList,
+  BarChart3,
+  Coins,
+  Boxes,
+  ChevronRight,
+  Heart,
+} from "lucide-react";
+import { type ReactNode } from "react";
 import {
   Accordion,
   AccordionContent,
@@ -9,27 +28,28 @@ import {
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { FAQ_ITEMS } from "@/lib/faq";
-import { useViewContentOnce } from "@/hooks/use-view-content-once";
 import {
-  OFFER,
+  PLANS,
   PAYMENT_URL,
-  TITLE_TYPING_INTERVAL_MS,
-  WHATSAPP_PURCHASE_URL,
+  TERMS_URL,
+  PRIVACY_URL,
   WHATSAPP_URL,
   isConfiguredUrl,
 } from "@/lib/sales-config";
-import mascot from "@/assets/mascote-natal.webp.asset.json";
-import customerVideos from "@/assets/videos-clientes.asset.json";
-import presentation from "@/assets/apresentacao.png.asset.json";
-import benefits from "@/assets/beneficios.png.asset.json";
-import saleNotification from "@/assets/nova-venda.jpg.asset.json";
+import { useViewContentOnce } from "@/hooks/use-view-content-once";
+import mascot from "@/assets/mascote-sorriso.webp.asset.json";
+import catalog from "@/assets/tela-catalogo.webp.asset.json";
+import dashboard from "@/assets/tela-painel.webp.asset.json";
+import products from "@/assets/tela-produtos.webp.asset.json";
+import orders from "@/assets/tela-pedidos.webp.asset.json";
+import customization from "@/assets/tela-personalizacao.webp.asset.json";
+import payments from "@/assets/tela-pagamentos.webp.asset.json";
 import demonstration from "@/assets/demonstracao.mp4.asset.json";
-import offer from "@/assets/oferta.png.asset.json";
+import customerVideos from "@/assets/videos-clientes.asset.json";
 
-const title = "Vitrine Criativa — Seu Programa de Catálogo Completo";
+const title = "Vitrine Criativa — Sua loja organizada em um só link";
 const description =
-  "Conheça o Vitrine Criativa, seu programa completo para criar e personalizar seu catálogo digital.";
-
+  "Organize seus produtos, personalize sua vitrine e compartilhe sua loja. Plano anual por R$ 49,90 ou acesso vitalício por R$ 69,90. Por Meell Criativa.";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -38,12 +58,11 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Index,
 });
-
 function WhatsAppIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -79,407 +98,672 @@ function Action({
   );
 }
 
-const price = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(
-  OFFER.priceInCents / 100,
-);
-
-/**
- * Bloco de preço reutilizável: banner da oferta, valor e botão de compra.
- * O banner também é um link direto para o checkout quando a URL está configurada.
- */
-function PriceSection({
-  id,
-  heading,
-  imageRef,
-  className,
-  children,
-}: {
-  id?: string;
-  heading: string;
-  imageRef?: RefObject<HTMLImageElement | null>;
-  className?: string;
-  children?: ReactNode;
-}) {
-  const banner = (
-    <img
-      ref={imageRef}
-      src={offer.url}
-      width={1078}
-      height={1426}
-      alt="Tenha um catálogo completo por R$ 49,90 vitalício — Meell Criativa"
-      loading="lazy"
-      className="sales-media sales-offer shadow-card"
-    />
-  );
-
+function Phone({ src, alt, priority = false }: { src: string; alt: string; priority?: boolean }) {
   return (
-    <section
-      id={id}
-      className={`sales-section sales-price-section text-center${className ? ` ${className}` : ""}`}
-    >
-      <div className="mx-auto max-w-2xl">
-        {isConfiguredUrl(PAYMENT_URL) ? (
-          <a
-            href={PAYMENT_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="offer-banner-link"
-            aria-label="Ir direto para a compra do Vitrine Criativa"
-            title="Comprar agora"
-          >
-            {banner}
-          </a>
-        ) : (
-          banner
-        )}
-      </div>
-      <div className="mx-auto mt-10 max-w-xl">
-        <h2 className="font-display text-2xl font-extrabold sm:text-3xl">{heading}</h2>
-        <p className="sales-price mt-4 font-display text-5xl font-extrabold">{price}</p>
-        <p className="mt-2 text-lg font-bold text-primary">VITALÍCIO</p>
-        <p className="mt-3 text-muted-foreground">Pagamento único, sem mensalidade.</p>
-        <div className="mt-7">
-          <Action
-            url={PAYMENT_URL}
-            className="sales-purchase btn-shine btn-glow text-primary-foreground"
-            label="Comprar Vitrine Criativa"
-          >
-            <ShoppingBag className="h-5 w-5" />
-            QUERO COMPRAR AGORA
-          </Action>
-        </div>
-        {children}
-      </div>
-    </section>
+    <div className="vc-phone">
+      <div className="vc-phone-speaker" aria-hidden="true" />
+      <img
+        src={src}
+        alt={alt}
+        width={478}
+        height={850}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
+      />
+    </div>
   );
 }
-
-function TypewriterText({ text, delay }: { text: string; delay: number }) {
-  let characterIndex = 0;
+function SectionTitle({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) {
   return (
-    <span className="typewriter-text">
-      <span className="sr-only">{text}</span>
-      <span aria-hidden="true">
-        {text.split(/(\s+)/).map((word, wordIndex) => (
-          <span className="typewriter-word" key={wordIndex}>
-            {Array.from(word).map((character) => {
-              const index = characterIndex++;
-              return (
-                <span
-                  className="typewriter-character"
-                  key={index}
-                  style={{ animationDelay: `${delay + index * 0.055}s` }}
-                >
-                  {character}
-                </span>
-              );
-            })}
-          </span>
-        ))}
-      </span>
-    </span>
+    <div className="vc-section-heading">
+      <p className="vc-eyebrow">{eyebrow}</p>
+      <h2>{title}</h2>
+      {text && <p className="vc-description">{text}</p>}
+    </div>
   );
 }
-
-/**
- * Retypes the hero title on a loop: the whole typewriter group is remounted so
- * the CSS delays replay from the first character.
- */
-function useTypewriterCycle(intervalMs: number) {
-  const [cycle, setCycle] = useState(0);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const id = window.setInterval(() => setCycle((current) => current + 1), intervalMs);
-    return () => window.clearInterval(id);
-  }, [intervalMs]);
-
-  return cycle;
-}
-
-function pauseOtherAudibleVideos(event: SyntheticEvent<HTMLElement>) {
-  const playing = event.target;
-  if (!(playing instanceof HTMLVideoElement) || playing.paused || playing.muted || !playing.volume)
-    return;
-
-  for (const video of event.currentTarget.querySelectorAll("video")) {
-    if (video !== playing && !video.paused && !video.muted && video.volume > 0) video.pause();
-  }
-}
-
+const benefits = [
+  {
+    icon: Package,
+    title: "Catálogo digital",
+    text: "Seus produtos organizados em um só lugar, prontos para serem descobertos.",
+  },
+  {
+    icon: ClipboardList,
+    title: "Pedidos",
+    text: "Acompanhe os pedidos recebidos e mantenha as informações centralizadas.",
+  },
+  {
+    icon: MessageCircle,
+    title: "WhatsApp",
+    text: "Facilite o contato entre seus clientes e sua loja.",
+  },
+  {
+    icon: FolderOpen,
+    title: "Categorias",
+    text: "Deixe a navegação mais simples para quem procura seu próximo favorito.",
+  },
+  {
+    icon: Share2,
+    title: "Compartilhamento",
+    text: "Divulgue sua loja por um único link, nas redes sociais e nas conversas.",
+  },
+  {
+    icon: QrCode,
+    title: "QR Code",
+    text: "Leve o link da sua vitrine para embalagens, cartões e materiais impressos.",
+  },
+];
+const features = [
+  {
+    icon: LayoutDashboard,
+    label: "PAINEL ADMINISTRATIVO",
+    title: "Sua loja organizada em um só lugar.",
+    text: "Uma visão central da sua loja, com acesso às ferramentas e às informações que fazem parte da sua rotina.",
+    points: [
+      "Visão geral da loja",
+      "Quantidade de produtos cadastrados",
+      "Acesso rápido às ferramentas",
+    ],
+    image: dashboard.url,
+    alt: "Captura real do painel administrativo da Meell Criativa",
+  },
+  {
+    icon: Package,
+    label: "PRODUTOS E CATEGORIAS",
+    title: "Cadastre, edite e organize seus produtos.",
+    text: "Fotos, nomes, descrições e preços em um catálogo pensado para apresentar o que você faz de melhor.",
+    points: [
+      "Cadastro e edição de produtos",
+      "Fotos, descrições e preços",
+      "Organização do catálogo",
+    ],
+    image: products.url,
+    alt: "Captura real da lista de produtos da Meell Criativa",
+  },
+  {
+    icon: Palette,
+    label: "PERSONALIZAÇÃO",
+    title: "Sua loja com a sua identidade.",
+    text: "Uma vitrine que combina com sua marca. Personalize a apresentação e deixe cada detalhe com a sua cara.",
+    points: ["Logotipo e imagem de capa", "Cores da sua marca", "Configurações da loja"],
+    image: customization.url,
+    alt: "Captura real das configurações de cores e logotipo da loja",
+  },
+  {
+    icon: ClipboardList,
+    label: "PEDIDOS",
+    title: "Acompanhe seus pedidos com mais organização.",
+    text: "Consulte as solicitações recebidas e acompanhe as informações dos pedidos pelo painel.",
+    points: ["Pedidos em um só lugar", "Consulta dos detalhes", "Organização por situação"],
+    image: orders.url,
+    alt: "Captura real do painel de pedidos da Meell Criativa",
+  },
+  {
+    icon: Coins,
+    label: "MOEDA E CONFIGURAÇÕES",
+    title: "Mais possibilidades para a sua loja.",
+    text: "Configure a moeda principal e consulte as opções de pagamento disponíveis para sua vitrine, sem confundir a apresentação de preços com pagamentos internacionais.",
+    points: [
+      "Moeda principal da loja",
+      "Configurações de pagamento",
+      "Opções disponíveis na plataforma",
+    ],
+    image: payments.url,
+    alt: "Captura real das configurações de pagamento da loja",
+  },
+];
 function Index() {
-  const [purchaseMotionPaused, setPurchaseMotionPaused] = useState(false);
-  const typewriterCycle = useTypewriterCycle(TITLE_TYPING_INTERVAL_MS);
-  const previewOfferRef = useViewContentOnce<HTMLImageElement>();
-  const offerRef = useViewContentOnce<HTMLImageElement>();
-
+  const plansRef = useViewContentOnce<HTMLDivElement>();
   return (
-    <main
-      className="sales-page overflow-x-clip bg-background text-center"
-      onPlayCapture={pauseOtherAudibleVideos}
-      onVolumeChangeCapture={pauseOtherAudibleVideos}
-    >
-      <nav className="sales-top-action" aria-label="Compra no topo" data-paused={purchaseMotionPaused}>
-        <Action
-          url={PAYMENT_URL}
-          className="sales-top-purchase glass shadow-soft text-primary hover:bg-background/80"
-          label="Comprar Vitrine"
-        >
-          <span className="sales-purchase-track" aria-hidden="true">
-            {[0, 1].map((copy) => (
-              <span className="sales-purchase-loop" key={copy}>
-                {[0, 1, 2, 3].map((item) => (
-                  <span className="sales-purchase-message" key={item}>
-                    <ShoppingBag /> Comprar agora · Vitrine Criativa <span>✦</span>
-                  </span>
-                ))}
-              </span>
-            ))}
-          </span>
-        </Action>
-        <button
-          type="button"
-          className="sales-motion-toggle glass text-primary"
-          aria-label={purchaseMotionPaused ? "Retomar animação do botão" : "Pausar animação do botão"}
-          onClick={() => setPurchaseMotionPaused((paused) => !paused)}
-        >
-          {purchaseMotionPaused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
-        </button>
-      </nav>
-      <header className="sales-intro animate-fade-up">
-        <div key={typewriterCycle}>
-          <p className="mb-4 text-sm font-bold text-primary">
-            <TypewriterText text="por Meell Criativa" delay={0.3} />{" "}
-            <Heart className="inline h-4 w-4 fill-current text-pink-deep" aria-hidden="true" />
-          </p>
-          <h1 className="font-display font-extrabold text-primary">
-            <TypewriterText text="Vitrine Criativa" delay={1.4} />
-          </h1>
-          <p className="mt-4 text-lg font-semibold sm:text-xl">
-            <TypewriterText text="Seu programa de catálogo completo!" delay={2.5} />
-          </p>
-        </div>
-        <div className="sales-mascot-wrap">
-          <div className="sales-mascot-glow" aria-hidden="true" />
-          <img
-            src={mascot.url}
-            width={1070}
-            height={1470}
-            alt="Mascote da Meell Criativa com cabelo rosa, blusa rosa e toquinha de Papai Noel"
-            className="sales-mascot"
-            fetchPriority="high"
-          />
+    <main className="vc-page">
+      <header className="vc-nav">
+        <div className="vc-container vc-nav-inner">
+          <a href="#inicio" className="vc-brand">
+            <span className="vc-brand-icon">
+              <ShoppingBag aria-hidden="true" />
+            </span>
+            <span>
+              Vitrine Criativa<small>por Meell Criativa</small>
+            </span>
+          </a>
+          <nav aria-label="Navegação principal" className="vc-nav-links">
+            <a href="#como-funciona">Como funciona</a>
+            <a href="#recursos">Recursos</a>
+            <a href="#planos">Planos</a>
+          </nav>
+          <a href="#planos" className="vc-button vc-button-small">
+            Quero minha vitrine <ArrowUpRight aria-hidden="true" />
+          </a>
         </div>
       </header>
-
-      <section className="sales-section" aria-labelledby="clientes-title">
-        <h2
-          id="clientes-title"
-          className="font-display text-3xl font-extrabold text-primary sm:text-4xl"
-        >
-          Cada vitrine, uma história
-        </h2>
-        <div className="mx-auto mt-8 grid max-w-4xl gap-6 md:grid-cols-2">
+      <section id="inicio" className="vc-hero vc-container">
+        <div className="vc-hero-copy">
+          <p className="vc-eyebrow">
+            <span className="vc-dot" /> SUA MARCA. SEU ESPAÇO. SUA VITRINE.
+          </p>
+          <h1>
+            Sua loja merece muito mais do que fotos espalhadas pelo <em>WhatsApp.</em>
+          </h1>
+          <p className="vc-description">
+            Crie sua própria vitrine digital, organize seus produtos, receba pedidos e compartilhe
+            um único link com seus clientes. Tudo em um só lugar.
+          </p>
+          <div className="vc-cta-row">
+            <a href="#planos" className="vc-button">
+              QUERO MINHA VITRINE <ArrowUpRight aria-hidden="true" />
+            </a>
+            <a href="#demonstracao" className="vc-button vc-button-outline">
+              VER COMO FUNCIONA <ChevronRight aria-hidden="true" />
+            </a>
+          </div>
+          <div className="vc-hero-notes">
+            <span>
+              <Check /> Fácil de personalizar
+            </span>
+            <span>
+              <Check /> Sem precisar programar
+            </span>
+          </div>
+          <div className="vc-mascot-note">
+            <img
+              src={mascot.url}
+              alt="Mascotinha da Meell Criativa com sorriso radiante e toquinha de Papai Noel"
+              width={1070}
+              height={1470}
+            />
+            <p>
+              Seu trabalho já é incrível.
+              <br />
+              <strong>Agora ele merece uma vitrine à altura.</strong>
+            </p>
+          </div>
+        </div>
+        <div className="vc-hero-visual">
+          <span className="vc-visual-label">Feita para a sua marca</span>
+          <Phone
+            src={catalog.url}
+            alt="Captura real da vitrine pública da Meell Criativa com produtos organizados"
+            priority
+          />
+          <div className="vc-float-card vc-float-top">
+            <Palette />
+            <span>
+              Do seu jeito<small>Sua identidade em cada detalhe</small>
+            </span>
+          </div>
+          <div className="vc-float-card vc-float-bottom">
+            <Share2 />
+            <span>
+              Um link. Sua loja inteira.<small>Pronta para compartilhar</small>
+            </span>
+          </div>
+        </div>
+      </section>
+      <div className="vc-trust-strip">
+        <div className="vc-container">
+          <span>
+            <Package /> Produtos digitais e físicos
+          </span>
+          <span>
+            <Palette /> Identidade da sua marca
+          </span>
+          <span>
+            <MessageCircle /> Mais perto dos clientes
+          </span>
+          <span>
+            <Heart /> Criada por Meell Criativa
+          </span>
+        </div>
+      </div>
+      <section id="demonstracao" className="vc-section vc-container">
+        <SectionTitle
+          eyebrow="UMA VITRINE QUE VALORIZA SUA MARCA"
+          title="Veja como sua loja pode ficar."
+          text="Seus produtos organizados em uma vitrine digital bonita, profissional e disponível para seus clientes."
+        />
+        <div className="vc-demo">
+          <div className="vc-demo-copy">
+            <span className="vc-pill">Demonstração real</span>
+            <h3>O seu catálogo, com uma apresentação que faz a diferença.</h3>
+            <p>
+              Identidade visual, fotos, preços e navegação: tudo reunido para o cliente conhecer sua
+              loja com mais facilidade.
+            </p>
+            <ul className="vc-checks">
+              <li>
+                <Check /> Produtos e preços em um só lugar
+              </li>
+              <li>
+                <Check /> Cores e identidade da sua marca
+              </li>
+              <li>
+                <Check /> Um endereço para compartilhar
+              </li>
+            </ul>
+            <a href="#planos" className="vc-text-link">
+              Quero uma vitrine assim <ArrowRight />
+            </a>
+          </div>
+          <Phone src={catalog.url} alt="Demonstração real do catálogo público da Meell Criativa" />
+          <Phone src={products.url} alt="Demonstração real dos produtos cadastrados no painel" />
+        </div>
+        <p className="vc-caption">
+          Capturas extraídas do vídeo real de apresentação da Vitrine Criativa.
+        </p>
+      </section>
+      <section className="vc-section vc-tinted">
+        <div className="vc-container">
+          <SectionTitle
+            eyebrow="MENOS MENSAGENS REPETIDAS. MAIS TEMPO PARA CRIAR."
+            title="Sua rotina não precisa ser uma sequência de mensagens e perguntas repetidas."
+          />
+          <div className="vc-problem-grid">
+            {[
+              "Enviar fotos de produtos individualmente",
+              "Procurar preços em conversas antigas",
+              "Responder sempre sobre disponibilidade",
+              "Atualizar informações manualmente",
+              "Organizar pedidos em conversas",
+              "Perder oportunidades por falta de organização",
+            ].map((text, i) => (
+              <div className="vc-problem" key={text}>
+                <span>0{i + 1}</span>
+                <p>{text}</p>
+              </div>
+            ))}
+          </div>
+          <p className="vc-problem-footer">
+            Enquanto você perde tempo organizando informações, poderia estar cuidando do{" "}
+            <strong>crescimento da sua loja.</strong>
+          </p>
+        </div>
+      </section>
+      <section className="vc-section vc-container">
+        <SectionTitle
+          eyebrow="SIMPLES PARA VOCÊ. FÁCIL PARA SEU CLIENTE."
+          title="Um único link. Sua loja inteira disponível para seus clientes."
+          text="Troque as informações espalhadas por uma experiência organizada, com a identidade do seu negócio."
+        />
+        <div className="vc-benefit-grid">
+          {benefits.map(({ icon: Icon, title: name, text }) => (
+            <article className="vc-card" key={name}>
+              <span className="vc-icon">
+                <Icon />
+              </span>
+              <h3>{name}</h3>
+              <p>{text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section className="vc-section vc-container">
+        <SectionTitle
+          eyebrow="UMA NOVA FORMA DE APRESENTAR SEU TRABALHO"
+          title="Antes e depois da Vitrine Criativa."
+        />
+        <div className="vc-compare-grid">
+          <article className="vc-compare">
+            <span className="vc-eyebrow">SEM UMA VITRINE ORGANIZADA</span>
+            <h3>Mais trabalho. Menos clareza.</h3>
+            <ul>
+              {[
+                "Produtos espalhados em conversas",
+                "Fotos enviadas individualmente",
+                "Dificuldade para atualizar preços",
+                "Informações desorganizadas",
+                "Perguntas repetidas dos clientes",
+                "Mais tarefas manuais",
+              ].map((text) => (
+                <li key={text}>
+                  <X />
+                  {text}
+                </li>
+              ))}
+            </ul>
+          </article>
+          <article className="vc-compare vc-compare-good">
+            <span className="vc-eyebrow">COM A VITRINE CRIATIVA</span>
+            <h3>Uma loja pronta para ser descoberta.</h3>
+            <ul>
+              {[
+                "Produtos organizados em catálogo",
+                "Um único link para compartilhar",
+                "Informações centralizadas",
+                "Categorias organizadas",
+                "Pedidos acompanhados pelo painel",
+                "Personalização da identidade visual",
+              ].map((text) => (
+                <li key={text}>
+                  <Check />
+                  {text}
+                </li>
+              ))}
+            </ul>
+          </article>
+        </div>
+      </section>
+      <section id="como-funciona" className="vc-section vc-tinted">
+        <div className="vc-container">
+          <SectionTitle
+            eyebrow="DO PRIMEIRO PASSO AO PRIMEIRO LINK"
+            title="Em 4 passos simples, sua vitrine está pronta."
+          />
+          <div className="vc-step-grid">
+            {[
+              ["Crie sua conta", "Adquira seu acesso e finalize seu cadastro com a equipe."],
+              ["Cadastre seus produtos", "Adicione fotos, nomes, descrições, preços e categorias."],
+              ["Personalize sua loja", "Configure sua identidade visual, cores, logotipo e capa."],
+              [
+                "Compartilhe seu link",
+                "Divulgue sua vitrine e apresente seus produtos aos clientes.",
+              ],
+            ].map(([name, text], i) => (
+              <article key={name} className="vc-step">
+                <span>0{i + 1}</span>
+                <h3>{name}</h3>
+                <p>{text}</p>
+              </article>
+            ))}
+          </div>
+          <div className="vc-centered">
+            <a href="#planos" className="vc-button">
+              QUERO COMEÇAR AGORA <ArrowUpRight />
+            </a>
+          </div>
+        </div>
+      </section>
+      <section id="recursos" className="vc-section vc-container">
+        <SectionTitle
+          eyebrow="PENSADA PARA A SUA ROTINA"
+          title="Tudo o que a Vitrine faz por você."
+          text="Conheça as ferramentas em capturas reais da plataforma. Mais organização para você, mais facilidade para quem compra."
+        />
+        {features.map(({ icon: Icon, label, title: name, text, points, image, alt }, i) => (
+          <article className={`vc-feature ${i % 2 ? "vc-feature-reverse" : ""}`} key={label}>
+            <div className="vc-feature-image">
+              <Phone src={image} alt={alt} />
+            </div>
+            <div className="vc-feature-copy">
+              <span className="vc-icon">
+                <Icon />
+              </span>
+              <p className="vc-eyebrow">{label}</p>
+              <h3>{name}</h3>
+              <p>{text}</p>
+              <ul className="vc-checks">
+                {points.map((point) => (
+                  <li key={point}>
+                    <Check />
+                    {point}
+                  </li>
+                ))}
+              </ul>
+              <a href="#planos" className="vc-text-link">
+                Conhecer os planos <ArrowRight />
+              </a>
+            </div>
+          </article>
+        ))}
+        <div className="vc-benefit-grid vc-extra-features">
+          {[
+            {
+              icon: Boxes,
+              title: "Estoque",
+              text: "Mais controle sobre os saldos e as movimentações dos seus produtos.",
+            },
+            {
+              icon: BarChart3,
+              title: "Métricas",
+              text: "Acompanhe as informações de visitas disponibilizadas pela plataforma.",
+            },
+            {
+              icon: QrCode,
+              title: "QR Code",
+              text: "Gere gratuitamente o código da sua vitrine para seus materiais impressos.",
+            },
+          ].map(({ icon: Icon, title: name, text }) => (
+            <article className="vc-card" key={name}>
+              <Icon />
+              <h3>{name}</h3>
+              <p>{text}</p>
+            </article>
+          ))}
+        </div>
+        <p className="vc-caption">Recursos conforme as condições do plano contratado.</p>
+      </section>
+      <section className="vc-section vc-tinted">
+        <div className="vc-container">
+          <SectionTitle
+            eyebrow="NÃO É SÓ UM CATÁLOGO. É A SUA MARCA."
+            title="Sua marca merece uma apresentação profissional."
+            text="Do logotipo às cores, personalize a apresentação da sua loja e dê ao seu trabalho o espaço que ele merece."
+          />
+          <div className="vc-personalize">
+            <Phone src={customization.url} alt="Tela real de personalização de logotipo e cores" />
+            <div>
+              <span className="vc-icon">
+                <Palette />
+              </span>
+              <h3>Uma vitrine que tem a sua cara.</h3>
+              <p>
+                Escolha sua identidade visual e mantenha o catálogo alinhado ao seu negócio. Você
+                cria. A Vitrine ajuda a apresentar.
+              </p>
+              <a href="#planos" className="vc-button">
+                QUERO MINHA VITRINE <ArrowUpRight />
+              </a>
+            </div>
+            <Phone
+              src={catalog.url}
+              alt="Resultado real da personalização no catálogo da Meell Criativa"
+            />
+          </div>
+        </div>
+      </section>
+      <section className="vc-section vc-container">
+        <SectionTitle
+          eyebrow="VEJA A VITRINE EM AÇÃO"
+          title="Conheça por dentro. Inspire-se por fora."
+          text="Assista à apresentação e veja as experiências compartilhadas pelas nossas clientes."
+        />
+        <div className="vc-video-grid">
+          <figure>
+            <video
+              src={demonstration.url}
+              poster={dashboard.url}
+              width={478}
+              height={850}
+              controls
+              preload="none"
+              playsInline
+              aria-label="Vídeo demonstrativo do Vitrine Criativa"
+            />
+            <figcaption>Conheça as ferramentas da Vitrine Criativa</figcaption>
+          </figure>
           {customerVideos.map((video) => (
-            <figure
-              key={video.url}
-              className="mx-auto w-full max-w-md overflow-hidden rounded-2xl border border-border bg-card shadow-card"
-            >
+            <figure key={video.url}>
               <video
                 src={video.url}
                 poster={video.poster}
                 width={478}
                 height={850}
                 controls
-                autoPlay
-                muted
+                preload="none"
                 playsInline
-                preload="metadata"
                 aria-label={video.title}
-                className="block h-auto w-full"
               />
-              <figcaption className="px-5 py-5">
-                <h3 className="font-display text-xl font-bold">{video.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                  {video.description}
-                </p>
-              </figcaption>
+              <figcaption>{video.title}</figcaption>
             </figure>
           ))}
         </div>
       </section>
-
-      <PriceSection
-        id="comprar"
-        heading="GARANTA SEU ACESSO VITALÍCIO"
-        imageRef={previewOfferRef}
-        className="bg-secondary/40"
-      />
-
-      <section
-        className="sales-section bg-secondary/40"
-        aria-label="Apresentação do Vitrine Criativa"
-      >
-        <div className="mx-auto max-w-2xl">
-          <img
-            src={presentation.url}
-            width={1123}
-            height={1401}
-            alt="A mascote apresenta o programa de catálogo Vitrine Criativa a uma empreendedora"
-            loading="lazy"
-            className="sales-media shadow-card"
+      <section id="planos" className="vc-section vc-tinted">
+        <div className="vc-container">
+          <SectionTitle
+            eyebrow="ESCOLHA SEU PRÓXIMO PASSO"
+            title="Sua vitrine. Seu plano. Seu novo começo."
+            text="Preços claros para você escolher a melhor forma de começar."
           />
-        </div>
-      </section>
-
-      <section className="sales-section" aria-label="Benefícios do programa">
-        <div className="mx-auto max-w-2xl">
-          <img
-            src={benefits.url}
-            width={902}
-            height={1601}
-            alt="Benefícios do Vitrine Criativa: produtos e fotos ilimitados, categorias, pedidos pelo WhatsApp, Pix, frete e personalização"
-            loading="lazy"
-            className="sales-media shadow-card"
-          />
-        </div>
-      </section>
-
-      <figure className="sales-section mx-auto max-w-2xl">
-        <figcaption className="mx-auto mb-6 max-w-xl space-y-4 leading-relaxed">
-          <h2 className="text-center font-display text-2xl font-extrabold text-primary sm:text-3xl">
-            🔔 NOVA VENDA! Você fica sabendo na hora! 💖
-          </h2>
-          <p>
-            Com o <strong>Vitrine Criativa</strong>, cada nova venda gera uma notificação para você
-            acompanhar seus pedidos em tempo real!
-          </p>
-          <p>
-            Assim que um cliente realizar uma compra, você recebe um aviso no seu celular, sabendo
-            quem comprou e podendo acessar sua loja para conferir os detalhes do pedido.
-          </p>
-          <p>✨ Não precisa ficar entrando no site toda hora para verificar se vendeu!</p>
-          <p>
-            <strong>
-              Mais praticidade, agilidade e tranquilidade para acompanhar suas vendas de onde
-              estiver.
-            </strong>{" "}
-            🛍️💗
-          </p>
-          <p>
-            <strong>Vitrine Criativa — sua loja sempre pertinho de você!</strong>
-          </p>
-        </figcaption>
-        <img
-          src={saleNotification.url}
-          width={saleNotification.width}
-          height={saleNotification.height}
-          alt="A mascote da Vitrine Criativa aponta para um celular com duas notificações de novos pedidos."
-          loading="lazy"
-          className="sales-media mx-auto max-w-md shadow-card"
-        />
-      </figure>
-
-      <section className="sales-section bg-secondary/40 text-center">
-        <h2 className="font-display text-3xl font-extrabold sm:text-4xl">
-          Conheça o Vitrine Criativa!
-        </h2>
-        <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
-          Veja como funciona o programa e descubra tudo o que você pode fazer com ele.
-        </p>
-        <video
-          src={demonstration.url}
-          controls
-          autoPlay
-          loop
-          playsInline
-          preload="auto"
-          className="sales-video"
-          aria-label="Vídeo demonstrativo do Vitrine Criativa"
-        />
-      </section>
-
-      <section id="faq" className="sales-section" aria-labelledby="faq-title">
-        <div className="mx-auto max-w-2xl">
-          <div className="text-center">
-            <h2 id="faq-title" className="font-display text-3xl font-extrabold sm:text-4xl">
-              AINDA TEM DÚVIDAS?
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
-              Confira as respostas para conhecer melhor o Vitrine Criativa e descobrir como ele pode
-              facilitar seu trabalho!
-            </p>
-          </div>
-
-          <Accordion type="single" collapsible className="mt-8 space-y-3">
-            {FAQ_ITEMS.map((item, index) => (
-              <AccordionItem
-                key={item.question}
-                value={`faq-${index}`}
-                className="overflow-hidden rounded-2xl border border-border/70 bg-card/85 shadow-card"
-              >
-                <AccordionTrigger className="faq-trigger relative justify-center px-12 py-4 text-center font-display text-base font-bold text-foreground transition-colors hover:bg-secondary/60 hover:no-underline data-[state=open]:text-primary sm:text-lg [&>svg]:absolute [&>svg]:right-5">
-                  {item.question}
-                </AccordionTrigger>
-                <AccordionContent className="px-5 pb-5 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                  <p>{item.answer}</p>
-                  {item.bullets ? (
-                    <ul className="mt-3 list-inside list-disc space-y-2 marker:text-primary">
-                      {item.bullets.map((bullet) => (
-                        <li key={bullet.label}>
-                          <strong className="font-bold text-foreground">{bullet.label}:</strong>{" "}
-                          {bullet.text}
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </AccordionContent>
-              </AccordionItem>
+          <div ref={plansRef} className="vc-plan-grid">
+            {PLANS.map((plan) => (
+              <article className={`vc-plan ${plan.lifetime ? "vc-plan-best" : ""}`} key={plan.name}>
+                {plan.lifetime && <span className="vc-plan-badge">MELHOR ESCOLHA</span>}
+                <span className="vc-eyebrow">PLANO {plan.name.toUpperCase()}</span>
+                <h3>
+                  {plan.lifetime ? "Sua vitrine, para ficar." : "Um ano de novas possibilidades."}
+                </h3>
+                <p>{plan.description}</p>
+                <div className="vc-plan-price">
+                  <span>R$</span>
+                  {(plan.priceInCents / 100).toFixed(2).replace(".", ",")}
+                  <small>{plan.lifetime ? "acesso vitalício" : "por ano"}</small>
+                </div>
+                <ul className="vc-checks">
+                  {[
+                    plan.lifetime
+                      ? "Acesso vitalício, conforme condições do plano"
+                      : "Acesso durante 1 ano",
+                    "Cadastro e organização de produtos",
+                    "Personalização da loja",
+                    "Catálogo digital compartilhável",
+                    "Gestão de pedidos",
+                    "Recursos disponíveis no plano contratado",
+                  ].map((point) => (
+                    <li key={point}>
+                      <Check />
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+                <Action url={plan.url} className="vc-button" label={plan.button}>
+                  {plan.button}
+                  <ArrowUpRight />
+                </Action>
+              </article>
             ))}
-          </Accordion>
-        </div>
-      </section>
-
-      <PriceSection id="oferta" heading="TENHA SEU CATÁLOGO COMPLETO!" imageRef={offerRef}>
-        <section className="mt-10 border-t border-border pt-8" aria-labelledby="cadastro-title">
-          <h3 id="cadastro-title" className="font-display text-2xl font-extrabold">
-            COMPROU? AGORA É SÓ FINALIZAR SEU CADASTRO!
-          </h3>
-          <p className="mt-4 leading-relaxed text-muted-foreground">
-            Depois que efetuar a compra, entre em contato com a gente pelo WhatsApp e envie o
-            comprovante de pagamento para criarmos o seu cadastro e liberarmos seu acesso ao Vitrine
-            Criativa.
-          </p>
-          <div className="mt-6">
+          </div>
+          <div className="vc-activation">
+            <MessageCircle />
+            <div>
+              <h3>Comprou? Agora é só finalizar seu cadastro!</h3>
+              <p>
+                Depois da compra, envie o comprovante pelo WhatsApp para criarmos seu cadastro e
+                liberarmos o acesso.
+              </p>
+            </div>
             <Action
-              url={WHATSAPP_PURCHASE_URL}
-              className="btn-glow btn-glow-contact btn-shine h-auto min-h-12 whitespace-normal rounded-full bg-contact px-6 py-3 text-center text-sm font-bold leading-snug text-contact-foreground hover:bg-accent hover:text-accent-foreground sm:text-base"
-              label="Efetuei a compra, quero criar meu cadastro pelo WhatsApp"
+              url={WHATSAPP_URL}
+              className="vc-button vc-button-outline"
+              label="Finalizar meu cadastro pelo WhatsApp"
             >
-              <WhatsAppIcon />
-              Efetuei a compra, quero criar meu cadastro!
+              Finalizar meu cadastro <ArrowUpRight />
             </Action>
           </div>
-        </section>
-      </PriceSection>
-
-      <footer className="border-t border-border px-5 py-9 text-center text-sm font-semibold">
-        Vitrine Criativa — por Meell Criativa
+        </div>
+      </section>
+      <section id="faq" className="vc-section vc-container vc-faq">
+        <SectionTitle eyebrow="PODE PERGUNTAR" title="Um pouco mais de clareza antes de começar." />
+        <Accordion type="single" collapsible>
+          {FAQ_ITEMS.map((item, i) => (
+            <AccordionItem key={item.question} value={`faq-${i}`}>
+              <AccordionTrigger>{item.question}</AccordionTrigger>
+              <AccordionContent>
+                <p>{item.answer}</p>
+                {item.bullets && (
+                  <ul>
+                    {item.bullets.map((b) => (
+                      <li key={b.label}>
+                        <strong>{b.label}:</strong> {b.text}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      </section>
+      <section className="vc-final">
+        <div className="vc-container">
+          <span className="vc-eyebrow">SEU TRABALHO MERECE SER VISTO</span>
+          <h2>
+            Sua loja pode ser muito mais organizada.
+            <br />
+            <em>Comece hoje!</em>
+          </h2>
+          <p>
+            Apresente seus produtos de uma maneira profissional, facilite o acesso dos seus clientes
+            e tenha sua própria vitrine digital.
+          </p>
+          <div className="vc-cta-row">
+            {PLANS.map((plan) => (
+              <Action
+                key={plan.name}
+                url={plan.url}
+                className={`vc-button ${plan.lifetime ? "" : "vc-button-outline"}`}
+                label={
+                  plan.lifetime
+                    ? "QUERO ACESSO VITALÍCIO — R$ 69,90"
+                    : "QUERO MINHA VITRINE — R$ 49,90/ANO"
+                }
+              >
+                {plan.lifetime
+                  ? "QUERO ACESSO VITALÍCIO — R$ 69,90"
+                  : "QUERO MINHA VITRINE — R$ 49,90/ANO"}
+                <ArrowUpRight />
+              </Action>
+            ))}
+          </div>
+        </div>
+      </section>
+      <footer className="vc-footer vc-container">
+        <div className="vc-footer-top">
+          <div>
+            <a href="#inicio" className="vc-brand">
+              <ShoppingBag />
+              <span>
+                Vitrine Criativa<small>por Meell Criativa</small>
+              </span>
+            </a>
+            <p>
+              Um espaço para organizar sua loja
+              <br />e valorizar o que você cria.
+            </p>
+          </div>
+          <nav aria-label="Links do rodapé">
+            <a href="#inicio">Página inicial</a>
+            <a href="#planos">Planos e preços</a>
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+              Contato pelo WhatsApp
+            </a>
+            {isConfiguredUrl(TERMS_URL) ? (
+              <a href={TERMS_URL}>Termos de uso</a>
+            ) : (
+              <span aria-disabled="true">Termos de uso — em breve</span>
+            )}
+            {isConfiguredUrl(PRIVACY_URL) ? (
+              <a href={PRIVACY_URL}>Política de privacidade</a>
+            ) : (
+              <span aria-disabled="true">Política de privacidade — em breve</span>
+            )}
+          </nav>
+        </div>
+        <div className="vc-footer-bottom">
+          <span>
+            © {new Date().getFullYear()} Vitrine Criativa — por Meell Criativa. Todos os direitos
+            reservados.
+          </span>
+          <span>Feita com cuidado, para quem cria.</span>
+        </div>
       </footer>
-      <nav className="sales-actions" aria-label="Compra e atendimento">
-        <Action
-          url={PAYMENT_URL}
-          className="sales-purchase btn-shine btn-glow text-primary-foreground"
-          label="Comprar Vitrine Criativa"
-        >
-          <ShoppingBag />
-          QUERO COMPRAR AGORA
-        </Action>
+      <nav className="vc-floating" aria-label="Compra e atendimento">
+        <a href="#planos" className="vc-button">
+          Escolher meu plano <ArrowUpRight />
+        </a>
         <Action
           url={WHATSAPP_URL}
-          className="sales-contact"
+          className="vc-whatsapp"
           label="Conversar com a Meell Criativa pelo WhatsApp"
         >
           <WhatsAppIcon />

@@ -4,9 +4,9 @@ import { FAQ_ITEMS } from "./faq";
 
 describe("perguntas frequentes", () => {
   test("mantém as cinco dúvidas principais", () => {
-    assert.equal(FAQ_ITEMS.length, 5);
+    assert.equal(FAQ_ITEMS.length, 15);
     assert.deepEqual(
-      FAQ_ITEMS.map((item) => item.question),
+      FAQ_ITEMS.slice(10).map((item) => item.question),
       [
         "O Vitrine Criativa tem cálculo de frete?",
         "Ele é integrado ao catálogo do WhatsApp?",
@@ -18,7 +18,7 @@ describe("perguntas frequentes", () => {
   });
 
   test("explica as duas formas de compra", () => {
-    const purchase = FAQ_ITEMS[2]!;
+    const purchase = FAQ_ITEMS[12]!;
     assert.equal(purchase.answer, "Você tem duas opções de venda:");
     assert.deepEqual(
       purchase.bullets?.map((bullet) => bullet.label),
