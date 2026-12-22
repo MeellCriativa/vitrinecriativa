@@ -3959,3 +3959,31 @@
     padding: 15px;
   }
 }
+
+.vc-back-to-top {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  z-index: 35;
+  min-height: 48px;
+  padding: 12px 17px;
+  border-radius: 999px;
+  box-shadow: 0 8px 24px oklch(0.3 0.1 302 / 28%);
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
+.vc-back-to-top svg {
+  width: 17px;
+  height: 17px;
+}
+
+@media (max-width: 767px) {
+  .vc-back-to-top {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    min-height: 46px;
+    padding: 11px 15px;
+    font-size: 11px;
+  }
+}

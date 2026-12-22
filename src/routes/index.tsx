@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import {
   ShoppingBag,
+  ArrowUp,
   ArrowUpRight,
   ArrowRight,
   Check,
@@ -148,6 +149,42 @@ function Phone({ src, alt, priority = false }: { src: string; alt: string; prior
         />
       </div>
     </div>
+  );
+}
+
+function BackToTopButton() {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const updateVisibility = () => {
+      const nextVisible = window.scrollY > 420;
+      setVisible((current) => (current === nextVisible ? current : nextVisible));
+    };
+
+    updateVisibility();
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    return () => window.removeEventListener("scroll", updateVisibility);
+  }, []);
+
+  if (!visible) return null;
+
+  return (
+    <button
+      type="button"
+      className="vc-button vc-back-to-top"
+      aria-label="Voltar ao topo"
+      onClick={() =>
+        window.scrollTo({
+          top: 0,
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "auto"
+            : "smooth",
+        })
+      }
+    >
+      <ArrowUp aria-hidden="true" />
+      Voltar ao topo!
+    </button>
   );
 }
 
@@ -1132,6 +1169,7 @@ function Index() {
           <span>Feita com cuidado, para quem cria.</span>
         </div>
       </footer>
+      <BackToTopButton />
     </main>
   );
 }
