@@ -209,7 +209,11 @@ function CountUp({ target }: { target: number }) {
     };
   }, [target]);
 
-  return <span ref={valueRef}>{value.toLocaleString("pt-BR")}</span>;
+  return (
+    <span className="vc-count-up-value" ref={valueRef}>
+      {value.toLocaleString("pt-BR")}
+    </span>
+  );
 }
 
 function SectionTitle({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) {
@@ -479,14 +483,16 @@ function Index() {
         <div className="vc-container">
           <span className="vc-proof-stat">
             <strong>
-              <CountUp target={1000} />+
+              <CountUp target={1000} />
+              <span className="vc-proof-plus">+</span>
             </strong>{" "}
             vitrines criativas vendendo
           </span>
           <span className="vc-proof-divider" aria-hidden="true" />
           <span className="vc-proof-stat">
             <strong>
-              <CountUp target={5000} />+
+              <CountUp target={5000} />
+              <span className="vc-proof-plus">+</span>
             </strong>{" "}
             produtos cadastrados
           </span>
