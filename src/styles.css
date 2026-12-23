@@ -1443,9 +1443,9 @@
 }
 .vc-plan-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 28px;
-  max-width: 900px;
+  max-width: 600px;
   margin: 60px auto 0;
 }
 .vc-plan {

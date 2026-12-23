@@ -3,7 +3,6 @@ import { strict as assert } from "node:assert";
 import {
   OFFER,
   PLANS,
-  ANNUAL_PAYMENT_URL,
   LIFETIME_PAYMENT_URL,
   PAYMENT_URL,
   TITLE_TYPING_INTERVAL_MS,
@@ -24,8 +23,8 @@ describe("oferta vitalícia", () => {
       "https://vitrinecriativa.link/c/meell-criativa?produto=ef77ac78-c358-41a1-8041-7df85c6eff9c&valor=b5a5a07f-04b6-420b-b0fc-83ba9903d5d3&checkout=1",
     );
   });
-  test("custa R$ 69,90", () => {
-    assert.equal(OFFER.priceInCents, 6990);
+  test("custa R$ 49,90", () => {
+    assert.equal(OFFER.priceInCents, 4990);
   });
   test("libera acesso vitalício", () => {
     assert.equal(OFFER.lifetime, true);
@@ -76,19 +75,14 @@ describe("máquina de escrever do título", () => {
 });
 
 describe("planos vigentes", () => {
-  test("anual custa R$ 49,90 e usa o checkout anual exato", () => {
-    assert.equal(PLANS[0].priceInCents, 4990);
-    assert.equal(PLANS[0].lifetime, false);
-    assert.equal(PLANS[0].url, ANNUAL_PAYMENT_URL);
-    assert.equal(
-      ANNUAL_PAYMENT_URL,
-      "https://vitrinecriativa.link/c/meell-criativa?produto=ef77ac78-c358-41a1-8041-7df85c6eff9c&valor=5622d877-3be1-419d-a868-9171d8211fbc&checkout=1",
-    );
+  test("oferece somente o plano Vitalício", () => {
+    assert.equal(PLANS.length, 1);
+    assert.equal(PLANS[0].name, "Vitalício");
   });
-  test("vitalício custa R$ 69,90 e usa seu checkout exato", () => {
-    assert.equal(PLANS[1].priceInCents, 6990);
-    assert.equal(PLANS[1].lifetime, true);
-    assert.equal(PLANS[1].url, LIFETIME_PAYMENT_URL);
+  test("vitalício custa R$ 49,90 e usa seu checkout exato", () => {
+    assert.equal(PLANS[0].priceInCents, 4990);
+    assert.equal(PLANS[0].lifetime, true);
+    assert.equal(PLANS[0].url, LIFETIME_PAYMENT_URL);
     assert.equal(
       LIFETIME_PAYMENT_URL,
       "https://vitrinecriativa.link/c/meell-criativa?produto=ef77ac78-c358-41a1-8041-7df85c6eff9c&valor=b5a5a07f-04b6-420b-b0fc-83ba9903d5d3&checkout=1",

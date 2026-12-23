@@ -258,24 +258,6 @@ const LIFETIME_PLAN_FEATURES = [
   "Pagamentos diretamente na sua chave Pix ou por QR Code",
 ];
 
-const PLAN_COMPARISON_ROWS = [
-  { label: "Acesso à plataforma", annual: "12 meses", lifetime: "Para sempre" },
-  { label: "Catálogo, produtos e categorias", annual: true, lifetime: true },
-  { label: "Personalização com logotipo, capa e cores", annual: true, lifetime: true },
-  { label: "Link e QR Code para compartilhar a loja", annual: true, lifetime: true },
-  { label: "Painel de pedidos", annual: true, lifetime: true },
-  { label: "Link personalizado da loja", annual: false, lifetime: true },
-  { label: "Atualizações automáticas do programa", annual: false, lifetime: true },
-  { label: "Suporte 24 horas", annual: false, lifetime: true },
-  { label: "Etiquetas e envio pelo Melhor Envio", annual: false, lifetime: true },
-  { label: "Entrega automática de produtos digitais por e-mail", annual: false, lifetime: true },
-  { label: "Controle de estoque", annual: false, lifetime: true },
-  { label: "Frete pelo CEP somado aos produtos no checkout", annual: false, lifetime: true },
-  { label: "Cupons de desconto personalizados", annual: false, lifetime: true },
-  { label: "Datas comemorativas", annual: false, lifetime: true },
-  { label: "Recebimento na chave Pix ou por QR Code", annual: false, lifetime: true },
-];
-
 const catalogOptionGroups = [
   {
     icon: CreditCard,
@@ -437,7 +419,7 @@ const features = [
 ];
 function Index() {
   const plansRef = useViewContentOnce<HTMLDivElement>();
-  const [annualPlan, lifetimePlan] = PLANS;
+  const [lifetimePlan] = PLANS;
   const formatPrice = (priceInCents: number) =>
     new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(
       priceInCents / 100,
@@ -459,7 +441,7 @@ function Index() {
             <a href="#como-funciona">Como funciona</a>
             <a href="#recursos">Recursos</a>
             <a href="#planos" onClick={scrollToPlans}>
-              Planos
+              Plano vitalício
             </a>
             <a href="#faq">Dúvidas</a>
           </nav>
@@ -477,16 +459,16 @@ function Index() {
                 Recursos
               </a>
               <a href="#planos" onClick={scrollToPlans}>
-                Planos e preços
+                Plano vitalício
               </a>
               <a href="#faq" onClick={closeMobileMenu}>
                 Dúvidas frequentes
               </a>
             </nav>
           </details>
-          <a href="#planos" className="vc-button vc-button-small" onClick={scrollToPlans}>
-            Planos <ArrowUpRight aria-hidden="true" />
-          </a>
+          <Action url={lifetimePlan.url} className="vc-button vc-button-small" label="Comprar Vitrine" onClick={() => trackInitiateCheckout(lifetimePlan)}>
+            Comprar Vitrine <ArrowUpRight aria-hidden="true" />
+          </Action>
         </div>
       </header>
       <section id="inicio" className="vc-hero vc-container">
@@ -503,9 +485,9 @@ function Index() {
             no celular, sem depender de uma conversa individual para cada compra.
           </p>
           <div className="vc-cta-row">
-            <a href="#planos" className="vc-button" onClick={scrollToPlans}>
-              VER PLANOS E ESCOLHER MEU ACESSO <ArrowUpRight aria-hidden="true" />
-            </a>
+            <Action url={lifetimePlan.url} className="vc-button" label="Quero acesso vitalício — R$ 49,90" onClick={() => trackInitiateCheckout(lifetimePlan)}>
+              QUERO ACESSO VITALÍCIO — R$ 49,90 <ArrowUpRight aria-hidden="true" />
+            </Action>
             <a href="#demonstracao" className="vc-button vc-button-outline">
               VER COMO FUNCIONA <ChevronRight aria-hidden="true" />
             </a>
@@ -658,7 +640,7 @@ function Index() {
               </li>
             </ul>
             <a href="#planos" className="vc-text-link" onClick={scrollToPlans}>
-              Ver planos e recursos <ArrowRight aria-hidden="true" />
+              Ver plano e recursos <ArrowRight aria-hidden="true" />
             </a>
           </div>
         </div>
@@ -720,7 +702,7 @@ function Index() {
             {[
               [
                 "Crie seu acesso",
-                "Escolha o plano e siga as instruções exibidas no checkout correspondente.",
+                "Adquira o acesso vitalício e siga as instruções exibidas no checkout.",
               ],
               ["Cadastre produtos", "Adicione fotos, nomes, descrições, preços e categorias."],
               ["Personalize", "Configure logotipo, capa e cores da sua marca."],
@@ -741,9 +723,9 @@ function Index() {
             ))}
           </div>
           <div className="vc-centered">
-            <a href="#planos" className="vc-button" onClick={scrollToPlans}>
+            <Action url={lifetimePlan.url} className="vc-button" label="Quero começar agora" onClick={() => trackInitiateCheckout(lifetimePlan)}>
               QUERO COMEÇAR AGORA <ArrowUpRight />
-            </a>
+            </Action>
           </div>
         </div>
       </section>
@@ -799,9 +781,9 @@ function Index() {
           configuradas em cada loja.
         </p>
         <div className="vc-centered">
-          <a href="#planos" className="vc-button" onClick={scrollToPlans}>
-            VER PLANOS E ESCOLHER MEU ACESSO <ArrowUpRight aria-hidden="true" />
-          </a>
+          <Action url={lifetimePlan.url} className="vc-button" label="Comprar acesso vitalício" onClick={() => trackInitiateCheckout(lifetimePlan)}>
+            QUERO ACESSO VITALÍCIO <ArrowUpRight aria-hidden="true" />
+          </Action>
         </div>
       </section>
       <section id="nichos" className="vc-section vc-tinted">
@@ -906,54 +888,10 @@ function Index() {
       <section id="planos" className="vc-section vc-tinted" tabIndex={-1}>
         <div className="vc-container">
           <SectionTitle
-            eyebrow="ESCOLHA SEU PRÓXIMO PASSO"
-            title="Anual ou Vitalício: escolha como quer manter sua loja."
-            text={`Anual: ${formatPrice(annualPlan.priceInCents)} por 12 meses. Vitalício: ${formatPrice(lifetimePlan.priceInCents)} em pagamento único, para sempre.`}
+            eyebrow="ACESSO VITALÍCIO"
+            title="Sua Vitrine Criativa, para sempre."
+            text={`Acesso vitalício por ${formatPrice(lifetimePlan.priceInCents)} em pagamento único. Sem mensalidade e sem renovação.`}
           />
-          <div className="vc-plan-comparison-wrap">
-            <table className="vc-plan-comparison">
-              <caption>Compare os recursos dos planos Anual e Vitalício</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Recursos</th>
-                  <th scope="col">
-                    Plano Anual
-                    <strong>{formatPrice(annualPlan.priceInCents)} / 12 meses</strong>
-                  </th>
-                  <th scope="col">
-                    Plano Vitalício
-                    <strong>{formatPrice(lifetimePlan.priceInCents)} / pagamento único</strong>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {PLAN_COMPARISON_ROWS.map((row) => (
-                  <tr key={row.label}>
-                    <th scope="row">{row.label}</th>
-                    <td>
-                      {row.annual === true ? (
-                        <span className="vc-comparison-included">Incluído</span>
-                      ) : row.annual === false ? (
-                        <span className="vc-comparison-not-included">—</span>
-                      ) : (
-                        row.annual
-                      )}
-                    </td>
-                    <td>
-                      {row.lifetime === true ? (
-                        <span className="vc-comparison-included">Incluído</span>
-                      ) : (
-                        row.lifetime
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="vc-plan-comparison-hint">
-            No celular, deslize a tabela para comparar todos os recursos.
-          </p>
           <div ref={plansRef} className="vc-plan-grid">
             {PLANS.map((plan) => (
               <article
@@ -962,17 +900,17 @@ function Index() {
               >
                 <span className="vc-eyebrow">PLANO {plan.name.toUpperCase()}</span>
                 <h3>
-                  {plan.lifetime ? "Sua vitrine, para ficar." : "Um ano de novas possibilidades."}
+                  Sua vitrine, para ficar.
                 </h3>
                 <p>{plan.description}</p>
                 <div className="vc-plan-price">
                   <span>R$</span>
                   {formatPrice(plan.priceInCents).replace("R$", "").trim()}
-                  <small>{plan.lifetime ? "pagamento único · para sempre" : "por 12 meses"}</small>
+                  <small>pagamento único · para sempre</small>
                 </div>
                 <ul className="vc-checks">
                   {[
-                    plan.lifetime ? "Acesso vitalício, sem renovação" : "Acesso durante 12 meses",
+                    "Acesso vitalício, sem renovação",
                     ...SHARED_PLAN_FEATURES,
                   ].map((point) => (
                     <li key={point}>
@@ -983,14 +921,7 @@ function Index() {
                 </ul>
                 {plan.lifetime && (
                   <div className="vc-plan-extras">
-                    <h4>
-                      Por apenas{" "}
-                      {formatPrice(lifetimePlan.priceInCents - annualPlan.priceInCents).replace(
-                        ",00",
-                        "",
-                      )}{" "}
-                      a mais que o Anual:
-                    </h4>
+                    <h4>Mais recursos incluídos no seu acesso vitalício:</h4>
                     <ul className="vc-checks">
                       {LIFETIME_PLAN_FEATURES.map((feature) => (
                         <li key={feature}>
@@ -1026,21 +957,18 @@ function Index() {
                   <ArrowUpRight />
                 </Action>
                 <p className="vc-plan-checkout-note">
-                  {plan.lifetime
-                    ? "Checkout online por Pix. O acesso é enviado por e-mail após a confirmação do pagamento."
-                    : "A página do checkout orienta finalizar o pedido pelo WhatsApp. A entrega informada é por e-mail após a confirmação."}
+                  Confira as opções de pagamento no checkout. O acesso é enviado por e-mail após a confirmação do pagamento.
                 </p>
               </article>
             ))}
           </div>
           <p className="vc-plan-price-disclaimer">
-            O Anual custa R$ 49,90 por 12 meses. O Vitalício custa R$ 69,90, pagamento único e sem
-            renovação: R$ 20 a mais pela permanência e pelos benefícios listados.
+            O Vitalício custa R$ 49,90 em pagamento único. Acesso para sempre, sem mensalidade
+            e sem renovação.
           </p>
           <p className="vc-plans-disclaimer">
-            Os dois links abrem a página do checkout. Hoje, o Anual orienta finalizar o pedido pelo
-            WhatsApp e o Vitalício oferece Pix online. Nenhum clique nesta página é registrado como
-            compra.
+            O botão abre o checkout do plano Vitalício. Confira as opções de pagamento no checkout.
+            Nenhum clique nesta página é registrado como compra.
           </p>
         </div>
       </section>
@@ -1098,15 +1026,9 @@ function Index() {
                 url={plan.url}
                 className={`vc-button ${plan.lifetime ? "" : "vc-button-outline"}`}
                 onClick={() => trackInitiateCheckout(plan)}
-                label={
-                  plan.lifetime
-                    ? `Quero o Plano Vitalício — ${formatPrice(plan.priceInCents)}`
-                    : `Quero minha Vitrine agora — ${formatPrice(plan.priceInCents)} por ano`
-                }
+                label={`Quero o Plano Vitalício — ${formatPrice(plan.priceInCents)}`}
               >
-                {plan.lifetime
-                  ? `ESCOLHER VITALÍCIO — ${formatPrice(plan.priceInCents)}`
-                  : `QUERO MINHA VITRINE AGORA — ${formatPrice(plan.priceInCents)}/ANO`}
+                {`ESCOLHER VITALÍCIO — ${formatPrice(plan.priceInCents)}`}
                 <ArrowUpRight />
               </Action>
             ))}
@@ -1130,7 +1052,7 @@ function Index() {
           <nav aria-label="Links do rodapé">
             <a href="#inicio">Página inicial</a>
             <a href="#planos" onClick={scrollToPlans}>
-              Planos e preços
+              Plano vitalício
             </a>
             {isConfiguredUrl(WHATSAPP_URL) ? (
               <a

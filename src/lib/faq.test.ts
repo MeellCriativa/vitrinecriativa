@@ -3,11 +3,11 @@ import { describe, test } from "node:test";
 import { FAQ_ITEMS } from "./faq";
 
 describe("perguntas frequentes", () => {
-  test("explica a diferença entre abrir o checkout e a forma de finalizar", () => {
+  test("apresenta somente a oferta vitalícia de R$ 49,90", () => {
     const text = FAQ_ITEMS.map((item) => `${item.question} ${item.answer}`).join(" ");
-    assert.match(text, /os dois links abrem a página de checkout/i);
-    assert.match(text, /Anual.*WhatsApp/s);
-    assert.match(text, /Vitalício.*Pix/s);
+    assert.match(text, /Vitalício custa R\$ 49,90/);
+    assert.doesNotMatch(text, /anual|69,90/i);
+    assert.match(text, /botão de compra abre o checkout do plano Vitalício/i);
   });
 
   test("informa entrega por e-mail e o suporte 24 horas no Vitalício", () => {

@@ -51,32 +51,32 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
   {
     question: "Como são entregues os produtos digitais?",
     answer:
-      "A entrega depende da configuração do produto. O checkout anual da Vitrine Criativa informa que o link de acesso é enviado por e-mail após a confirmação do pagamento. Para produtos digitais de uma loja, confira as instruções exibidas pelo lojista.",
+      "A entrega depende da configuração do produto. Para o acesso vitalício à Vitrine Criativa, o link de acesso é enviado por e-mail após a confirmação do pagamento. Para produtos digitais de uma loja, confira as instruções exibidas pelo lojista.",
   },
   {
-    question: "Quais são as formas de pagamento dos planos?",
+    question: "Quais são as formas de pagamento do plano Vitalício?",
     answer:
-      "Os dois links abrem a página de checkout. No Anual, a página atual oferece finalizar o pedido pelo WhatsApp. No Vitalício, o checkout apresenta pagamento online por Pix. Confira as opções exibidas no destino do plano escolhido.",
+      "O botão de compra abre o checkout do plano Vitalício. Confira as formas de pagamento disponíveis na página do checkout.",
   },
   {
     question: "Como recebo o acesso depois de comprar?",
     answer:
-      "As páginas dos dois planos informam que o acesso será enviado por e-mail após a confirmação do pagamento. No Anual, a página orienta finalizar o pedido pelo WhatsApp; no Vitalício, o pagamento pode ser feito por Pix no checkout.",
+      "O acesso é enviado por e-mail após a confirmação do pagamento. Se precisar de ajuda, entre em contato pelo WhatsApp da Meell Criativa.",
   },
   {
-    question: "Qual a diferença entre o plano Anual e o Vitalício?",
+    question: "Quanto custa o plano Vitalício?",
     answer:
-      "O Anual custa R$ 49,90 e oferece 12 meses de acesso. O Vitalício custa R$ 69,90 em pagamento único, sem renovação anual. Os dois planos e seus respectivos destinos estão nos cards acima.",
+      "O plano Vitalício custa R$ 49,90 em pagamento único, com acesso para sempre, sem mensalidade e sem renovação.",
   },
   {
     question: "O plano Vitalício tem checkout online?",
     answer:
-      "Sim. O link atual abre o checkout da Vitrine Criativa por R$ 69,90 e apresenta pagamento por Pix. Após a confirmação, o acesso é enviado por e-mail, conforme informado no checkout.",
+      "Sim. O botão abre o checkout do acesso vitalício à Vitrine Criativa. A oferta é de R$ 49,90 em pagamento único. Após a confirmação, o acesso é enviado por e-mail.",
   },
   {
     question: "Existe mensalidade ou renovação?",
     answer:
-      "Não há cobrança mensal. O Anual cobre 12 meses; o Vitalício é pagamento único e não tem renovação anual.",
+      "Não. O plano Vitalício é pagamento único de R$ 49,90, sem mensalidade e sem renovação.",
   },
   {
     question: "Como funciona o suporte?",

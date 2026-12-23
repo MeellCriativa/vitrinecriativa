@@ -119,26 +119,16 @@ describe("Pixel da página de vendas", () => {
 
   test("iniciar checkout informa o plano e valor, sem simular Purchase", () => {
     saveMarketingConsent("granted");
-    assert.equal(trackInitiateCheckout({ name: "Anual", priceInCents: 4990 }), true);
-    assert.equal(trackInitiateCheckout({ name: "Vitalício", priceInCents: 6990 }), true);
+    assert.equal(trackInitiateCheckout({ name: "Vitalício", priceInCents: 4990 }), true);
     assert.deepEqual(
       events().map((event) => [event[2], event[3]]),
       [
         [
           "InitiateCheckout",
           {
-            content_name: "Vitrine Criativa — Anual",
-            content_category: "Plano de acesso",
-            value: 49.9,
-            currency: "BRL",
-          },
-        ],
-        [
-          "InitiateCheckout",
-          {
             content_name: "Vitrine Criativa — Vitalício",
             content_category: "Plano de acesso",
-            value: 69.9,
+            value: 49.9,
             currency: "BRL",
           },
         ],
@@ -149,7 +139,7 @@ describe("Pixel da página de vendas", () => {
       false,
     );
     const options = events()[0]?.[4] as { eventID?: string } | undefined;
-    assert.match(String(options?.eventID), /^InitiateCheckout:[\da-f-]{36}$/i);
+    assert.match(String(options?.eventID), /^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/i);
   });
 
   test("retirada antes do SDK carregar remove eventos pendentes; reaceite não reinstala", () => {
